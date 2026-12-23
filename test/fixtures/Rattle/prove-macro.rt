@@ -1,0 +1,4 @@
+fn double(x: u32) -> u32 {
+    prove! { result == 2 * x };
+    x * 2
+}

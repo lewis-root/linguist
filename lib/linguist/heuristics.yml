@@ -941,6 +941,34 @@ disambiguations:
     pattern: '^[ \t]*module[ \t]+\w+(?:::\w+)*[ \t]*\r?$'
   - language: RouterOS Script
     pattern: '^[ \t]*:(?:local|global)[ \t]+[A-Za-z0-9]+(?:[ \t;]|\r?$)'
+# Rattle: .rt is also used by React Templates and by raytracer scene formats, so it
+# is listed in generic.yml and content decides. Every rule below matches syntax that
+# Rust does not have: Rattle's inner attributes, its contract clauses (including the
+# brace, parenthesised and signature-adjacent forms), its proof vocabulary, its AnTT
+# declarations, and its `from <path> use` imports. Clause keywords must start an
+# expression or a block, which keeps Rust positions such as `ghost => ...`,
+# `spec = ...` and struct fields out.
+- extensions: ['.rt']
+  rules:
+  - language: Rattle
+    pattern: '#!?\[(?:dialect|targets|total|never_panics|unconfined|partial)\b'
+  - language: Rattle
+    pattern: '^\s*(?:requires|ensures|always|ghost|spec|elim|pin|total_if|panics_only_if)\b[ \t]+(?![=:,.;)(\]])\S'
+  - language: Rattle
+    pattern: '^\s*(?:requires|ensures)\b[ \t]*[{(]'
+  - language: Rattle
+    pattern: '^\s*(?:ghost|spec|elim|pin|always)\s*\{'
+  - language: Rattle
+    pattern: '\b(?:total_if|panics_only_if)\b'
+  - language: Rattle
+    pattern: '^\s*(?:datatype|inductive|theorem|lemma|axiom)\b'
+  - language: Rattle
+    pattern: '^\s*from\s+[\w.]+\s+use\b'
+  - language: Rattle
+    pattern: '\bprove!\s*[{(]'
+  - language: Rattle
+    pattern: '\bfn\b[^\n]*\)\s*(?:->[^\n{]*)?\b(?:requires|ensures)\b'
+
 - extensions: ['.s']
   rules:
   - language: ARM Assembly

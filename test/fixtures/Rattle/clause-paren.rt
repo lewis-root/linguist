@@ -1,0 +1,6 @@
+fn clamp(x: i32) -> i32
+    requires (x >= 0)
+    ensures (result >= 0)
+{
+    x
+}

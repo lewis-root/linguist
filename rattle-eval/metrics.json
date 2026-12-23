@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "edge/dev": {
+      "Rattle": 3,
+      "Shell": 1,
+      "nil": 6
+    },
+    "minirt/dev": {
+      "nil": 18
+    },
+    "minirt/heldout": {
+      "nil": 17
+    },
+    "rattle/dev": {
+      "C++": 4,
+      "Rattle": 3668,
+      "nil": 2442
+    },
+    "rattle/heldout": {
+      "C++": 19,
+      "Rattle": 1328,
+      "nil": 544
+    },
+    "react/dev": {
+      "nil": 42
+    },
+    "react/heldout": {
+      "nil": 44
+    },
+    "rust/dev": {
+      "nil": 255
+    },
+    "rust/heldout": {
+      "nil": 433
+    },
+    "shell/heldout": {
+      "Shell": 4
+    }
+  },
+  "improved": {
+    "edge/dev": {
+      "Rattle": 2,
+      "Shell": 1,
+      "nil": 7
+    },
+    "minirt/dev": {
+      "nil": 18
+    },
+    "minirt/heldout": {
+      "nil": 17
+    },
+    "rattle/dev": {
+      "C++": 4,
+      "Rattle": 3986,
+      "nil": 2124
+    },
+    "rattle/heldout": {
+      "C++": 19,
+      "Rattle": 1425,
+      "nil": 447
+    },
+    "react/dev": {
+      "nil": 42
+    },
+    "react/heldout": {
+      "nil": 44
+    },
+    "rust/dev": {
+      "nil": 255
+    },
+    "rust/heldout": {
+      "nil": 433
+    },
+    "shell/heldout": {
+      "Shell": 4
+    }
+  }
+}

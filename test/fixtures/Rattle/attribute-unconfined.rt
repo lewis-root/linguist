@@ -1,0 +1,4 @@
+#[unconfined]
+pub fn greet() {
+    println!("hello");
+}

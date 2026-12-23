@@ -1,0 +1,9 @@
+# source	commit_or_url
+ripgrep	3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f
+tokio	5215cd5653846f36a767c8a8e3da9801a5fc750a
+serde	0233d417233589e5429d6235cacdb93d738d543a
+clap	275db34ea9ac56b0f07bba784ab77a535bb492cc
+syn	7774c5a926eb6902dd4f56dab2a92d8ca53ffe68
+react-templates	becfc2b789c412c9189c35dc900ab6185713cdae
+minirt	013eb046860681935f4338273160ca82b59fcc88
+brlcad	https://raw.githubusercontent.com/BRL-CAD/brlcad/main/db/{aet,cube,cornell,traffic_light}.rt

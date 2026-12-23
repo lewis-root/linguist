@@ -1,0 +1,6 @@
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result >= x && result >= y }
+{
+    if x > y { x } else { y }
+}
