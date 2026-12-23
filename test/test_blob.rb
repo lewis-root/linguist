@@ -339,6 +339,27 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("match.rt", "fn f(e: E) {\n    match e {\n        ghost => {}\n    }\n}\n").language&.name
     refute_equal "Rattle", Blob.new("assign.rt", "fn f(mut spec: S) {\n    spec = S::default();\n}\n").language&.name
 
+    # Rattle's proof attributes live on functions, not only crates.
+    assert_equal "Rattle", Blob.new("max.rt", "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result >= x }\n{ x }\n").language.name
+    assert_equal "Rattle", Blob.new("add.rt", "#[never_panics]\npub fn add(x: u32, y: u32) -> u32 { x + y }\n").language.name
+    assert_equal "Rattle", Blob.new("greet.rt", "#[unconfined]\nfn greet() { println!(\"hi\"); }\n").language.name
+
+    # Clauses may be parenthesised, braced, or sit on the signature line.
+    assert_equal "Rattle", Blob.new("paren.rt", "fn clamp(x: i32) -> i32\n    requires (x >= 0)\n{ x }\n").language.name
+    assert_equal "Rattle", Blob.new("brace.rt", "fn id(x: i32) -> i32\n    ensures{x == result}\n{ x }\n").language.name
+    assert_equal "Rattle", Blob.new("inline.rt", "pub fn bump(n: u8) -> u8 ensures { result == n } { n }\n").language.name
+
+    # Proof vocabulary, AnTT declarations and imports have no Rust equivalent.
+    assert_equal "Rattle", Blob.new("total-if.rt", "fn at(xs: &[u8], i: usize) -> u8\n    total_if { i < xs.len() }\n{ xs[i] }\n").language.name
+    assert_equal "Rattle", Blob.new("prove.rt", "fn double(x: u32) -> u32 {\n    prove! { result == 2 * x };\n    x * 2\n}\n").language.name
+    assert_equal "Rattle", Blob.new("nat.rt", "datatype Nat {\n    Zero,\n    Succ(Nat),\n}\n").language.name
+    assert_equal "Rattle", Blob.new("import.rt", "from Core.nat use Nat\n\nfn f(n: Nat) {}\n").language.name
+
+    # A struct field called `requires` and a `spec (…)` call are Rust, not clauses.
+    refute_equal "Rattle", Blob.new("fields.rt", "pub(crate) struct O {\n    pub(crate) requires: Vec<String>,\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("call.rt", "fn f() {\n    spec (1);\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("inline-attr.rt", "#[inline]\nfn f() {}\n").language&.name
+
     # A shebang still wins over the extension.
     assert_equal "Shell", Blob.new("cube.rt", "#!/bin/sh\nmged -c cube.g\n").language.name
 

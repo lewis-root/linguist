@@ -1,0 +1,4 @@
+pub(crate) struct Options {
+    pub(crate) requires: Vec<String>,
+    pub(crate) conflicts: Vec<String>,
+}

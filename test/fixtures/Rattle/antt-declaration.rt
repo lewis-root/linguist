@@ -1,0 +1,4 @@
+datatype Nat {
+    Zero,
+    Succ(Nat),
+}

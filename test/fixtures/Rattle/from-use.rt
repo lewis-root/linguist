@@ -1,0 +1,6 @@
+from Core.nat use Nat, succ
+from Core.bool use Bool
+
+fn is_zero(n: Nat) -> Bool {
+    true
+}
