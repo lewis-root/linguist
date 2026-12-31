@@ -8,6 +8,7 @@ Last updated: 2026-12-31
 - Working branch: `rattle-rt-detection`
 - Canonical upstream PR: `github-linguist/linguist#8421`
 - Base for this work: `96466a9d`
+- Local benchmark/regression commit: `a279a9ce`
 - Rattle heuristic rules: 15
 - Upstream head at time of writing: `ed0dbfc1` (grammar/editor-only, no
   heuristic changes)
