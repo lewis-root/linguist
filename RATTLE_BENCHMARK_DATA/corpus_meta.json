@@ -1,0 +1,932 @@
+{
+  "built_at": "2026-12-31T10:00:11Z",
+  "manifest": "/workspace/project/RATTLE_BENCHMARK_DATA/repos.json",
+  "projects": {
+    "anthropics-rattle": {
+      "id": "anthropics-rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "sha": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "path": "/workspace/rattle",
+      "category": "official-compiler-stdlib-examples",
+      "scale": "very-large",
+      "description": "The official research-preview monorepo: compiler, logic, standard library, tests, examples, proof assistant.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 59151,
+      "tracked_rt": 8002,
+      "tracked_rs": 2057,
+      "available": true,
+      "observed_sha": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "sha_matches": true
+    },
+    "pingdotgg-ts-rattle": {
+      "id": "pingdotgg-ts-rattle",
+      "url": "https://github.com/pingdotgg/ts-rattle",
+      "sha": "7816fdbcce30d89ebb68157f62fccedd50874434",
+      "path": "positive/pingdotgg-ts-rattle",
+      "category": "application/compiler-port",
+      "scale": "large",
+      "description": "TypeScript 7 compiler rebuilt in Rattle.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 1627,
+      "tracked_rt": 1310,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "7816fdbcce30d89ebb68157f62fccedd50874434",
+      "sha_matches": true
+    },
+    "apenugon-rattle-seeds": {
+      "id": "apenugon-rattle-seeds",
+      "url": "https://github.com/apenugon/rattle-seeds",
+      "sha": "a3c7146d21155c28978b228251c93928bb511517",
+      "path": "positive/apenugon-rattle-seeds",
+      "category": "libraries/crypto-network",
+      "scale": "medium",
+      "description": "Pure-Rattle foundational libraries for crypto, HTTP, TLS and codecs.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 1017,
+      "tracked_rt": 267,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "a3c7146d21155c28978b228251c93928bb511517",
+      "sha_matches": true
+    },
+    "Jainakin-rattle-btc": {
+      "id": "Jainakin-rattle-btc",
+      "url": "https://github.com/Jainakin/rattle-btc",
+      "sha": "ee612140047dac31b2f8b087a4c0224c71ae93d8",
+      "path": "positive/Jainakin-rattle-btc",
+      "category": "libraries/blockchain-systems",
+      "scale": "medium",
+      "description": "Verified Bitcoin primitives and differential Rust tests.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 397,
+      "tracked_rt": 94,
+      "tracked_rs": 37,
+      "available": true,
+      "observed_sha": "ee612140047dac31b2f8b087a4c0224c71ae93d8",
+      "sha_matches": true
+    },
+    "Amir-BK-FangEngine": {
+      "id": "Amir-BK-FangEngine",
+      "url": "https://github.com/Amir-BK/FangEngine",
+      "sha": "12637701927ff3049b3d396456d132f535a68c12",
+      "path": "positive/Amir-BK-FangEngine",
+      "category": "game-engine",
+      "scale": "large",
+      "description": "Rattle game engine with Rattle examples and ordinary Rust probes/tools.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [
+        "examples/rules/probe/contract_in_rs/src/lib.rs"
+      ],
+      "notes": [
+        "One .rs probe intentionally contains Rattle contracts; excluded from ordinary-Rust negatives."
+      ],
+      "tracked_files": 1596,
+      "tracked_rt": 54,
+      "tracked_rs": 867,
+      "available": true,
+      "observed_sha": "12637701927ff3049b3d396456d132f535a68c12",
+      "sha_matches": true
+    },
+    "rattlery-rtly": {
+      "id": "rattlery-rtly",
+      "url": "https://github.com/rattlery/rtly",
+      "sha": "ce548057e8f9936556bf0fabd7cdb8afb4d6b799",
+      "path": "positive/rattlery-rtly",
+      "category": "tooling/package-manager-testdata",
+      "scale": "medium",
+      "description": "Go package manager and LSP with Rattle testdata.",
+      "primary_language": "Go",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 1131,
+      "tracked_rt": 27,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "ce548057e8f9936556bf0fabd7cdb8afb4d6b799",
+      "sha_matches": true
+    },
+    "rattle-foundation-docs": {
+      "id": "rattle-foundation-docs",
+      "url": "https://github.com/rattle-foundation/docs",
+      "sha": "df413fc9af57b223e7738ca0fff1d8c275bcefe6",
+      "path": "positive/rattle-foundation-docs",
+      "category": "docs-tutorial-examples",
+      "scale": "small",
+      "description": "Documentation examples, including a deliberate ordinary Rust example.",
+      "primary_language": "JavaScript",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [
+        "Includes one ordinary Rust example project."
+      ],
+      "tracked_files": 201,
+      "tracked_rt": 25,
+      "tracked_rs": 1,
+      "available": true,
+      "observed_sha": "df413fc9af57b223e7738ca0fff1d8c275bcefe6",
+      "sha_matches": true
+    },
+    "benelog-keratine": {
+      "id": "benelog-keratine",
+      "url": "https://github.com/benelog/keratine",
+      "sha": "b89a37b6d67041b4f380595da21621f391e6a847",
+      "path": "positive/benelog-keratine",
+      "category": "web-framework",
+      "scale": "medium",
+      "description": "Rattle web framework with ordinary Rust example applications and benchmarks.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 697,
+      "tracked_rt": 24,
+      "tracked_rs": 387,
+      "available": true,
+      "observed_sha": "b89a37b6d67041b4f380595da21621f391e6a847",
+      "sha_matches": true
+    },
+    "rattle-foundation-github-io": {
+      "id": "rattle-foundation-github-io",
+      "url": "https://github.com/rattle-foundation/rattle-foundation.github.io",
+      "sha": "36354a70c0e11c96e502675a617dbc533814eee0",
+      "path": "positive/rattle-foundation-rattle-foundation.github.io",
+      "category": "docs-tutorial-examples",
+      "scale": "small",
+      "description": "Website examples and tutorials for the foundation fork.",
+      "primary_language": "JavaScript",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 233,
+      "tracked_rt": 24,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "36354a70c0e11c96e502675a617dbc533814eee0",
+      "sha_matches": true
+    },
+    "avias8-rpui": {
+      "id": "avias8-rpui",
+      "url": "https://github.com/avias8/rpui",
+      "sha": "ae40c408f9b067586773701397634d4dff2b9502",
+      "path": "positive/avias8-rpui",
+      "category": "ui-toolkit",
+      "scale": "small",
+      "description": "A GPUI-style UI toolkit written entirely in Rattle.",
+      "primary_language": "Shell",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 35,
+      "tracked_rt": 18,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "ae40c408f9b067586773701397634d4dff2b9502",
+      "sha_matches": true
+    },
+    "BBOSdotAI-rattle-algorithms": {
+      "id": "BBOSdotAI-rattle-algorithms",
+      "url": "https://github.com/BBOSdotAI/rattle-algorithms",
+      "sha": "1f2af6f792888abe61c28d5d38837ea9f5e143c9",
+      "path": "positive/BBOSdotAI-rattle-algorithms",
+      "category": "algorithms/teaching",
+      "scale": "small",
+      "description": "Verified algorithms with counterexamples and teaching material.",
+      "primary_language": "TypeScript",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 120,
+      "tracked_rt": 14,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "1f2af6f792888abe61c28d5d38837ea9f5e143c9",
+      "sha_matches": true
+    },
+    "rattle-tools-rattle-examples": {
+      "id": "rattle-tools-rattle-examples",
+      "url": "https://github.com/rattle-tools/rattle-examples",
+      "sha": "46647aaf120a65eb8fad6e36fde1eb9da1147317",
+      "path": "positive/rattle-tools-rattle-examples",
+      "category": "examples-tests",
+      "scale": "tiny",
+      "description": "Small examples: proofs that pass and intentionally fail.",
+      "primary_language": "Shell",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 51,
+      "tracked_rt": 10,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "46647aaf120a65eb8fad6e36fde1eb9da1147317",
+      "sha_matches": true
+    },
+    "oskarfreye-rattle-dice": {
+      "id": "oskarfreye-rattle-dice",
+      "url": "https://github.com/oskarfreye/rattle-dice",
+      "sha": "495f796f9269180a76471f7367ec0023196c5cc9",
+      "path": "positive/oskarfreye-rattle-dice",
+      "category": "tiny-utility-demo",
+      "scale": "tiny",
+      "description": "Small proved random/randomness demo with modules and tests.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 35,
+      "tracked_rt": 7,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "495f796f9269180a76471f7367ec0023196c5cc9",
+      "sha_matches": true
+    },
+    "jtrefry-rattle-todo": {
+      "id": "jtrefry-rattle-todo",
+      "url": "https://github.com/jtrefry/rattle-todo",
+      "sha": "144dece8285bbd0b2356d0356a02767225a87cc7",
+      "path": "positive/jtrefry-rattle-todo",
+      "category": "cli-tool",
+      "scale": "tiny",
+      "description": "Command-line todo list with modules, file store and tests.",
+      "primary_language": "Shell",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 17,
+      "tracked_rt": 5,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "144dece8285bbd0b2356d0356a02767225a87cc7",
+      "sha_matches": true
+    },
+    "skyboardsoftware-titancodec": {
+      "id": "skyboardsoftware-titancodec",
+      "url": "https://github.com/skyboardsoftware/titancodec",
+      "sha": "5fe499aafd01aa479de918325e01b502e513fdd1",
+      "path": "positive/skyboardsoftware-titancodec",
+      "category": "tutorial-codec-tool",
+      "scale": "small",
+      "description": "Codec lesson programs in Rattle with Go and AnTT material.",
+      "primary_language": "Go",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 189,
+      "tracked_rt": 5,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "5fe499aafd01aa479de918325e01b502e513fdd1",
+      "sha_matches": true
+    },
+    "LukeLamb-verified-room-rates": {
+      "id": "LukeLamb-verified-room-rates",
+      "url": "https://github.com/LukeLamb/verified-room-rates",
+      "sha": "3e392802b4aea7f655e24d075693b8e0b07409e7",
+      "path": "positive/LukeLamb-verified-room-rates",
+      "category": "small-application",
+      "scale": "tiny",
+      "description": "Hotel rate calculator with a Rust shadow implementation and planted bugs.",
+      "primary_language": "Python",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 42,
+      "tracked_rt": 4,
+      "tracked_rs": 1,
+      "available": true,
+      "observed_sha": "3e392802b4aea7f655e24d075693b8e0b07409e7",
+      "sha_matches": true
+    },
+    "t3dotgg-v8-rattle": {
+      "id": "t3dotgg-v8-rattle",
+      "url": "https://github.com/t3dotgg/v8-rattle",
+      "sha": "a3bdc4b0d5628323857e33b74aeb49dcf4a26be5",
+      "path": "positive/t3dotgg-v8-rattle",
+      "category": "large-migration-rattle-dialect",
+      "scale": "very-large",
+      "description": "Experimental V8 15.9 machine translation into Rattle and its Rust dialect; most .rs files are Rattle-dialect output, not ordinary Rust.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rattle-dialect"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [
+        "Most .rs files are Rattle's Rust dialect, not ordinary Rust; used only in scenario C."
+      ],
+      "tracked_files": 26337,
+      "tracked_rt": 4,
+      "tracked_rs": 5378,
+      "available": true,
+      "observed_sha": "a3bdc4b0d5628323857e33b74aeb49dcf4a26be5",
+      "sha_matches": true
+    },
+    "krwg-rattle-bank": {
+      "id": "krwg-rattle-bank",
+      "url": "https://github.com/krwg/rattle-bank",
+      "sha": "49be5a8250ad4d489ec7c9f5607743b6715d62ff",
+      "path": "positive/krwg-rattle-bank",
+      "category": "teaching-app",
+      "scale": "tiny",
+      "description": "Teaching bank ledger with proved invariants.",
+      "primary_language": "Starlark",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 17,
+      "tracked_rt": 2,
+      "tracked_rs": 0,
+      "available": true,
+      "observed_sha": "49be5a8250ad4d489ec7c9f5607743b6715d62ff",
+      "sha_matches": true
+    },
+    "mikamika06-lanternwold": {
+      "id": "mikamika06-lanternwold",
+      "url": "https://github.com/mikamika06/lanternwold",
+      "sha": "2a761516dc51b22c621e5d41675cef16f976a039",
+      "path": "positive/mikamika06-lanternwold",
+      "category": "game-app",
+      "scale": "small",
+      "description": "Voxel game with a Rattle cell-index core and Rust web/native shells.",
+      "primary_language": "Rust",
+      "ground_truth": {
+        "rt": "Rattle",
+        "rs": "Rust"
+      },
+      "rs_rattle_syntax": [],
+      "notes": [],
+      "tracked_files": 97,
+      "tracked_rt": 1,
+      "tracked_rs": 33,
+      "available": true,
+      "observed_sha": "2a761516dc51b22c621e5d41675cef16f976a039",
+      "sha_matches": true
+    },
+    "tokio-rs-tokio": {
+      "id": "tokio-rs-tokio",
+      "url": "https://github.com/tokio-rs/tokio",
+      "sha": "a5f315c9d0f1b2ab1e382e5db2bcfbf680f964b7",
+      "path": "negative/tokio-rs-tokio",
+      "category": "async-runtime",
+      "ecosystem": "networking",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 900,
+      "tracked_rt": 0,
+      "tracked_rs": 824,
+      "available": true,
+      "observed_sha": "a5f315c9d0f1b2ab1e382e5db2bcfbf680f964b7",
+      "sha_matches": true
+    },
+    "serde-rs-serde": {
+      "id": "serde-rs-serde",
+      "url": "https://github.com/serde-rs/serde",
+      "sha": "8efca92505350244fc238dedb719d9d28b00bb21",
+      "path": "negative/serde-rs-serde",
+      "category": "serialization",
+      "ecosystem": "serialization",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 361,
+      "tracked_rt": 0,
+      "tracked_rs": 208,
+      "available": true,
+      "observed_sha": "8efca92505350244fc238dedb719d9d28b00bb21",
+      "sha_matches": true
+    },
+    "BurntSushi-ripgrep": {
+      "id": "BurntSushi-ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "sha": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "path": "negative/BurntSushi-ripgrep",
+      "category": "cli-search",
+      "ecosystem": "cli",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 231,
+      "tracked_rt": 0,
+      "tracked_rs": 105,
+      "available": true,
+      "observed_sha": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "sha_matches": true
+    },
+    "tokio-rs-axum": {
+      "id": "tokio-rs-axum",
+      "url": "https://github.com/tokio-rs/axum",
+      "sha": "133278535090f868058bdc2969e74d63a00fd161",
+      "path": "negative/tokio-rs-axum",
+      "category": "web-framework",
+      "ecosystem": "networking",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 516,
+      "tracked_rt": 0,
+      "tracked_rs": 310,
+      "available": true,
+      "observed_sha": "133278535090f868058bdc2969e74d63a00fd161",
+      "sha_matches": true
+    },
+    "clap-rs-clap": {
+      "id": "clap-rs-clap",
+      "url": "https://github.com/clap-rs/clap",
+      "sha": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+      "path": "negative/clap-rs-clap",
+      "category": "cli-macros",
+      "ecosystem": "cli",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 645,
+      "tracked_rt": 0,
+      "tracked_rs": 337,
+      "available": true,
+      "observed_sha": "275db34ea9ac56b0f07bba784ab77a535bb492cc",
+      "sha_matches": true
+    },
+    "diesel-rs-diesel": {
+      "id": "diesel-rs-diesel",
+      "url": "https://github.com/diesel-rs/diesel",
+      "sha": "ec31752ba9133b27814064376e5824e5e1f072c6",
+      "path": "negative/diesel-rs-diesel",
+      "category": "database-orm",
+      "ecosystem": "database",
+      "scale": "large",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 2497,
+      "tracked_rt": 0,
+      "tracked_rs": 1001,
+      "available": true,
+      "observed_sha": "ec31752ba9133b27814064376e5824e5e1f072c6",
+      "sha_matches": true
+    },
+    "dtolnay-anyhow": {
+      "id": "dtolnay-anyhow",
+      "url": "https://github.com/dtolnay/anyhow",
+      "sha": "ea6817d974606bd4208ca7279e955fb7f6c90930",
+      "path": "negative/dtolnay-anyhow",
+      "category": "error-handling",
+      "ecosystem": "small",
+      "scale": "tiny",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 54,
+      "tracked_rt": 0,
+      "tracked_rs": 37,
+      "available": true,
+      "observed_sha": "ea6817d974606bd4208ca7279e955fb7f6c90930",
+      "sha_matches": true
+    },
+    "dtolnay-thiserror": {
+      "id": "dtolnay-thiserror",
+      "url": "https://github.com/dtolnay/thiserror",
+      "sha": "03de387e3ddb2e2ab7cc3818527cf64f33d894a6",
+      "path": "negative/dtolnay-thiserror",
+      "category": "error-derive",
+      "ecosystem": "small",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 122,
+      "tracked_rt": 0,
+      "tracked_rs": 71,
+      "available": true,
+      "observed_sha": "03de387e3ddb2e2ab7cc3818527cf64f33d894a6",
+      "sha_matches": true
+    },
+    "rust-lang-log": {
+      "id": "rust-lang-log",
+      "url": "https://github.com/rust-lang/log",
+      "sha": "a2c5c94316e483a6089ea605fe970004e6f84146",
+      "path": "negative/rust-lang-log",
+      "category": "logging",
+      "ecosystem": "small",
+      "scale": "tiny",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 25,
+      "tracked_rt": 0,
+      "tracked_rs": 13,
+      "available": true,
+      "observed_sha": "a2c5c94316e483a6089ea605fe970004e6f84146",
+      "sha_matches": true
+    },
+    "serde-rs-json": {
+      "id": "serde-rs-json",
+      "url": "https://github.com/serde-rs/json",
+      "sha": "718f0a6065a20e3fc9a8a20de02e09c74cd27ac4",
+      "path": "negative/serde-rs-json",
+      "category": "json",
+      "ecosystem": "small",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 94,
+      "tracked_rt": 0,
+      "tracked_rs": 73,
+      "available": true,
+      "observed_sha": "718f0a6065a20e3fc9a8a20de02e09c74cd27ac4",
+      "sha_matches": true
+    },
+    "hyperium-hyper": {
+      "id": "hyperium-hyper",
+      "url": "https://github.com/hyperium/hyper",
+      "sha": "600df4ee23e7a387ca9e7ef45bfe63c2fd2761a4",
+      "path": "negative/hyperium-hyper",
+      "category": "networking",
+      "ecosystem": "medium",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 142,
+      "tracked_rt": 0,
+      "tracked_rs": 100,
+      "available": true,
+      "observed_sha": "600df4ee23e7a387ca9e7ef45bfe63c2fd2761a4",
+      "sha_matches": true
+    },
+    "rust-embedded-heapless": {
+      "id": "rust-embedded-heapless",
+      "url": "https://github.com/rust-embedded/heapless",
+      "sha": "2910f4b9698226c74fdc93a9b86d097a77e1b4a6",
+      "path": "negative/rust-embedded-heapless",
+      "category": "embedded",
+      "ecosystem": "small",
+      "scale": "tiny",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 54,
+      "tracked_rt": 0,
+      "tracked_rs": 37,
+      "available": true,
+      "observed_sha": "2910f4b9698226c74fdc93a9b86d097a77e1b4a6",
+      "sha_matches": true
+    },
+    "rust-lang-book": {
+      "id": "rust-lang-book",
+      "url": "https://github.com/rust-lang/book",
+      "sha": "0dc9b6b273e51160f839868c1b8287a4e4221cec",
+      "path": "negative/rust-lang-book",
+      "category": "documentation-heavy",
+      "ecosystem": "medium",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 2655,
+      "tracked_rt": 0,
+      "tracked_rs": 654,
+      "available": true,
+      "observed_sha": "0dc9b6b273e51160f839868c1b8287a4e4221cec",
+      "sha_matches": true
+    },
+    "dtolnay-syn": {
+      "id": "dtolnay-syn",
+      "url": "https://github.com/dtolnay/syn",
+      "sha": "97c8905a2ff7124484664bb37453d4bb378c6da8",
+      "path": "negative/dtolnay-syn",
+      "category": "procedural-macros",
+      "ecosystem": "small",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 169,
+      "tracked_rt": 0,
+      "tracked_rs": 135,
+      "available": true,
+      "observed_sha": "97c8905a2ff7124484664bb37453d4bb378c6da8",
+      "sha_matches": true
+    },
+    "hyperium-tonic": {
+      "id": "hyperium-tonic",
+      "url": "https://github.com/hyperium/tonic",
+      "sha": "f942524b017bc585a09c418a8b99b4060f7559b4",
+      "path": "negative/hyperium-tonic",
+      "category": "rpc-codegen",
+      "ecosystem": "medium",
+      "scale": "medium",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 915,
+      "tracked_rt": 0,
+      "tracked_rs": 545,
+      "available": true,
+      "observed_sha": "f942524b017bc585a09c418a8b99b4060f7559b4",
+      "sha_matches": true
+    },
+    "quinn-rs-quinn": {
+      "id": "quinn-rs-quinn",
+      "url": "https://github.com/quinn-rs/quinn",
+      "sha": "72f03d46210409be84d57368461779e8e5e80e9a",
+      "path": "negative/quinn-rs-quinn",
+      "category": "networking",
+      "ecosystem": "small",
+      "scale": "small",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 151,
+      "tracked_rt": 0,
+      "tracked_rs": 103,
+      "available": true,
+      "observed_sha": "72f03d46210409be84d57368461779e8e5e80e9a",
+      "sha_matches": true
+    },
+    "rust-lang-rust-analyzer": {
+      "id": "rust-lang-rust-analyzer",
+      "url": "https://github.com/rust-lang/rust-analyzer",
+      "sha": "fbe7817207cf3e3163db4a1255bd5fad30cf91bd",
+      "path": "negative/rust-lang-rust-analyzer",
+      "category": "compiler-language-tooling",
+      "ecosystem": "large",
+      "scale": "large",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 2404,
+      "tracked_rt": 0,
+      "tracked_rs": 1521,
+      "available": true,
+      "observed_sha": "fbe7817207cf3e3163db4a1255bd5fad30cf91bd",
+      "sha_matches": true
+    },
+    "bevyengine-bevy": {
+      "id": "bevyengine-bevy",
+      "url": "https://github.com/bevyengine/bevy",
+      "sha": "dcba42879860faf8513a4b53c1cc2b8b04567c04",
+      "path": "negative/bevyengine-bevy",
+      "category": "game-graphics",
+      "ecosystem": "large",
+      "scale": "large",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 3415,
+      "tracked_rt": 0,
+      "tracked_rs": 2127,
+      "available": true,
+      "observed_sha": "dcba42879860faf8513a4b53c1cc2b8b04567c04",
+      "sha_matches": true
+    },
+    "rust-lang-rust": {
+      "id": "rust-lang-rust",
+      "url": "https://github.com/rust-lang/rust",
+      "sha": "17da35858678ce18355e8833b330ce02b63b87cf",
+      "path": "negative/rust-lang-rust",
+      "category": "compiler-tests-monorepo",
+      "ecosystem": "very-large",
+      "scale": "very-large",
+      "ground_truth": {
+        "rs": "Rust"
+      },
+      "notes": [],
+      "tracked_files": 65773,
+      "tracked_rt": 0,
+      "tracked_rs": 40418,
+      "sparse_paths": [
+        "library/core/src",
+        "library/alloc/src",
+        "library/std/src",
+        "src/test",
+        "compiler/rustc_ast/src",
+        "compiler/rustc_middle/src",
+        "tests/ui"
+      ],
+      "available": true,
+      "observed_sha": "17da35858678ce18355e8833b330ce02b63b87cf",
+      "sha_matches": true
+    }
+  },
+  "raw_cases": 86102,
+  "kept_cases": 85723,
+  "duplicates": 379,
+  "duplicate_sample": [
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/kernels.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/kernels.rt",
+      "content_sha": "89912f229eef2335d59e6f63a1e14437e2b2a62c08126eb021dda5173f4ca384"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/kernels.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/kernels.rt",
+      "content_sha": "89912f229eef2335d59e6f63a1e14437e2b2a62c08126eb021dda5173f4ca384"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/operators.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/operators.rt",
+      "content_sha": "b8b784ecdf9c8b42ebb072095e6f8cf48323d4c6522c5bd7d8fbdd76f85a13a5"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/operators.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/operators.rt",
+      "content_sha": "b8b784ecdf9c8b42ebb072095e6f8cf48323d4c6522c5bd7d8fbdd76f85a13a5"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/random.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/random.rt",
+      "content_sha": "524c05ce9594240f50386ec848bc52c9d2b14630a27ff24774f6705f88af497b"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/tests/corpus/src/random.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/programs/src/random.rt",
+      "content_sha": "524c05ce9594240f50386ec848bc52c9d2b14630a27ff24774f6705f88af497b"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/theory/lowering/kit/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/theory/lowering/building/src/lib.rt",
+      "content_sha": "cfdbaab9c226eb7bfc37254470e9bf2a14b00d7d6220a495befcbdfa0ee768e8"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/theory/lowering/kit/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/optimizing/theory/lowering/building/src/lib.rt",
+      "content_sha": "cfdbaab9c226eb7bfc37254470e9bf2a14b00d7d6220a495befcbdfa0ee768e8"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/quick/tests/gaps/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/gaps/src/lib.rt",
+      "content_sha": "48a596ba6980a71ee9e1f95a8852ac71b9a4660959258046971c405e55944899"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/quick/tests/gaps/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/codegen/baseline/tests/gaps/src/lib.rt",
+      "content_sha": "48a596ba6980a71ee9e1f95a8852ac71b9a4660959258046971c405e55944899"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/backend/passes/statics/executable/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/backend/passes/recursion/executable/src/lib.rt",
+      "content_sha": "0bb7095afa1224fc41c7ce2fd86dfa7cd72fffaea32d2e36848e9afc2226df07"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/passes/statics/executable/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/backend/passes/recursion/executable/src/lib.rt",
+      "content_sha": "0bb7095afa1224fc41c7ce2fd86dfa7cd72fffaea32d2e36848e9afc2226df07"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/compiler/proving/statements/tests/cases/indents/meaning/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/compiler/proving/statements/tests/cases/guarantees/meaning/src/lib.rt",
+      "content_sha": "78365e29ac5e421b60d0ad78fbd5513b8819d5193134e7f4af9931a9b0cb0978"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/compiler/proving/statements/tests/cases/indents/meaning/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/compiler/proving/statements/tests/cases/guarantees/meaning/src/lib.rt",
+      "content_sha": "78365e29ac5e421b60d0ad78fbd5513b8819d5193134e7f4af9931a9b0cb0978"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/library/std/src/lang.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/library/core/src/lang.rt",
+      "content_sha": "5b8173e4bbe18ecb8951b4c3f74ac3e4d3565775d32b7b1136c53dea2b0cdbb2"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/library/std/src/lang.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/library/core/src/lang.rt",
+      "content_sha": "5b8173e4bbe18ecb8951b4c3f74ac3e4d3565775d32b7b1136c53dea2b0cdbb2"
+    },
+    {
+      "duplicate_id": "positive_rust_native:anthropics-rattle:rattle/tests/language/macros/modules/src/chosen/below.rs",
+      "kept_id": "positive_rust_native:anthropics-rattle:rattle/tests/language/macros/asked_modules/src/one/below.rs",
+      "content_sha": "0c59eefcec025b25ae7a6070c0fea949c438cc7483328da4cf63e36f1f97ce8f"
+    },
+    {
+      "duplicate_id": "positive_rust_native:anthropics-rattle:rattle/tests/language/macros/modules/src/declared.rs",
+      "kept_id": "positive_rust_native:anthropics-rattle:rattle/tests/language/macros/asked_modules/src/here.rs",
+      "content_sha": "932692330a53e1b4f03193a050a5b66c7147243ac6ba3f38fea7ce8889cbb87a"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/tests/language/type_ids/right/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/tests/language/type_ids/left/src/lib.rt",
+      "content_sha": "13d9df09cee62ae629eecd124fc377083194f5c88ab7243975d564a143d5cc3c"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/tests/language/type_ids/right/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/tests/language/type_ids/left/src/lib.rt",
+      "content_sha": "13d9df09cee62ae629eecd124fc377083194f5c88ab7243975d564a143d5cc3c"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/tests/programs/destructors/diamond/right/src/lib.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/tests/programs/destructors/diamond/left/src/lib.rt",
+      "content_sha": "5e834a6a0fea3fdda6575719c3e48e4de768dcd2e220491935d3fb5a6d387ae6"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/tests/programs/destructors/diamond/right/src/lib.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/tests/programs/destructors/diamond/left/src/lib.rt",
+      "content_sha": "5e834a6a0fea3fdda6575719c3e48e4de768dcd2e220491935d3fb5a6d387ae6"
+    },
+    {
+      "duplicate_id": "positive_native:anthropics-rattle:rattle/tests/rules/src/main.rt",
+      "kept_id": "positive_native:anthropics-rattle:rattle/tests/outside/src/main.rt",
+      "content_sha": "ccc4cd2b7bef75365a93898043e7ba7a465c1564884212c592168ddf11bb5739"
+    },
+    {
+      "duplicate_id": "rattle_disguised:anthropics-rattle:rattle/tests/rules/src/main.rt",
+      "kept_id": "rattle_disguised:anthropics-rattle:rattle/tests/outside/src/main.rt",
+      "content_sha": "ccc4cd2b7bef75365a93898043e7ba7a465c1564884212c592168ddf11bb5739"
+    },
+    {
+      "duplicate_id": "positive_native:pingdotgg-ts-rattle:crates/goport_util/src/diagnostics/generated/catalog.rt",
+      "kept_id": "positive_native:pingdotgg-ts-rattle:crates/goport_util/src/diagnostics/catalog.rt",
+      "content_sha": "522819b20f4f6d2f62eb152e56f489a5f1a978f81ae5678e2d03153c14b112ee"
+    }
+  ]
+}
