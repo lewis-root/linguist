@@ -945,12 +945,19 @@ disambiguations:
 # is listed in generic.yml and content decides. The patterns are Rattle-only: its
 # attributes, its contract/proof clauses (requires/ensures/ghost/...), its named
 # impls, its exit status on main, its Rust ABI, and its derivable Drop (Drop cannot
-# be derived in Rust). A clause keyword must be followed by its clause body, which
-# keeps Rust positions such as `requires (true);`, `ghost => ...` and `spec = ...` out.
+# be derived in Rust). A contract clause is only recognized after a function
+# signature and before its body, which keeps Rust struct literals such as
+# `requires { .. }` and calls such as `requires (true);` out.
 - extensions: ['.rt']
   rules:
   - language: Rattle
-    pattern: '^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{|ghost(?:[ \t]*\{|[ \t]+[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)|pin\b[ \t]+[A-Za-z_]\w*[ \t]*:|elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[)'
+    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+  - language: Rattle
+    pattern: '(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)'
+  - language: Rattle
+    pattern: '(?:^|[,{])[ \t]*pin[ \t]+[A-Za-z_]\w*[ \t]*:'
+  - language: Rattle
+    pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle
     pattern: '^\s*#!\[(?:dialect|targets|total|never_panics|unconfined)\b'
   - language: Rattle
@@ -962,11 +969,17 @@ disambiguations:
   - language: Rattle
     and:
     - pattern: '^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b'
-    - negative_pattern: '^\s*mod\s+\w+\s*\{'
+    - negative_pattern: '^\s*mod\s+\w+\s*\{(?:[ \t]*(?://[^\n]*)?\n)*fn\s+main\s*\(\s*\)\s*->\s*u8\b'
   - language: Rattle
     pattern: '^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*'
   - language: Rattle
     pattern: '^\s*(?:unsafe\s+)?extern\s+"Rattle"'
+  - language: Rattle
+    pattern: '^\s*(?:pub\s+)?asm\s+fn\b'
+  - language: Rattle
+    pattern: '^\s*#\[(?:thread_local\(uses\(|unsafe\(defines\()'
+  - language: Rattle
+    pattern: '^\s*logic\s+[A-Za-z_]\w*\s*[,{]?\s*$'
 
 - extensions: ['.s']
   rules:

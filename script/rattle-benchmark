@@ -37,9 +37,35 @@ def sample_evenly(paths, count)
   Array.new(count) { |index| paths[(index * step).floor] }
 end
 
-def detect(path, name)
-  blob = Linguist::Blob.new(name, File.binread(path))
+def detect(name, data)
+  blob = Linguist::Blob.new(name, data)
   blob.language&.name
+end
+
+# Deliberately broader than the heuristic: it includes Rattle-only syntax that the
+# heuristic does not use, so "no identifiable Rattle syntax" means the file cannot
+# be told apart from Rust by content alone.
+RATTLE_MARKERS = [
+  /^\s*#!\[(?:dialect|targets|total|never_panics|unconfined)\b/,
+  /^\s*#\[(?:total|never_panics|partial|unconfined)\b/,
+  /^\s*#\[derive_where\([^)]*\bDrop\b[^)]*\)\]/,
+  /^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]/,
+  /^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b/,
+  /^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*/,
+  /^\s*(?:unsafe\s+)?extern\s+"Rattle"/,
+  /^\s*(?:pub\s+)?asm\s+fn\b/,
+  /^\s*logic\s+[A-Za-z_]\w*\s*[,{]?\s*$/,
+  /^\s*#\[(?:str_form|slice_form|dyn_form|tail_ref_form|tail_form|sized_form|ref_form|form_in|keyed_by|uses|never_zero|macro_derive)\b/,
+  /^\s*#\[(?:thread_local\(uses\(|unsafe\(defines\()/,
+  /^\s*#\[(?:intrinsic|system_call|rust_name|rust_path|default_in_dyn|linear|long_tuples|rattlefmt|derived|mark)\b/,
+  /^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{)/,
+  /(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)/,
+  /(?:^|[,{])[ \t]*pin[ \t]+[A-Za-z_]\w*[ \t]*:/,
+  /^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[/,
+].freeze
+
+def identifiable_rattle?(data)
+  RATTLE_MARKERS.any? { |pattern| pattern.match?(data) }
 end
 
 positives = Dir.glob(File.join(rattle_dir, "**", "*.rt")).sort
@@ -51,12 +77,28 @@ abort "no negative .rt fixtures found" if negatives.empty?
 
 tp = 0
 fn = []
+marked_tp = 0
+marked_total = 0
+unmarked_tp = 0
+unmarked_total = 0
 by_category = Hash.new { |hash, key| hash[key] = [0, 0] }
 positives.each do |path|
   name = path.delete_prefix("#{rattle_dir}/")
+  data = File.binread(path)
   category = name.split("/").first(2).join("/")
+  marked = identifiable_rattle?(data)
+  detected = detect(name, data) == "Rattle"
   by_category[category][0] += 1
-  if detect(path, name) == "Rattle"
+
+  if marked
+    marked_total += 1
+    marked_tp += 1 if detected
+  else
+    unmarked_total += 1
+    unmarked_tp += 1 if detected
+  end
+
+  if detected
     tp += 1
     by_category[category][1] += 1
   else
@@ -67,7 +109,7 @@ end
 fp = []
 tn = 0
 negatives.each do |path|
-  if detect(path, File.basename(path)) == "Rattle"
+  if detect(File.basename(path), File.binread(path)) == "Rattle"
     fp << File.basename(path)
   else
     tn += 1
@@ -79,6 +121,9 @@ total_negatives = fp.length + tn
 recall = tp.fdiv(total_positives)
 precision = tp.fdiv(tp + fp.length)
 false_positive_rate = fp.length.fdiv(total_negatives)
+marked_recall = marked_total.zero? ? 0.0 : marked_tp.fdiv(marked_total)
+unmarked_recall = unmarked_total.zero? ? 0.0 : unmarked_tp.fdiv(unmarked_total)
+content_ceiling = marked_total.fdiv(total_positives)
 
 puts "Rattle benchmark"
 puts "  rattle dir: #{rattle_dir}"
@@ -93,6 +138,13 @@ puts
 puts format("  recall:    %.2f%% (%d/%d)", recall * 100, tp, total_positives)
 puts format("  precision: %.2f%% (%d/%d)", precision * 100, tp, tp + fp.length)
 puts format("  false-positive rate: %.2f%% (%d/%d)", false_positive_rate * 100, fp.length, total_negatives)
+
+puts
+puts "  identifiable Rattle syntax:"
+puts format("    %d files, recall %.2f%% (%d/%d)", marked_total, marked_recall * 100, marked_tp, marked_total)
+puts "  Rust-dialect files with no identifiable Rattle syntax:"
+puts format("    %d files, recall %.2f%% (%d/%d)", unmarked_total, unmarked_recall * 100, unmarked_tp, unmarked_total)
+puts format("  content-only ceiling: %.2f%% (%d/%d)", content_ceiling * 100, marked_total, total_positives)
 
 puts
 puts "Positives by category:"
@@ -113,5 +165,6 @@ unless fp.empty?
 end
 
 if options[:check] && (recall < 0.90 || precision < 0.99)
-  abort "\nbenchmark did not meet recall >= 90% and precision >= 99%"
+  abort "\nbenchmark did not meet recall >= 90% and precision >= 99% " \
+        "(content-only ceiling: #{format('%.2f%%', content_ceiling * 100)})"
 end

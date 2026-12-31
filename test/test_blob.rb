@@ -363,6 +363,16 @@ class TestBlob < Minitest::Test
       assert_equal "Rattle", blob.language.name, "expected #{clause} to detect Rattle"
     end
 
+    # Rattle's assembly functions and documented contract/library attributes.
+    assert_equal "Rattle", Blob.new("asm.rt", "asm fn quiet() for \"x86-64-v3\" { code }\n{}\n").language.name
+    assert_equal "Rattle", Blob.new("thread-local.rt", "#[thread_local(uses(Alloc))]\nstruct S;\n").language.name
+    assert_equal "Rattle", Blob.new("defines.rt", "#[unsafe(defines(declared::add))]\nfn add() {}\n").language.name
+
+    # Rattle's logic variables, inline ghost fields and inline pin fields.
+    assert_equal "Rattle", Blob.new("logic.rt", "fn f() -> u8\nwhere\n    l >= 1,\n    logic l\n{\n    0\n}\n").language.name
+    assert_equal "Rattle", Blob.new("ghost-field.rt", "struct S { value: u8, ghost even: { value % 2 ≡ 0 } }\n").language.name
+    assert_equal "Rattle", Blob.new("pin-field.rt", "struct S { pin future: F }\n").language.name
+
     # Rattle's exit status, named impls and Rust ABI.
     assert_equal "Rattle", Blob.new("status.rt", "fn main() -> u8 {\n    0\n}\n").language.name
     named_impl = Blob.new("named.rt", "impl Ord for Point as ByX {\n    fn cmp(&self, other: &Point) -> Ordering { Ordering::Equal }\n}\n")
@@ -381,6 +391,11 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("call.rt", "fn main() {\n    requires (true);\n}\n").language&.name
     refute_equal "Rattle", Blob.new("ghost-ident.rt", "fn f(ghost: u8) {\n    ghost as u8;\n}\n").language&.name
     refute_equal "Rattle", Blob.new("fn-requires.rt", "fn requires() {}\nfn main() {\n    requires();\n}\n").language&.name
+
+    # Rust struct literals and custom attributes may resemble Rattle syntax.
+    refute_equal "Rattle", Blob.new("struct-literal.rt", "fn f() {\n    requires { value: true };\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-attr.rt", "#[str_form(Custom)]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("plain-logic.rt", "fn logic() {}\n").language&.name
 
     # A shebang still wins over the extension.
     assert_equal "Shell", Blob.new("cube.rt", "#!/bin/sh\nmged -c cube.g\n").language.name
