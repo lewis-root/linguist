@@ -347,11 +347,14 @@ class TestBlob < Minitest::Test
     # Rattle's contract clause forms.
     [
       "requires { lo <= hi }",
+      "requires positive { lo <= hi }",
       "requires* { lo <= hi }",
       "ensures { result >= lo }",
+      "ensures sum { result ≡ n }",
       "ensures* { result <= hi }",
       "requires io { io.old ≡ [] }",
       "ensures io { length io.new ≡ 0 }",
+      "always { ⊤ }",
       "always io { ⊤ }",
       "canceled { future.new ≡ future.old }",
       "spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }",
@@ -372,6 +375,8 @@ class TestBlob < Minitest::Test
     assert_equal "Rattle", Blob.new("logic.rt", "fn f() -> u8\nwhere\n    l >= 1,\n    logic l\n{\n    0\n}\n").language.name
     assert_equal "Rattle", Blob.new("ghost-field.rt", "struct S { value: u8, ghost even: { value % 2 ≡ 0 } }\n").language.name
     assert_equal "Rattle", Blob.new("pin-field.rt", "struct S { pin future: F }\n").language.name
+    assert_equal "Rattle", Blob.new("pin-param.rt", "fn f(pin value: u8) {}\n").language.name
+    assert_equal "Rattle", Blob.new("pin-ref.rt", "fn poll(&pin mut self) {}\n").language.name
 
     # Rattle's exit status, named impls and Rust ABI.
     assert_equal "Rattle", Blob.new("status.rt", "fn main() -> u8 {\n    0\n}\n").language.name
@@ -396,6 +401,7 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("struct-literal.rt", "fn f() {\n    requires { value: true };\n}\n").language&.name
     refute_equal "Rattle", Blob.new("custom-attr.rt", "#[str_form(Custom)]\nstruct S;\n").language&.name
     refute_equal "Rattle", Blob.new("plain-logic.rt", "fn logic() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("pin-borrow.rt", "fn f(pin: u8) {\n    let _ = &pin;\n}\n").language&.name
 
     # A shebang still wins over the extension.
     assert_equal "Shell", Blob.new("cube.rt", "#!/bin/sh\nmged -c cube.g\n").language.name

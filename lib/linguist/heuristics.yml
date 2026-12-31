@@ -955,7 +955,9 @@ disambiguations:
   - language: Rattle
     pattern: '(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)'
   - language: Rattle
-    pattern: '(?:^|[,{])[ \t]*pin[ \t]+[A-Za-z_]\w*[ \t]*:'
+    pattern: '\bpin[ \t]+[A-Za-z_]\w*[ \t]*:'
+  - language: Rattle
+    pattern: '&pin[ \t]+mut\b'
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle

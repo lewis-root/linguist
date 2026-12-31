@@ -60,7 +60,8 @@ RATTLE_MARKERS = [
   /^\s*#\[(?:intrinsic|system_call|rust_name|rust_path|default_in_dyn|linear|long_tuples|rattlefmt|derived|mark)\b/,
   /^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{)/,
   /(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)/,
-  /(?:^|[,{])[ \t]*pin[ \t]+[A-Za-z_]\w*[ \t]*:/,
+  /\bpin[ \t]+[A-Za-z_]\w*[ \t]*:/,
+  /&pin[ \t]+mut\b/,
   /^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[/,
 ].freeze
 

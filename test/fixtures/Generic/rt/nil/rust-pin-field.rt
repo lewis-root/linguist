@@ -1,3 +1,11 @@
+fn borrow(pin: &u8) -> &u8 {
+    pin
+}
+
+fn reference(pin: u8) {
+    let _ = &pin;
+}
+
 struct Pin {
     pin: u8,
     spec: u8,
