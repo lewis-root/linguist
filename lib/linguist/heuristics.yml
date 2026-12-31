@@ -951,12 +951,12 @@ disambiguations:
 - extensions: ['.rt']
   rules:
   - language: Rattle
-    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*\b(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
   # Rattle also accepts the first clause on the signature line. Requiring the
   # keyword immediately after the parameter list (or return type) keeps Rust
   # `where` clauses such as `fn f<T>() where T: spec {}` out.
   - language: Rattle
-    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*?\)\s*(?:->\s*[^\n{]+)?\s*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*?\)\s*(?:->\s*[^\n{]+)?\s*\b(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
   # Keep ghost/pin fields on code lines. Excluding comment and string
   # delimiters before the field prevents prose like "{ ghost even: ..." or
   # "does not pin zeroed:" from claiming a Rust file.

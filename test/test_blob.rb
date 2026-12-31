@@ -405,6 +405,10 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("where-spec.rt", <<~RUST).language&.name
       fn f<T>() where T: for<'a> spec {}
     RUST
+    # A return type or identifier ending in "spec"/"requires" is not a clause.
+    refute_equal "Rattle", Blob.new("timespec-return.rt", "fn f() -> Timespec {\n    Timespec::zero()\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("contract-suffix.rt", "fn identity() -> i32 contract_requires { true } { 10 }\n").language&.name
+    refute_equal "Rattle", Blob.new("contract-suffix-ensures.rt", "fn identity() -> i32 contract_ensures { |_| true } { 10 }\n").language&.name
 
     # Rattle's contract clause forms.
     [
