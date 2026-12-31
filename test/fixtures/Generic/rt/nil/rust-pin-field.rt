@@ -1,0 +1,5 @@
+struct Pin {
+    pin: u8,
+    spec: u8,
+    ghost: bool,
+}

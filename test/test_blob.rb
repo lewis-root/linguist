@@ -321,18 +321,53 @@ class TestBlob < Minitest::Test
 
     contract = Blob.new("clamp.rt", <<~RATTLE)
       fn clamp(x: i32, lo: i32, hi: i32) -> i32
-          requires lo <= hi
-          ensures result >= lo
+          requires { lo <= hi }
+          ensures { result >= lo }
       {
           x
       }
     RATTLE
     assert_equal "Rattle", contract.language.name
 
+    # Inner and outer Rattle attributes, including crate-wide defaults.
+    ["#![total]", "#![never_panics]", "#![targets(\"x86_64-linux\")]",
+     "#[total]", "#[never_panics]", "#[partial]", "#[unconfined]"].each do |attribute|
+      blob = Blob.new("attribute.rt", "#{attribute}\nfn f() {}\n")
+      assert_equal "Rattle", blob.language.name, "expected #{attribute} to detect Rattle"
+    end
+
     # Contract-free application code still carries Rattle's derivable Drop.
     derive_drop = Blob.new("button.rt", "#[derive(Clone, Drop)]\nstruct Button {}\n")
     assert_equal "Rattle", derive_drop.language.name
+    derive_where = Blob.new("guard.rt", "#[derive_where(Drop)]\nstruct Guard<T>(T);\n")
+    assert_equal "Rattle", derive_where.language.name
     refute_equal "Rattle", Blob.new("plain-derive.rt", "#[derive(Debug, Clone)]\nstruct Plain {}\n").language&.name
+    refute_equal "Rattle", Blob.new("plain-derive-where.rt", "#[derive_where(Clone)]\nstruct Plain<T>(T);\n").language&.name
+
+    # Rattle's contract clause forms.
+    [
+      "requires { lo <= hi }",
+      "requires* { lo <= hi }",
+      "ensures { result >= lo }",
+      "ensures* { result <= hi }",
+      "requires io { io.old ≡ [] }",
+      "ensures io { length io.new ≡ 0 }",
+      "always io { ⊤ }",
+      "canceled { future.new ≡ future.old }",
+      "spec { λ run. limited_to (λ _ _. no_effects) this-clauses run }",
+      "total_if { ⊤ }",
+      "panics_only_if { ⊥ }",
+      "ghost limit: { ℕ }",
+    ].each do |clause|
+      blob = Blob.new("clause.rt", "fn f()\n    #{clause}\n{\n}\n")
+      assert_equal "Rattle", blob.language.name, "expected #{clause} to detect Rattle"
+    end
+
+    # Rattle's exit status, named impls and Rust ABI.
+    assert_equal "Rattle", Blob.new("status.rt", "fn main() -> u8 {\n    0\n}\n").language.name
+    named_impl = Blob.new("named.rt", "impl Ord for Point as ByX {\n    fn cmp(&self, other: &Point) -> Ordering { Ordering::Equal }\n}\n")
+    assert_equal "Rattle", named_impl.language.name
+    assert_equal "Rattle", Blob.new("abi.rt", "extern \"Rattle\" fn allocate(size: usize) -> *mut u8;\n").language.name
 
     # .rt is shared with other formats, so Rust sources, React Templates markup
     # and raytracer scenes stay unclassified instead of becoming Rattle.
@@ -343,6 +378,9 @@ class TestBlob < Minitest::Test
     # Rust positions that merely contain a clause keyword are not contracts.
     refute_equal "Rattle", Blob.new("match.rt", "fn f(e: E) {\n    match e {\n        ghost => {}\n    }\n}\n").language&.name
     refute_equal "Rattle", Blob.new("assign.rt", "fn f(mut spec: S) {\n    spec = S::default();\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("call.rt", "fn main() {\n    requires (true);\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("ghost-ident.rt", "fn f(ghost: u8) {\n    ghost as u8;\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("fn-requires.rt", "fn requires() {}\nfn main() {\n    requires();\n}\n").language&.name
 
     # A shebang still wins over the extension.
     assert_equal "Shell", Blob.new("cube.rt", "#!/bin/sh\nmged -c cube.g\n").language.name

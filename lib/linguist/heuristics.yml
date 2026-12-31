@@ -943,18 +943,30 @@ disambiguations:
     pattern: '^[ \t]*:(?:local|global)[ \t]+[A-Za-z0-9]+(?:[ \t;]|\r?$)'
 # Rattle: .rt is also used by React Templates and by raytracer scene formats, so it
 # is listed in generic.yml and content decides. The patterns are Rattle-only: its
-# inner attributes, its contract/proof clauses (requires/ensures/ghost/...), which
-# have no Rust counterpart, and its derivable Drop (Drop cannot be derived in Rust).
-# A clause must begin an expression, which keeps Rust
-# positions such as `ghost => ...`, `spec = ...` and struct fields out.
+# attributes, its contract/proof clauses (requires/ensures/ghost/...), its named
+# impls, its exit status on main, its Rust ABI, and its derivable Drop (Drop cannot
+# be derived in Rust). A clause keyword must be followed by its clause body, which
+# keeps Rust positions such as `requires (true);`, `ghost => ...` and `spec = ...` out.
 - extensions: ['.rt']
   rules:
   - language: Rattle
-    pattern: '^\s*#!\[(?:dialect|targets|total|never_panics)\b'
+    pattern: '^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{|ghost(?:[ \t]*\{|[ \t]+[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)|pin\b[ \t]+[A-Za-z_]\w*[ \t]*:|elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[)'
   - language: Rattle
-    pattern: '^\s*(?:requires|ensures|always|ghost|spec|elim|pin|total_if|panics_only_if)\b[ \t]+(?![=:,.;)\]])\S'
+    pattern: '^\s*#!\[(?:dialect|targets|total|never_panics|unconfined)\b'
+  - language: Rattle
+    pattern: '^\s*#\[(?:total|never_panics|partial|unconfined)\b'
+  - language: Rattle
+    pattern: '^\s*#\[derive_where\([^)]*\bDrop\b[^)]*\)\]'
   - language: Rattle
     pattern: '^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]'
+  - language: Rattle
+    and:
+    - pattern: '^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b'
+    - negative_pattern: '\A\s*mod\s+\w+\s*\{'
+  - language: Rattle
+    pattern: '^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*'
+  - language: Rattle
+    pattern: '^\s*(?:unsafe\s+)?extern\s+"Rattle"'
 
 - extensions: ['.s']
   rules:

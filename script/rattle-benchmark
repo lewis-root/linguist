@@ -1,0 +1,117 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Measures Rattle detection against the official anthropics/rattle sources and
+# the repository's non-Rattle .rt fixtures. Detection goes through Blob#language,
+# so it exercises the same strategies as Linguist itself.
+
+require "optparse"
+
+$LOAD_PATH.unshift File.expand_path("../lib", __dir__)
+require "linguist"
+
+options = {
+  rattle_dir: ENV["RATTLE_DIR"],
+  sample: nil,
+  check: false,
+}
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: script/rattle-benchmark [options]"
+  opts.on("--rattle-dir DIR", "Path to an anthropics/rattle checkout") { |value| options[:rattle_dir] = value }
+  opts.on("--sample N", Integer, "Deterministically sample N positive files") { |value| options[:sample] = value }
+  opts.on("--check", "Exit non-zero unless recall is at least 90% and precision at least 99%") do
+    options[:check] = true
+  end
+end.parse!
+
+rattle_dir = options[:rattle_dir]
+unless rattle_dir && Dir.exist?(rattle_dir)
+  abort "set --rattle-dir or RATTLE_DIR to an anthropics/rattle checkout"
+end
+
+def sample_evenly(paths, count)
+  return paths if count.nil? || count >= paths.length
+
+  step = paths.length.fdiv(count)
+  Array.new(count) { |index| paths[(index * step).floor] }
+end
+
+def detect(path, name)
+  blob = Linguist::Blob.new(name, File.binread(path))
+  blob.language&.name
+end
+
+positives = Dir.glob(File.join(rattle_dir, "**", "*.rt")).sort
+positives = sample_evenly(positives, options[:sample])
+negatives = Dir.glob(File.expand_path("../test/fixtures/Generic/rt/nil/*.rt", __dir__)).sort
+
+abort "no positive .rt files found under #{rattle_dir}" if positives.empty?
+abort "no negative .rt fixtures found" if negatives.empty?
+
+tp = 0
+fn = []
+by_category = Hash.new { |hash, key| hash[key] = [0, 0] }
+positives.each do |path|
+  name = path.delete_prefix("#{rattle_dir}/")
+  category = name.split("/").first(2).join("/")
+  by_category[category][0] += 1
+  if detect(path, name) == "Rattle"
+    tp += 1
+    by_category[category][1] += 1
+  else
+    fn << name
+  end
+end
+
+fp = []
+tn = 0
+negatives.each do |path|
+  if detect(path, File.basename(path)) == "Rattle"
+    fp << File.basename(path)
+  else
+    tn += 1
+  end
+end
+
+total_positives = tp + fn.length
+total_negatives = fp.length + tn
+recall = tp.fdiv(total_positives)
+precision = tp.fdiv(tp + fp.length)
+false_positive_rate = fp.length.fdiv(total_negatives)
+
+puts "Rattle benchmark"
+puts "  rattle dir: #{rattle_dir}"
+puts "  positives:  #{total_positives}"
+puts "  negatives:  #{total_negatives}"
+puts
+puts "  true positives:  #{tp}"
+puts "  false negatives: #{fn.length}"
+puts "  false positives: #{fp.length}"
+puts "  true negatives:  #{tn}"
+puts
+puts format("  recall:    %.2f%% (%d/%d)", recall * 100, tp, total_positives)
+puts format("  precision: %.2f%% (%d/%d)", precision * 100, tp, tp + fp.length)
+puts format("  false-positive rate: %.2f%% (%d/%d)", false_positive_rate * 100, fp.length, total_negatives)
+
+puts
+puts "Positives by category:"
+by_category.sort_by { |_key, (total, _detected)| -total }.each do |key, (total, detected)|
+  puts format("  %-30s %5d/%-5d %6.2f%%", key, detected, total, detected.fdiv(total) * 100)
+end
+
+unless fn.empty?
+  puts
+  puts "Sample false negatives:"
+  fn.first(20).each { |name| puts "  #{name}" }
+end
+
+unless fp.empty?
+  puts
+  puts "False positives:"
+  fp.each { |name| puts "  #{name}" }
+end
+
+if options[:check] && (recall < 0.90 || precision < 0.99)
+  abort "\nbenchmark did not meet recall >= 90% and precision >= 99%"
+end
