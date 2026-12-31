@@ -476,6 +476,8 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("match.rt", "fn f(e: E) {\n    match e {\n        ghost => {}\n    }\n}\n").language&.name
     refute_equal "Rattle", Blob.new("assign.rt", "fn f(mut spec: S) {\n    spec = S::default();\n}\n").language&.name
     refute_equal "Rattle", Blob.new("call.rt", "fn main() {\n    requires (true);\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("call-ensures.rt", "fn main() {\n    ensures (true);\n}\n").language&.name
+    refute_equal "Rattle", Blob.new("call-always.rt", "fn main() {\n    always (true);\n}\n").language&.name
     refute_equal "Rattle", Blob.new("ghost-ident.rt", "fn f(ghost: u8) {\n    ghost as u8;\n}\n").language&.name
     refute_equal "Rattle", Blob.new("fn-requires.rt", "fn requires() {}\nfn main() {\n    requires();\n}\n").language&.name
 
