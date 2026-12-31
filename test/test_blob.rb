@@ -375,8 +375,14 @@ class TestBlob < Minitest::Test
     assert_equal "Rattle", Blob.new("logic.rt", "fn f() -> u8\nwhere\n    l >= 1,\n    logic l\n{\n    0\n}\n").language.name
     assert_equal "Rattle", Blob.new("ghost-field.rt", "struct S { value: u8, ghost even: { value % 2 ≡ 0 } }\n").language.name
     assert_equal "Rattle", Blob.new("pin-field.rt", "struct S { pin future: F }\n").language.name
+    assert_equal "Rattle", Blob.new("pub-pin-field.rt", "pub struct S { pub pin future: F }\n").language.name
     assert_equal "Rattle", Blob.new("pin-param.rt", "fn f(pin value: u8) {}\n").language.name
     assert_equal "Rattle", Blob.new("pin-ref.rt", "fn poll(&pin mut self) {}\n").language.name
+    refute_equal "Rattle", Blob.new("pin-comment.rt", "/// The test does not pin zeroed: counters.\nfn normalize() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("pin-ref-comment.rt", "/// A `&pin mut` reference in prose.\nfn normalize() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("pin-ref-string.rt", "fn note() { let _ = \"a &pin mut reference\"; }\n").language&.name
+    refute_equal "Rattle", Blob.new("ghost-prose.rt", "/// { ghost even: { true } }\nfn f() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("pin-prose.rt", "// { pin future: F }\nfn f() {}\n").language&.name
 
     # Rattle's exit status, named impls and Rust ABI.
     assert_equal "Rattle", Blob.new("status.rt", "fn main() -> u8 {\n    0\n}\n").language.name

@@ -1,5 +1,6 @@
 pub struct Task<F> {
     pin future: F,
+    pub pin inner: F,
 }
 
 fn unwrap_or_zero(value: Option<u8>) -> u8

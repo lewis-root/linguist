@@ -952,12 +952,15 @@ disambiguations:
   rules:
   - language: Rattle
     pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+  # Keep ghost/pin fields on code lines. Excluding comment and string
+  # delimiters before the field prevents prose like "{ ghost even: ..." or
+  # "does not pin zeroed:" from claiming a Rust file.
   - language: Rattle
-    pattern: '(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)'
+    pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{][ \t]*)?ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)'
   - language: Rattle
-    pattern: '\bpin[ \t]+[A-Za-z_]\w*[ \t]*:'
+    pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+[A-Za-z_]\w*[ \t]*:'
   - language: Rattle
-    pattern: '&pin[ \t]+mut\b'
+    pattern: '(?:^|[,{(:=])[ \t]*&pin[ \t]+mut\b'
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle
