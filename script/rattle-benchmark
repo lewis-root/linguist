@@ -14,12 +14,16 @@ options = {
   rattle_dir: ENV["RATTLE_DIR"],
   sample: nil,
   check: false,
+  all_entries: false,
 }
 
 OptionParser.new do |opts|
   opts.banner = "Usage: script/rattle-benchmark [options]"
   opts.on("--rattle-dir DIR", "Path to an anthropics/rattle checkout") { |value| options[:rattle_dir] = value }
   opts.on("--sample N", Integer, "Deterministically sample N positive files") { |value| options[:sample] = value }
+  opts.on("--all-entries", "Count symlink aliases separately instead of deduplicating by realpath") do
+    options[:all_entries] = true
+  end
   opts.on("--check", "Exit non-zero unless recall is at least 90% and precision at least 99%") do
     options[:check] = true
   end
@@ -59,9 +63,9 @@ RATTLE_MARKERS = [
   /^\s*#\[(?:thread_local\(uses\(|unsafe\(defines\()/,
   /^\s*#\[(?:intrinsic|system_call|rust_name|rust_path|default_in_dyn|linear|long_tuples|rattlefmt|derived|mark)\b/,
   /^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{)/,
-  /(?:^|[,{])[ \t]*ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)/,
-  /\bpin[ \t]+[A-Za-z_]\w*[ \t]*:/,
-  /&pin[ \t]+mut\b/,
+  /^[ \t]*(?:[^\/"\x27\n]*?[,{][ \t]*)?ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)/,
+  /^[ \t]*(?:[^\/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+[A-Za-z_]\w*[ \t]*:/,
+  /(?:^|[,{(:=])[ \t]*&pin[ \t]+mut\b/,
   /^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[/,
 ].freeze
 
@@ -69,7 +73,9 @@ def identifiable_rattle?(data)
   RATTLE_MARKERS.any? { |pattern| pattern.match?(data) }
 end
 
-positives = Dir.glob(File.join(rattle_dir, "**", "*.rt")).sort
+entries = Dir.glob(File.join(rattle_dir, "**", "*.rt")).sort
+unique_entries = entries.uniq { |path| File.realpath(path) }
+positives = options[:all_entries] ? entries : unique_entries
 positives = sample_evenly(positives, options[:sample])
 negatives = Dir.glob(File.expand_path("../test/fixtures/Generic/rt/nil/*.rt", __dir__)).sort
 
@@ -82,13 +88,16 @@ marked_tp = 0
 marked_total = 0
 unmarked_tp = 0
 unmarked_total = 0
+other_languages = Hash.new { |hash, key| hash[key] = [] }
 by_category = Hash.new { |hash, key| hash[key] = [0, 0] }
 positives.each do |path|
   name = path.delete_prefix("#{rattle_dir}/")
   data = File.binread(path)
   category = name.split("/").first(2).join("/")
   marked = identifiable_rattle?(data)
-  detected = detect(name, data) == "Rattle"
+  detected_language = detect(name, data)
+  detected = detected_language == "Rattle"
+  other_languages[detected_language] << name unless detected_language.nil? || detected
   by_category[category][0] += 1
 
   if marked
@@ -128,7 +137,9 @@ content_ceiling = marked_total.fdiv(total_positives)
 
 puts "Rattle benchmark"
 puts "  rattle dir: #{rattle_dir}"
-puts "  positives:  #{total_positives}"
+puts "  entries:    #{entries.length}"
+puts "  unique:     #{unique_entries.length}"
+puts "  evaluated:  #{total_positives}"
 puts "  negatives:  #{total_negatives}"
 puts
 puts "  true positives:  #{tp}"
@@ -163,6 +174,15 @@ unless fp.empty?
   puts
   puts "False positives:"
   fp.each { |name| puts "  #{name}" }
+end
+
+unless other_languages.empty?
+  puts
+  puts "Non-Rattle detections:"
+  other_languages.sort_by { |_language, names| -names.length }.each do |language, names|
+    puts format("  %-30s %5d", language, names.length)
+    names.first(5).each { |name| puts "    #{name}" }
+  end
 end
 
 if options[:check] && (recall < 0.90 || precision < 0.99)
