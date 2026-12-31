@@ -46,7 +46,7 @@ end
 # heuristic does not use, so "no identifiable Rattle syntax" means the file cannot
 # be told apart from Rust by content alone.
 RATTLE_MARKERS = [
-  /^\s*#!\[(?:dialect|targets|total|never_panics|unconfined)\b/,
+  /^\s*#!\[(?:dialect|targets|total|never_panics)\b/,
   /^\s*#\[(?:total|never_panics|partial|unconfined)\b/,
   /^\s*#\[derive_where\([^)]*\bDrop\b[^)]*\)\]/,
   /^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]/,

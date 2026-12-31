@@ -961,7 +961,7 @@ disambiguations:
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle
-    pattern: '^\s*#!\[(?:dialect|targets|total|never_panics|unconfined)\b'
+    pattern: '^\s*#!\[(?:dialect|targets|total|never_panics)\b'
   - language: Rattle
     pattern: '^\s*#\[(?:total|never_panics|partial|unconfined)\b'
   - language: Rattle
