@@ -361,6 +361,51 @@ class TestBlob < Minitest::Test
     refute_equal "Rattle", Blob.new("plain-derive.rt", "#[derive(Debug, Clone)]\nstruct Plain {}\n").language&.name
     refute_equal "Rattle", Blob.new("plain-derive-where.rt", "#[derive_where(Clone)]\nstruct Plain<T>(T);\n").language&.name
 
+    # Rattle's compiler-backed declaration attributes from the real standard
+    # library, intrinsic and FFI crates.
+    assert_equal "Rattle", Blob.new("intrinsic.rt", <<~RATTLE).language.name
+      #[intrinsic = "size_of"]
+      pub fn size_of<T>() -> usize;
+    RATTLE
+    assert_equal "Rattle", Blob.new("system-call.rt", <<~RATTLE).language.name
+      #[system_call = "read"]
+      unsafe fn raw_read(file: u32, buffer: *mut u8, size: usize) -> isize;
+    RATTLE
+    assert_equal "Rattle", Blob.new("foreign-path.rt", <<~RATTLE).language.name
+      #[rust_path = "std::primitive"]
+      extern "Rust" {
+          #[rust_name = "u64::isqrt"]
+          fn isqrt(value: u64) -> u64;
+      }
+    RATTLE
+    assert_equal "Rattle", Blob.new("derived-tuple.rt", <<~RATTLE).language.name
+      #[derived]
+      impl<T> Clone for (T,) {}
+    RATTLE
+    assert_equal "Rattle", Blob.new("long-tuples.rt", <<~RATTLE).language.name
+      #[long_tuples]
+      impl<A, B> Marker for (A, B) {}
+    RATTLE
+    assert_equal "Rattle", Blob.new("macro-derive.rt", <<~RATTLE).language.name
+      #[macro_derive(attributes(code, default))]
+      macro_rules! Coded { derive() ($($item:tt)*) => {}; }
+    RATTLE
+    assert_equal "Rattle", Blob.new("macro-derive-helper.rt", <<~RATTLE).language.name
+      #[macro_derive(attributes(base, code))]
+      macro_rules! Coded {
+          derive() ($($item:tt)*) => {};
+      }
+    RATTLE
+
+    # The first Rattle clause may sit on the function signature line.
+    assert_equal "Rattle", Blob.new("inline-clause.rt", <<~RATTLE).language.name
+      pub fn applied() -> u8 ensures { result ≡ 3 }
+      { 3 }
+    RATTLE
+    refute_equal "Rattle", Blob.new("where-spec.rt", <<~RUST).language&.name
+      fn f<T>() where T: for<'a> spec {}
+    RUST
+
     # Rattle's contract clause forms.
     [
       "requires { lo <= hi }",
@@ -437,6 +482,14 @@ class TestBlob < Minitest::Test
     # Rust struct literals and custom attributes may resemble Rattle syntax.
     refute_equal "Rattle", Blob.new("struct-literal.rt", "fn f() {\n    requires { value: true };\n}\n").language&.name
     refute_equal "Rattle", Blob.new("custom-attr.rt", "#[str_form(Custom)]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-intrinsic.rt", "#[intrinsic]\nfn f() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-system-call.rt", "#[system_call]\nfn f() {}\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-rust-path.rt", "#[rust_path]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("rust-path-without-extern.rt", "#[rust_path = \"custom\"]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-derived.rt", "#[derived]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-long-tuples.rt", "#[long_tuples]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-macro-derive.rt", "#[macro_derive]\nstruct S;\n").language&.name
+    refute_equal "Rattle", Blob.new("custom-macro-attr.rt", "#[macro_derive(attributes(custom))]\nstruct S;\n").language&.name
     refute_equal "Rattle", Blob.new("plain-logic.rt", "fn logic() {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-borrow.rt", "fn f(pin: u8) {\n    let _ = &pin;\n}\n").language&.name
 

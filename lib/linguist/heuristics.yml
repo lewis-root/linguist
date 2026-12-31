@@ -952,6 +952,11 @@ disambiguations:
   rules:
   - language: Rattle
     pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+  # Rattle also accepts the first clause on the signature line. Requiring the
+  # keyword immediately after the parameter list (or return type) keeps Rust
+  # `where` clauses such as `fn f<T>() where T: spec {}` out.
+  - language: Rattle
+    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*?\)\s*(?:->\s*[^\n{]+)?\s*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
   # Keep ghost/pin fields on code lines. Excluding comment and string
   # delimiters before the field prevents prose like "{ ghost even: ..." or
   # "does not pin zeroed:" from claiming a Rust file.
@@ -966,6 +971,19 @@ disambiguations:
     pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)(?:pub[ \t]+)?pin[ \t]+(?:[A-Za-z_]\w*|self)[ \t]*(?:[,)>\]\};]|$)'
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
+  # Rattle's compiler-backed attributes. Rust accepts unknown attributes, but
+  # these exact forms are emitted by Rattle's intrinsic/system-call/FFI
+  # machinery and do not occur in the ordinary-Rust negative corpus.
+  - language: Rattle
+    pattern: '^\s*#\[(?:intrinsic|system_call)\s*=\s*"[^"\n]+"\]'
+  - language: Rattle
+    and:
+    - pattern: '^\s*#\[rust_path\s*=\s*"[^"\n]+"\]'
+    - pattern: '^\s*extern\s+"Rust"'
+  - language: Rattle
+    pattern: '^\s*#\[(?:derived|long_tuples)\]\s*\n[ \t]*impl\b'
+  - language: Rattle
+    pattern: '^\s*#\[macro_derive\s*\([^\n]*\]\s*\n[ \t]*macro_rules!\s+[A-Za-z_]\w*(?:[^\n]*\bderive|[^\n]*\n[ \t]*derive)\s*\('
   - language: Rattle
     pattern: '^\s*#!\[(?:dialect|targets|total|never_panics)\b'
   - language: Rattle
