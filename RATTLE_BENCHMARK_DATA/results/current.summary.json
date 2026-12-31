@@ -1,7 +1,7 @@
 {
   "implementation_root": "/workspace/project",
-  "implementation_head": "e33e1df878d98ede08c855900ae1abd5c8968018",
-  "heuristics_sha256": "ed279beef6579d11e45cfc23d2cd21f004cf5edd7302039ea66acc1e51eca2e6",
+  "implementation_head": "f9aa7bc5b4dd132c5c27b359ecf325868470750c",
+  "heuristics_sha256": "db02d99ef6ad8897fa7f5d4a70d73b721143d86599d1e8d90657b3a990383cdf",
   "scenarios": {
     "positive_rust_native": {
       "n": 3360,
@@ -1883,6 +1883,91 @@
         "tn": 3,
         "fn": 0,
         "intentional_override": 2
+      }
+    }
+  },
+  "splits": {
+    "unknown": {
+      "positive_rust_native": {
+        "n": 3360,
+        "correct": 3360,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3360,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 9519,
+        "correct": 7186,
+        "tp": 7186,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2333,
+        "intentional_override": 12
+      },
+      "rattle_disguised": {
+        "n": 9519,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 9519,
+        "intentional_override": 0
+      },
+      "rattle_rs": {
+        "n": 1,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      },
+      "rattle_dialect_rs": {
+        "n": 200,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 200,
+        "intentional_override": 0
+      },
+      "negative_native": {
+        "n": 31409,
+        "correct": 31409,
+        "tp": 0,
+        "fp": 0,
+        "tn": 31409,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 31409,
+        "correct": 31409,
+        "tp": 0,
+        "fp": 0,
+        "tn": 31409,
+        "fn": 0,
+        "intentional_override": 2932
+      },
+      "synthetic": {
+        "n": 56,
+        "correct": 56,
+        "tp": 30,
+        "fp": 0,
+        "tn": 26,
+        "fn": 0,
+        "intentional_override": 2
+      },
+      "mixed": {
+        "n": 250,
+        "correct": 242,
+        "tp": 92,
+        "fp": 0,
+        "tn": 150,
+        "fn": 8,
+        "intentional_override": 10
       }
     }
   },
