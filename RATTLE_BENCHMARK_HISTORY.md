@@ -27,10 +27,10 @@ Before/after against the same corpus:
 | Current | 7,186 | 0 | 75.49% | 100.00% |
 | Upstream | 6,621 | 1 | 69.56% | 99.99% |
 
-The 114 false positives fixed were 97 named-impl matches on qualified types,
-22 `&pin mut` Rust pin-ergonomics matches, and one proc-macro `Drop` derive.
-The 12 true-positive loss is the intentional removal of `&pin mut` comments
-and strings; pinned type positions recovered two files.
+The 121 false positives fixed were 97 named-impl matches on qualified types,
+22 `&pin mut` Rust pin-ergonomics matches, one loose pin-field match, and one
+proc-macro `Drop` derive. The 12 true-positive loss is the intentional removal
+of `&pin mut` comments and strings; pinned type positions recovered two files.
 
 The content-only ceiling is 7,223 / 9,519 = 75.88%. The 90% target is therefore
 unreachable without classifying 1,344 files that have no Rattle-specific
