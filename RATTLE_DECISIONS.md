@@ -18,6 +18,8 @@ Accepted signals include:
   `#![dialect(...)]`;
 - function contracts with braced bodies, including `requires`, `ensures`,
   `always`, `total_if`, `panics_only_if`, `canceled`, and `spec`;
+- contracts on `safe fn` ABI declarations, such as
+  `pub safe fn read(...) -> usize ensures { ... }`;
 - named, starred (`requires*`/`ensures*`) and `io` clauses;
 - `fn main() -> u8`, `impl ... as Name`, `extern "Rattle"`, `asm fn`;
 - `pin` fields, parameters and pinned type positions (`pin T`, `pin self`),

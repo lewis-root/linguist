@@ -951,7 +951,7 @@ disambiguations:
 - extensions: ['.rt']
   rules:
   - language: Rattle
-    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
+    pattern: '^\s*(?:(?:pub(?:\s*\([^)]*\))?|default|async|unsafe|safe|const|extern\s+"[^"]*")\s+)*fn\b[^\n{]*\n(?:[^\n{]*\n)*?[ \t]*(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{'
   # Keep ghost/pin fields on code lines. Excluding comment and string
   # delimiters before the field prevents prose like "{ ghost even: ..." or
   # "does not pin zeroed:" from claiming a Rust file.

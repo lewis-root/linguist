@@ -35,6 +35,39 @@ heuristic-adjusted positive counts are 7,186/9,519 (75.49%) and 7,186/9,507
 (75.59%). The synthetic suite is 56/56 correct (30 positive, 26 negative), and
 all 3,360 ordinary Rust `.rs` files remain Rust.
 
+## Independent validation (2026-12-31)
+
+A second content-only benchmark uses 13 Rattle projects and 12 non-Rattle
+projects not present in `RATTLE_BENCHMARK_DATA`. It has 2,839 unique positive
+`.rt` files, 4,457 ambiguous negatives, and 14,927 total negatives; every label
+comes from `Linguist::Blob#language`. See `RATTLE_INDEPENDENT_DATA/README.md`.
+
+| Metric | Current |
+|---|---:|
+| Positive TP / FN | 2,417 / 422 |
+| File-weighted recall | 85.14% |
+| Ambiguous-negative FP / TN | 0 / 4,457 |
+| Precision | 100.00% |
+| Validation recall | 92.28% (490 / 531) |
+| Held-out recall | 83.49% (1,927 / 2,308) |
+| Project-macro recall | 93.65% |
+
+The independent corpus again shows a content ceiling: 421 of 422 false
+negatives have no Rattle-specific marker in the first 50 KiB, and one has
+`#[total]` only after that window. All 2,417 marker-bearing positives are
+detected. The project-macro figure is above 90%, but file-weighted recall is
+not; the two large outliers are `midagedev-battle` (370 / 545) and
+`kixel-ai-snek` (1,188 / 1,394). Eleven of the 13 projects are at or above
+90%; the other two are mostly unmarked Rust-dialect Rattle code.
+
+The independent benchmark also covers the Rattle ABI form
+`pub safe fn ... ensures { ... }`, which the earlier function-signature prefix
+missed. Adding `safe` to that prefix recovered two validation files and no
+negative files (2,415 to 2,417 true positives, zero false positives).
+
+
+all 3,360 ordinary Rust `.rs` files remain Rust.
+
 The 90% target is not reachable from content alone on this corpus. Only 7,223
 of the 9,519 positives (75.88%) contain any Rattle-specific marker at all; the
 remaining 2,296 are plain Rust-dialect files, comments, or strings. The

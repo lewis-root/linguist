@@ -1,0 +1,3901 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "generated": "2026-12-31",
+    "benchmark_root": "/workspace/independent/repos",
+    "positive": [
+      {
+        "id": "reachjalil-lemmadb",
+        "url": "https://github.com/reachjalil/lemmadb",
+        "sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+        "path": "reachjalil-lemmadb",
+        "category": "application/database",
+        "scale": "medium",
+        "description": "PostgreSQL-compatible database; core written in Rattle with contracts",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1009,
+        "tracked_rt": 14,
+        "tracked_rs": 109,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "jrusso1020-rattle-pack",
+        "url": "https://github.com/jrusso1020/rattle-pack",
+        "sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+        "path": "jrusso1020-rattle-pack",
+        "category": "libraries/examples",
+        "scale": "medium",
+        "description": "HTTP, PostgreSQL, data, property-test and fault-injection Rattle libraries",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 600,
+        "tracked_rt": 16,
+        "tracked_rs": 259,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "discordRT-discord.rt",
+        "url": "https://github.com/discordRT/discord.rt",
+        "sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+        "path": "discordRT-discord.rt",
+        "category": "application/network",
+        "scale": "large",
+        "description": "Direct Discord REST/Gateway/Voice implementation in Rattle",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 146,
+        "tracked_rt": 91,
+        "tracked_rs": 0,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "moq-dev-metrics",
+        "url": "https://github.com/moq-dev/metrics",
+        "sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+        "path": "moq-dev-metrics",
+        "category": "tooling/metrics",
+        "scale": "large",
+        "description": "MoQ metrics engine with Rattle alert/evaluation code",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 524,
+        "tracked_rt": 164,
+        "tracked_rs": 25,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "jsl-cascabel",
+        "url": "https://github.com/jsl/cascabel",
+        "sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+        "path": "jsl-cascabel",
+        "category": "web-framework",
+        "scale": "large",
+        "description": "Experimental Rattle web server/framework with contracts",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 2443,
+        "tracked_rt": 232,
+        "tracked_rs": 649,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "rattlerack-rack",
+        "url": "https://github.com/rattlerack/rack",
+        "sha": "a539cb746465524cf38228740becaf258ea1b296",
+        "path": "rattlerack-rack",
+        "category": "package-manager/compiler-tooling",
+        "scale": "medium",
+        "description": "Rattle package manager, registry and compiler tooling",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1327,
+        "tracked_rt": 14,
+        "tracked_rs": 398,
+        "split": "validation",
+        "source_kind": "positive"
+      },
+      {
+        "id": "alt-research-eth-cl-rattle",
+        "url": "https://github.com/alt-research/eth-cl-rattle",
+        "sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+        "path": "alt-research-eth-cl-rattle",
+        "category": "blockchain-client",
+        "scale": "large",
+        "description": "Ethereum consensus client with Rattle proof roots",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 947,
+        "tracked_rt": 41,
+        "tracked_rs": 612,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "RitOnchain-opentick",
+        "url": "https://github.com/RitOnchain/opentick",
+        "sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+        "path": "RitOnchain-opentick",
+        "category": "application/ui",
+        "scale": "small",
+        "description": "TradingView alternative with Rattle core crates",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 45,
+        "tracked_rt": 12,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "openplatform-labs-madang",
+        "url": "https://github.com/openplatform-labs/madang",
+        "sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+        "path": "openplatform-labs-madang",
+        "category": "application/erp",
+        "scale": "medium",
+        "description": "ERP application; proved ledger core in Rattle",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1443,
+        "tracked_rt": 1,
+        "tracked_rs": 1024,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "mikolalysenko-ratnes",
+        "url": "https://github.com/mikolalysenko/ratnes",
+        "sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+        "path": "mikolalysenko-ratnes",
+        "category": "emulator",
+        "scale": "very-large",
+        "description": "Hardware-accurate NES emulator and formal semantics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 2718,
+        "tracked_rt": 314,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "kixel-ai-snek",
+        "url": "https://github.com/kixel-ai/snek",
+        "sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+        "path": "kixel-ai-snek",
+        "category": "compiler-tooling",
+        "scale": "very-large",
+        "description": "Rattle verified-MIR compiler experiments",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 5538,
+        "tracked_rt": 1397,
+        "tracked_rs": 1050,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "midagedev-battle",
+        "url": "https://github.com/midagedev/battle",
+        "sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+        "path": "non-rust/midagedev-battle",
+        "category": "application/game",
+        "scale": "large",
+        "description": "Game/agent application with a large Rattle core",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 992,
+        "tracked_rt": 545,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive"
+      },
+      {
+        "id": "glosbot-rattle-echoes",
+        "url": "https://github.com/glosbot/rattle-echoes",
+        "sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+        "path": "glosbot-rattle-echoes",
+        "category": "cad-kernel",
+        "scale": "large",
+        "description": "CAD kernel with a Rattle numeric core",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 3056,
+        "tracked_rt": 1,
+        "tracked_rs": 2050,
+        "split": "held-out",
+        "source_kind": "positive"
+      }
+    ],
+    "negative": [
+      {
+        "id": "tokio-rs-tracing",
+        "url": "https://github.com/tokio-rs/tracing",
+        "sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+        "path": "rust/tokio-rs-tracing",
+        "category": "observability/proc-macros",
+        "scale": "medium",
+        "description": "Tracing ecosystem; proc macros, custom attributes and complex generics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 350,
+        "tracked_rt": 0,
+        "tracked_rs": 264,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "rust-lang-futures-rs",
+        "url": "https://github.com/rust-lang/futures-rs",
+        "sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+        "path": "rust/rust-lang-futures-rs",
+        "category": "async/runtime",
+        "scale": "medium",
+        "description": "Futures combinators, pin/projection and macros",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 364,
+        "tracked_rt": 0,
+        "tracked_rs": 307,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "rust-lang-cargo",
+        "url": "https://github.com/rust-lang/cargo",
+        "sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+        "path": "rust/rust-lang-cargo",
+        "category": "build-tooling",
+        "scale": "very-large",
+        "description": "Cargo; large ordinary Rust codebase with generated code and macros",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 3111,
+        "tracked_rt": 0,
+        "tracked_rs": 1396,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "rust-lang-rust-clippy",
+        "url": "https://github.com/rust-lang/rust-clippy",
+        "sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+        "path": "rust/rust-lang-rust-clippy",
+        "category": "compiler-tooling",
+        "scale": "very-large",
+        "description": "Clippy; lints, macros, generated code and complex generics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 4726,
+        "tracked_rt": 0,
+        "tracked_rs": 2390,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "BurntSushi-memchr",
+        "url": "https://github.com/BurntSushi/memchr",
+        "sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+        "path": "rust/BurntSushi-memchr",
+        "category": "systems/search",
+        "scale": "small",
+        "description": "Memchr; unsafe code, SIMD and trait implementations",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 184,
+        "tracked_rt": 0,
+        "tracked_rs": 64,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "rayon-rs-rayon",
+        "url": "https://github.com/rayon-rs/rayon",
+        "sha": "599425d4a4c64714632817f48496dbc53f656a90",
+        "path": "rust/rayon-rs-rayon",
+        "category": "parallelism",
+        "scale": "medium",
+        "description": "Rayon; traits, macros and generic parallel iterators",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 218,
+        "tracked_rt": 0,
+        "tracked_rs": 191,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "taiki-e-pin-project",
+        "url": "https://github.com/taiki-e/pin-project",
+        "sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+        "path": "rust/taiki-e-pin-project",
+        "category": "proc-macros/pin",
+        "scale": "small",
+        "description": "Pin projection proc macros; pin identifiers and attributes",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 265,
+        "tracked_rt": 0,
+        "tracked_rs": 169,
+        "split": "negative",
+        "source_kind": "rust-negative"
+      },
+      {
+        "id": "wix-incubator-react-templates",
+        "url": "https://github.com/wix-incubator/react-templates",
+        "sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+        "path": "non-rust/wix-incubator-react-templates",
+        "category": "react-templates",
+        "scale": "medium",
+        "description": "React Templates HTML-like .rt files",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 272,
+        "tracked_rt": 86,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative"
+      },
+      {
+        "id": "u413-284-si-miniRT",
+        "url": "https://github.com/u413-284-si/miniRT",
+        "sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+        "path": "non-rust/u413-284-si-miniRT",
+        "category": "raytracer-scenes",
+        "scale": "medium",
+        "description": "miniRT scene description .rt files",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 229,
+        "tracked_rt": 54,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative"
+      },
+      {
+        "id": "BRL-CAD-brlcad",
+        "url": "https://github.com/BRL-CAD/brlcad",
+        "sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+        "path": "non-rust/BRL-CAD-brlcad",
+        "category": "brlcad-render-scripts",
+        "scale": "very-large",
+        "description": "BRL-CAD RT shell/render scripts with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 8643,
+        "tracked_rt": 4,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative"
+      },
+      {
+        "id": "timi-liuliang-echo",
+        "url": "https://github.com/timi-liuliang/echo",
+        "sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+        "path": "non-rust/timi-liuliang-echo",
+        "category": "xml-config",
+        "scale": "very-large",
+        "description": "Echo engine XML render-pipeline resources with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 17462,
+        "tracked_rt": 15,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative"
+      },
+      {
+        "id": "vdmtools-vdmtools",
+        "url": "https://github.com/vdmtools/vdmtools",
+        "sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+        "path": "non-rust/vdmtools-vdmtools",
+        "category": "xml-plist",
+        "scale": "very-large",
+        "description": "VDM Tools macOS property list with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 25865,
+        "tracked_rt": 1,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative"
+      }
+    ]
+  },
+  "implementations": {
+    "current": {
+      "positive": {
+        "n": 2839,
+        "tp": 2417,
+        "fp": 0,
+        "tn": 0,
+        "fn": 422,
+        "recall": 0.8513561113067981,
+        "precision": 1.0,
+        "specificity": null,
+        "recall_ci95": [
+          0.8377959333867137,
+          0.8639667322061796
+        ],
+        "precision_ci95": [
+          0.998413172078371,
+          1.0
+        ]
+      },
+      "combined": {
+        "n": 7296,
+        "tp": 2417,
+        "fp": 0,
+        "tn": 4457,
+        "fn": 422,
+        "recall": 0.8513561113067981,
+        "precision": 1.0,
+        "specificity": 1.0,
+        "recall_ci95": [
+          0.8377959333867137,
+          0.8639667322061796
+        ],
+        "precision_ci95": [
+          0.998413172078371,
+          1.0
+        ]
+      },
+      "negative_ambiguous": {
+        "n": 4457,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4457,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 1.0,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_all": {
+        "n": 14927,
+        "tp": 0,
+        "fp": 0,
+        "tn": 14927,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 1.0,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_other": {
+        "n": 10470,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10470,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 1.0,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "held-out": {
+          "n": 2308,
+          "tp": 1927,
+          "fp": 0,
+          "tn": 0,
+          "fn": 381,
+          "recall": 0.8349220103986135,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8192218562913893,
+            0.8495091218218929
+          ],
+          "precision_ci95": [
+            0.9980104742400545,
+            0.9999999999999999
+          ]
+        },
+        "validation": {
+          "n": 531,
+          "tp": 490,
+          "fp": 0,
+          "tn": 0,
+          "fn": 41,
+          "recall": 0.9227871939736346,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8969256563297929,
+            0.9425754567477693
+          ],
+          "precision_ci95": [
+            0.9922212711142809,
+            0.9999999999999999
+          ]
+        }
+      },
+      "macro": {
+        "positive_projects": 13,
+        "recall": 0.9364600920815739,
+        "negative_projects": 12,
+        "specificity": 1.0
+      },
+      "projects": {
+        "BRL-CAD-brlcad": {
+          "kind": "negative",
+          "category": "brlcad-render-scripts",
+          "scale": "very-large",
+          "sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "Shell": 4
+          }
+        },
+        "BurntSushi-memchr": {
+          "kind": "negative",
+          "category": "systems/search",
+          "scale": "small",
+          "sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+          "n": 64,
+          "tp": 0,
+          "fp": 0,
+          "tn": 64,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 64
+          }
+        },
+        "RitOnchain-opentick": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/ui",
+          "scale": "small",
+          "sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+          "n": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 12
+          }
+        },
+        "alt-research-eth-cl-rattle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "blockchain-client",
+          "scale": "large",
+          "sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+          "n": 41,
+          "tp": 41,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "precision_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 41
+          }
+        },
+        "discordRT-discord.rt": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/network",
+          "scale": "large",
+          "sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+          "n": 91,
+          "tp": 68,
+          "fp": 0,
+          "tn": 0,
+          "fn": 23,
+          "recall": 0.7472527472527473,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6492032145567589,
+            0.8252728274564324
+          ],
+          "precision_ci95": [
+            0.9465286634799296,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 68,
+            "null": 23
+          }
+        },
+        "glosbot-rattle-echoes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "cad-kernel",
+          "scale": "large",
+          "sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "jrusso1020-rattle-pack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "libraries/examples",
+          "scale": "medium",
+          "sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+          "n": 16,
+          "tp": 16,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "precision_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 16
+          }
+        },
+        "jsl-cascabel": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "web-framework",
+          "scale": "large",
+          "sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+          "n": 232,
+          "tp": 229,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "recall": 0.9870689655172413,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9626781568708911,
+            0.9955927134421338
+          ],
+          "precision_ci95": [
+            0.9835018263493515,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 229,
+            "null": 3
+          }
+        },
+        "kixel-ai-snek": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+          "n": 1394,
+          "tp": 1188,
+          "fp": 0,
+          "tn": 0,
+          "fn": 206,
+          "recall": 0.8522238163558106,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8326270413489092,
+            0.8698846732689103
+          ],
+          "precision_ci95": [
+            0.9967768709569013,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 1188,
+            "null": 206
+          }
+        },
+        "midagedev-battle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/game",
+          "scale": "large",
+          "sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+          "n": 545,
+          "tp": 370,
+          "fp": 0,
+          "tn": 0,
+          "fn": 175,
+          "recall": 0.6788990825688074,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6385654458827988,
+            0.7167284133292952
+          ],
+          "precision_ci95": [
+            0.9897243638177204,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 370,
+            "null": 175
+          }
+        },
+        "mikolalysenko-ratnes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "emulator",
+          "scale": "very-large",
+          "sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+          "n": 314,
+          "tp": 314,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9879139152112274,
+            1.0
+          ],
+          "precision_ci95": [
+            0.9879139152112274,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 314
+          }
+        },
+        "moq-dev-metrics": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "tooling/metrics",
+          "scale": "large",
+          "sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+          "n": 164,
+          "tp": 149,
+          "fp": 0,
+          "tn": 0,
+          "fn": 15,
+          "recall": 0.9085365853658537,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8545843843745378,
+            0.9437880853449543
+          ],
+          "precision_ci95": [
+            0.9748663821299904,
+            0.9999999999999999
+          ],
+          "languages": {
+            "null": 15,
+            "Rattle": 149
+          }
+        },
+        "openplatform-labs-madang": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/erp",
+          "scale": "medium",
+          "sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "rattlerack-rack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "package-manager/compiler-tooling",
+          "scale": "medium",
+          "sha": "a539cb746465524cf38228740becaf258ea1b296",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rayon-rs-rayon": {
+          "kind": "negative",
+          "category": "parallelism",
+          "scale": "medium",
+          "sha": "599425d4a4c64714632817f48496dbc53f656a90",
+          "n": 188,
+          "tp": 0,
+          "fp": 0,
+          "tn": 188,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 188
+          }
+        },
+        "reachjalil-lemmadb": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/database",
+          "scale": "medium",
+          "sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rust-lang-cargo": {
+          "kind": "negative",
+          "category": "build-tooling",
+          "scale": "very-large",
+          "sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+          "n": 976,
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 976
+          }
+        },
+        "rust-lang-futures-rs": {
+          "kind": "negative",
+          "category": "async/runtime",
+          "scale": "medium",
+          "sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+          "n": 307,
+          "tp": 0,
+          "fp": 0,
+          "tn": 307,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 307
+          }
+        },
+        "rust-lang-rust-clippy": {
+          "kind": "negative",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+          "n": 2338,
+          "tp": 0,
+          "fp": 0,
+          "tn": 2338,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 2338
+          }
+        },
+        "taiki-e-pin-project": {
+          "kind": "negative",
+          "category": "proc-macros/pin",
+          "scale": "small",
+          "sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+          "n": 165,
+          "tp": 0,
+          "fp": 0,
+          "tn": 165,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 165
+          }
+        },
+        "timi-liuliang-echo": {
+          "kind": "negative",
+          "category": "xml-config",
+          "scale": "very-large",
+          "sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+          "n": 10,
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 10
+          }
+        },
+        "tokio-rs-tracing": {
+          "kind": "negative",
+          "category": "observability/proc-macros",
+          "scale": "medium",
+          "sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+          "n": 264,
+          "tp": 0,
+          "fp": 0,
+          "tn": 264,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 264
+          }
+        },
+        "u413-284-si-miniRT": {
+          "kind": "negative",
+          "category": "raytracer-scenes",
+          "scale": "medium",
+          "sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+          "n": 54,
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 54
+          }
+        },
+        "vdmtools-vdmtools": {
+          "kind": "negative",
+          "category": "xml-plist",
+          "scale": "very-large",
+          "sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 1
+          }
+        },
+        "wix-incubator-react-templates": {
+          "kind": "negative",
+          "category": "react-templates",
+          "scale": "medium",
+          "sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+          "n": 86,
+          "tp": 0,
+          "fp": 0,
+          "tn": 86,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 86
+          }
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "seed": 20261231,
+        "positive_clusters": 13,
+        "negative_clusters": 12,
+        "recall": {
+          "ci95": [
+            0.7519181585677749,
+            0.9725568942436412
+          ],
+          "point": 0.8513561113067981
+        },
+        "precision": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "point": 1.0
+        }
+      },
+      "failures": {
+        "false_negatives": 422,
+        "false_negative_by_project": {
+          "kixel-ai-snek": 206,
+          "midagedev-battle": 175,
+          "discordRT-discord.rt": 23,
+          "moq-dev-metrics": 15,
+          "jsl-cascabel": 3
+        },
+        "false_negative_reasons": {
+          "no_marker_in_first_50k": 421,
+          "marker_only_after_50k:outer_attr": 1
+        },
+        "false_positives": 0,
+        "false_positive_files": []
+      },
+      "collisions": {
+        "BRL-CAD-brlcad": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 4,
+          "flagged": 0
+        },
+        "BurntSushi-memchr": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 46,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 4,
+          "never_panics": 0,
+          "files": 128,
+          "flagged": 0
+        },
+        "alt-research-eth-cl-rattle": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 64,
+          "ghost": 1,
+          "spec": 266,
+          "pin": 3,
+          "elim": 0,
+          "total": 29,
+          "never_panics": 5,
+          "files": 612,
+          "flagged": 0
+        },
+        "glosbot-rattle-echoes": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 96,
+          "ghost": 1,
+          "spec": 0,
+          "pin": 155,
+          "elim": 0,
+          "total": 41,
+          "never_panics": 0,
+          "files": 2050,
+          "flagged": 0
+        },
+        "jrusso1020-rattle-pack": {
+          "requires": 16,
+          "ensures": 0,
+          "always": 14,
+          "ghost": 0,
+          "spec": 1,
+          "pin": 2,
+          "elim": 0,
+          "total": 16,
+          "never_panics": 0,
+          "files": 257,
+          "flagged": 0
+        },
+        "jsl-cascabel": {
+          "requires": 38,
+          "ensures": 5,
+          "always": 62,
+          "ghost": 13,
+          "spec": 24,
+          "pin": 14,
+          "elim": 0,
+          "total": 71,
+          "never_panics": 0,
+          "files": 649,
+          "flagged": 0
+        },
+        "kixel-ai-snek": {
+          "requires": 53,
+          "ensures": 19,
+          "always": 72,
+          "ghost": 10,
+          "spec": 14,
+          "pin": 51,
+          "elim": 1,
+          "total": 41,
+          "never_panics": 5,
+          "files": 1049,
+          "flagged": 0
+        },
+        "moq-dev-metrics": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 1,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 1,
+          "elim": 0,
+          "total": 12,
+          "never_panics": 0,
+          "files": 25,
+          "flagged": 0
+        },
+        "openplatform-labs-madang": {
+          "requires": 3,
+          "ensures": 0,
+          "always": 39,
+          "ghost": 0,
+          "spec": 15,
+          "pin": 0,
+          "elim": 0,
+          "total": 183,
+          "never_panics": 0,
+          "files": 1019,
+          "flagged": 0
+        },
+        "rattlerack-rack": {
+          "requires": 23,
+          "ensures": 30,
+          "always": 32,
+          "ghost": 15,
+          "spec": 42,
+          "pin": 1,
+          "elim": 4,
+          "total": 49,
+          "never_panics": 8,
+          "files": 398,
+          "flagged": 0
+        },
+        "rayon-rs-rayon": {
+          "requires": 30,
+          "ensures": 10,
+          "always": 38,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 36,
+          "never_panics": 0,
+          "files": 376,
+          "flagged": 0
+        },
+        "reachjalil-lemmadb": {
+          "requires": 12,
+          "ensures": 0,
+          "always": 27,
+          "ghost": 0,
+          "spec": 3,
+          "pin": 0,
+          "elim": 0,
+          "total": 9,
+          "never_panics": 0,
+          "files": 109,
+          "flagged": 0
+        },
+        "rust-lang-cargo": {
+          "requires": 238,
+          "ensures": 60,
+          "always": 190,
+          "ghost": 0,
+          "spec": 114,
+          "pin": 16,
+          "elim": 0,
+          "total": 42,
+          "never_panics": 0,
+          "files": 1952,
+          "flagged": 0
+        },
+        "rust-lang-futures-rs": {
+          "requires": 24,
+          "ensures": 10,
+          "always": 58,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 430,
+          "elim": 0,
+          "total": 22,
+          "never_panics": 0,
+          "files": 614,
+          "flagged": 0
+        },
+        "rust-lang-rust-clippy": {
+          "requires": 126,
+          "ensures": 40,
+          "always": 258,
+          "ghost": 0,
+          "spec": 8,
+          "pin": 34,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 4676,
+          "flagged": 0
+        },
+        "taiki-e-pin-project": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 12,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 292,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 330,
+          "flagged": 0
+        },
+        "timi-liuliang-echo": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 10,
+          "flagged": 0
+        },
+        "tokio-rs-tracing": {
+          "requires": 62,
+          "ensures": 28,
+          "always": 92,
+          "ghost": 0,
+          "spec": 2,
+          "pin": 26,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 528,
+          "flagged": 0
+        },
+        "u413-284-si-miniRT": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 54,
+          "flagged": 0
+        },
+        "vdmtools-vdmtools": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 1,
+          "flagged": 0
+        },
+        "wix-incubator-react-templates": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 86,
+          "flagged": 0
+        }
+      },
+      "marked_ceiling": {
+        "with_marker": 2417,
+        "detected_with_marker": 2417,
+        "unmarked": 422,
+        "detected_unmarked": 0
+      }
+    },
+    "previous": {
+      "positive": {
+        "n": 2839,
+        "tp": 2415,
+        "fp": 0,
+        "tn": 0,
+        "fn": 424,
+        "recall": 0.8506516379006692,
+        "precision": 1.0,
+        "specificity": null,
+        "recall_ci95": [
+          0.8370669363848064,
+          0.8632886862695548
+        ],
+        "precision_ci95": [
+          0.9984118600222077,
+          0.9999999999999999
+        ]
+      },
+      "combined": {
+        "n": 7296,
+        "tp": 2415,
+        "fp": 3,
+        "tn": 4454,
+        "fn": 424,
+        "recall": 0.8506516379006692,
+        "precision": 0.9987593052109182,
+        "specificity": 0.9993269015032533,
+        "recall_ci95": [
+          0.8370669363848064,
+          0.8632886862695548
+        ],
+        "precision_ci95": [
+          0.9963584095325398,
+          0.9995779640955315
+        ]
+      },
+      "negative_ambiguous": {
+        "n": 4457,
+        "tp": 0,
+        "fp": 3,
+        "tn": 4454,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 0.9993269015032533,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_all": {
+        "n": 14927,
+        "tp": 0,
+        "fp": 3,
+        "tn": 14924,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 0.9997990219066122,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_other": {
+        "n": 10470,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10470,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 1.0,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "held-out": {
+          "n": 2308,
+          "tp": 1927,
+          "fp": 0,
+          "tn": 0,
+          "fn": 381,
+          "recall": 0.8349220103986135,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8192218562913893,
+            0.8495091218218929
+          ],
+          "precision_ci95": [
+            0.9980104742400545,
+            0.9999999999999999
+          ]
+        },
+        "validation": {
+          "n": 531,
+          "tp": 488,
+          "fp": 0,
+          "tn": 0,
+          "fn": 43,
+          "recall": 0.9190207156308852,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8926962111681767,
+            0.9393260501225034
+          ],
+          "precision_ci95": [
+            0.9921896400724232,
+            1.0
+          ]
+        }
+      },
+      "macro": {
+        "positive_projects": 13,
+        "recall": 0.935796962108099,
+        "negative_projects": 12,
+        "specificity": 0.9989542559901841
+      },
+      "projects": {
+        "BRL-CAD-brlcad": {
+          "kind": "negative",
+          "category": "brlcad-render-scripts",
+          "scale": "very-large",
+          "sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "Shell": 4
+          }
+        },
+        "BurntSushi-memchr": {
+          "kind": "negative",
+          "category": "systems/search",
+          "scale": "small",
+          "sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+          "n": 64,
+          "tp": 0,
+          "fp": 0,
+          "tn": 64,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 64
+          }
+        },
+        "RitOnchain-opentick": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/ui",
+          "scale": "small",
+          "sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+          "n": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 12
+          }
+        },
+        "alt-research-eth-cl-rattle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "blockchain-client",
+          "scale": "large",
+          "sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+          "n": 41,
+          "tp": 41,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "precision_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 41
+          }
+        },
+        "discordRT-discord.rt": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/network",
+          "scale": "large",
+          "sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+          "n": 91,
+          "tp": 68,
+          "fp": 0,
+          "tn": 0,
+          "fn": 23,
+          "recall": 0.7472527472527473,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6492032145567589,
+            0.8252728274564324
+          ],
+          "precision_ci95": [
+            0.9465286634799296,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 68,
+            "null": 23
+          }
+        },
+        "glosbot-rattle-echoes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "cad-kernel",
+          "scale": "large",
+          "sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "jrusso1020-rattle-pack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "libraries/examples",
+          "scale": "medium",
+          "sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+          "n": 16,
+          "tp": 16,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "precision_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 16
+          }
+        },
+        "jsl-cascabel": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "web-framework",
+          "scale": "large",
+          "sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+          "n": 232,
+          "tp": 227,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "recall": 0.978448275862069,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9505502310256675,
+            0.9907600929101357
+          ],
+          "precision_ci95": [
+            0.9833588869160719,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 227,
+            "null": 5
+          }
+        },
+        "kixel-ai-snek": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+          "n": 1394,
+          "tp": 1188,
+          "fp": 0,
+          "tn": 0,
+          "fn": 206,
+          "recall": 0.8522238163558106,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8326270413489092,
+            0.8698846732689103
+          ],
+          "precision_ci95": [
+            0.9967768709569013,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 1188,
+            "null": 206
+          }
+        },
+        "midagedev-battle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/game",
+          "scale": "large",
+          "sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+          "n": 545,
+          "tp": 370,
+          "fp": 0,
+          "tn": 0,
+          "fn": 175,
+          "recall": 0.6788990825688074,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6385654458827988,
+            0.7167284133292952
+          ],
+          "precision_ci95": [
+            0.9897243638177204,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 370,
+            "null": 175
+          }
+        },
+        "mikolalysenko-ratnes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "emulator",
+          "scale": "very-large",
+          "sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+          "n": 314,
+          "tp": 314,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9879139152112274,
+            1.0
+          ],
+          "precision_ci95": [
+            0.9879139152112274,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 314
+          }
+        },
+        "moq-dev-metrics": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "tooling/metrics",
+          "scale": "large",
+          "sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+          "n": 164,
+          "tp": 149,
+          "fp": 0,
+          "tn": 0,
+          "fn": 15,
+          "recall": 0.9085365853658537,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8545843843745378,
+            0.9437880853449543
+          ],
+          "precision_ci95": [
+            0.9748663821299904,
+            0.9999999999999999
+          ],
+          "languages": {
+            "null": 15,
+            "Rattle": 149
+          }
+        },
+        "openplatform-labs-madang": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/erp",
+          "scale": "medium",
+          "sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "rattlerack-rack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "package-manager/compiler-tooling",
+          "scale": "medium",
+          "sha": "a539cb746465524cf38228740becaf258ea1b296",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rayon-rs-rayon": {
+          "kind": "negative",
+          "category": "parallelism",
+          "scale": "medium",
+          "sha": "599425d4a4c64714632817f48496dbc53f656a90",
+          "n": 188,
+          "tp": 0,
+          "fp": 0,
+          "tn": 188,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 188
+          }
+        },
+        "reachjalil-lemmadb": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/database",
+          "scale": "medium",
+          "sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rust-lang-cargo": {
+          "kind": "negative",
+          "category": "build-tooling",
+          "scale": "very-large",
+          "sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+          "n": 976,
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 976
+          }
+        },
+        "rust-lang-futures-rs": {
+          "kind": "negative",
+          "category": "async/runtime",
+          "scale": "medium",
+          "sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+          "n": 307,
+          "tp": 0,
+          "fp": 0,
+          "tn": 307,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 307
+          }
+        },
+        "rust-lang-rust-clippy": {
+          "kind": "negative",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+          "n": 2338,
+          "tp": 0,
+          "fp": 1,
+          "tn": 2337,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 0.9995722840034217,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 2337,
+            "Rattle": 1
+          }
+        },
+        "taiki-e-pin-project": {
+          "kind": "negative",
+          "category": "proc-macros/pin",
+          "scale": "small",
+          "sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+          "n": 165,
+          "tp": 0,
+          "fp": 2,
+          "tn": 163,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 0.9878787878787879,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 163,
+            "Rattle": 2
+          }
+        },
+        "timi-liuliang-echo": {
+          "kind": "negative",
+          "category": "xml-config",
+          "scale": "very-large",
+          "sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+          "n": 10,
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 10
+          }
+        },
+        "tokio-rs-tracing": {
+          "kind": "negative",
+          "category": "observability/proc-macros",
+          "scale": "medium",
+          "sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+          "n": 264,
+          "tp": 0,
+          "fp": 0,
+          "tn": 264,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 264
+          }
+        },
+        "u413-284-si-miniRT": {
+          "kind": "negative",
+          "category": "raytracer-scenes",
+          "scale": "medium",
+          "sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+          "n": 54,
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 54
+          }
+        },
+        "vdmtools-vdmtools": {
+          "kind": "negative",
+          "category": "xml-plist",
+          "scale": "very-large",
+          "sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 1
+          }
+        },
+        "wix-incubator-react-templates": {
+          "kind": "negative",
+          "category": "react-templates",
+          "scale": "medium",
+          "sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+          "n": 86,
+          "tp": 0,
+          "fp": 0,
+          "tn": 86,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 86
+          }
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "seed": 20261231,
+        "positive_clusters": 13,
+        "negative_clusters": 12,
+        "recall": {
+          "ci95": [
+            0.7517605633802817,
+            0.9707016191210486
+          ],
+          "point": 0.8506516379006692
+        },
+        "precision": {
+          "ci95": [
+            0.9939498703543648,
+            1.0
+          ],
+          "point": 0.9987593052109182
+        }
+      },
+      "failures": {
+        "false_negatives": 424,
+        "false_negative_by_project": {
+          "kixel-ai-snek": 206,
+          "midagedev-battle": 175,
+          "discordRT-discord.rt": 23,
+          "moq-dev-metrics": 15,
+          "jsl-cascabel": 5
+        },
+        "false_negative_reasons": {
+          "no_marker_in_first_50k": 421,
+          "identifiable_safe_fn_contract": 2,
+          "marker_only_after_50k:outer_attr": 1
+        },
+        "false_positives": 3,
+        "false_positive_files": [
+          {
+            "project_id": "rust-lang-rust-clippy",
+            "path": "tests/ui/fallible_impl_from.rs",
+            "rules": [
+              {
+                "rule_index": 10,
+                "language": "Rattle"
+              }
+            ]
+          },
+          {
+            "project_id": "taiki-e-pin-project",
+            "path": "tests/lint/lib.rs",
+            "rules": [
+              {
+                "rule_index": 2,
+                "language": "Rattle"
+              }
+            ]
+          },
+          {
+            "project_id": "taiki-e-pin-project",
+            "path": "tests/pin_project.rs",
+            "rules": [
+              {
+                "rule_index": 2,
+                "language": "Rattle"
+              }
+            ]
+          }
+        ]
+      },
+      "collisions": {
+        "BRL-CAD-brlcad": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 4,
+          "flagged": 0
+        },
+        "BurntSushi-memchr": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 46,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 4,
+          "never_panics": 0,
+          "files": 128,
+          "flagged": 0
+        },
+        "alt-research-eth-cl-rattle": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 64,
+          "ghost": 1,
+          "spec": 266,
+          "pin": 3,
+          "elim": 0,
+          "total": 29,
+          "never_panics": 5,
+          "files": 612,
+          "flagged": 0
+        },
+        "glosbot-rattle-echoes": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 96,
+          "ghost": 1,
+          "spec": 0,
+          "pin": 155,
+          "elim": 0,
+          "total": 41,
+          "never_panics": 0,
+          "files": 2050,
+          "flagged": 0
+        },
+        "jrusso1020-rattle-pack": {
+          "requires": 16,
+          "ensures": 0,
+          "always": 14,
+          "ghost": 0,
+          "spec": 1,
+          "pin": 2,
+          "elim": 0,
+          "total": 16,
+          "never_panics": 0,
+          "files": 257,
+          "flagged": 0
+        },
+        "jsl-cascabel": {
+          "requires": 38,
+          "ensures": 5,
+          "always": 62,
+          "ghost": 13,
+          "spec": 24,
+          "pin": 14,
+          "elim": 0,
+          "total": 71,
+          "never_panics": 0,
+          "files": 649,
+          "flagged": 0
+        },
+        "kixel-ai-snek": {
+          "requires": 53,
+          "ensures": 19,
+          "always": 72,
+          "ghost": 10,
+          "spec": 14,
+          "pin": 51,
+          "elim": 1,
+          "total": 41,
+          "never_panics": 5,
+          "files": 1049,
+          "flagged": 0
+        },
+        "moq-dev-metrics": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 1,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 1,
+          "elim": 0,
+          "total": 12,
+          "never_panics": 0,
+          "files": 25,
+          "flagged": 0
+        },
+        "openplatform-labs-madang": {
+          "requires": 3,
+          "ensures": 0,
+          "always": 39,
+          "ghost": 0,
+          "spec": 15,
+          "pin": 0,
+          "elim": 0,
+          "total": 183,
+          "never_panics": 0,
+          "files": 1019,
+          "flagged": 0
+        },
+        "rattlerack-rack": {
+          "requires": 23,
+          "ensures": 30,
+          "always": 32,
+          "ghost": 15,
+          "spec": 42,
+          "pin": 1,
+          "elim": 4,
+          "total": 49,
+          "never_panics": 8,
+          "files": 398,
+          "flagged": 0
+        },
+        "rayon-rs-rayon": {
+          "requires": 30,
+          "ensures": 10,
+          "always": 38,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 36,
+          "never_panics": 0,
+          "files": 376,
+          "flagged": 0
+        },
+        "reachjalil-lemmadb": {
+          "requires": 12,
+          "ensures": 0,
+          "always": 27,
+          "ghost": 0,
+          "spec": 3,
+          "pin": 0,
+          "elim": 0,
+          "total": 9,
+          "never_panics": 0,
+          "files": 109,
+          "flagged": 0
+        },
+        "rust-lang-cargo": {
+          "requires": 238,
+          "ensures": 60,
+          "always": 190,
+          "ghost": 0,
+          "spec": 114,
+          "pin": 16,
+          "elim": 0,
+          "total": 42,
+          "never_panics": 0,
+          "files": 1952,
+          "flagged": 0
+        },
+        "rust-lang-futures-rs": {
+          "requires": 24,
+          "ensures": 10,
+          "always": 58,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 430,
+          "elim": 0,
+          "total": 22,
+          "never_panics": 0,
+          "files": 614,
+          "flagged": 0
+        },
+        "rust-lang-rust-clippy": {
+          "requires": 126,
+          "ensures": 40,
+          "always": 258,
+          "ghost": 0,
+          "spec": 8,
+          "pin": 34,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 4676,
+          "flagged": 1
+        },
+        "taiki-e-pin-project": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 12,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 292,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 330,
+          "flagged": 2
+        },
+        "timi-liuliang-echo": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 10,
+          "flagged": 0
+        },
+        "tokio-rs-tracing": {
+          "requires": 62,
+          "ensures": 28,
+          "always": 92,
+          "ghost": 0,
+          "spec": 2,
+          "pin": 26,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 528,
+          "flagged": 0
+        },
+        "u413-284-si-miniRT": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 54,
+          "flagged": 0
+        },
+        "vdmtools-vdmtools": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 1,
+          "flagged": 0
+        },
+        "wix-incubator-react-templates": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 86,
+          "flagged": 0
+        }
+      },
+      "marked_ceiling": {
+        "with_marker": 2417,
+        "detected_with_marker": 2415,
+        "unmarked": 422,
+        "detected_unmarked": 0
+      }
+    },
+    "upstream": {
+      "positive": {
+        "n": 2839,
+        "tp": 2401,
+        "fp": 0,
+        "tn": 0,
+        "fn": 438,
+        "recall": 0.8457203240577669,
+        "precision": 1.0,
+        "specificity": null,
+        "recall_ci95": [
+          0.8319667361506559,
+          0.8585395859339807
+        ],
+        "precision_ci95": [
+          0.9984026145230471,
+          1.0
+        ]
+      },
+      "combined": {
+        "n": 7296,
+        "tp": 2401,
+        "fp": 2,
+        "tn": 4455,
+        "fn": 438,
+        "recall": 0.8457203240577669,
+        "precision": 0.9991677070328756,
+        "specificity": 0.9995512676688355,
+        "recall_ci95": [
+          0.8319667361506559,
+          0.8585395859339807
+        ],
+        "precision_ci95": [
+          0.9969702871671401,
+          0.9997717255682829
+        ]
+      },
+      "negative_ambiguous": {
+        "n": 4457,
+        "tp": 0,
+        "fp": 2,
+        "tn": 4455,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 0.9995512676688355,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_all": {
+        "n": 14927,
+        "tp": 0,
+        "fp": 2,
+        "tn": 14925,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 0.9998660146044082,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "negative_other": {
+        "n": 10470,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10470,
+        "fn": 0,
+        "recall": null,
+        "precision": null,
+        "specificity": 1.0,
+        "recall_ci95": [
+          null,
+          null
+        ],
+        "precision_ci95": [
+          null,
+          null
+        ]
+      },
+      "splits": {
+        "held-out": {
+          "n": 2308,
+          "tp": 1912,
+          "fp": 0,
+          "tn": 0,
+          "fn": 396,
+          "recall": 0.82842287694974,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8124992051536384,
+            0.8432551045615853
+          ],
+          "precision_ci95": [
+            0.9979948973319229,
+            1.0
+          ]
+        },
+        "validation": {
+          "n": 531,
+          "tp": 489,
+          "fp": 0,
+          "tn": 0,
+          "fn": 42,
+          "recall": 0.9209039548022598,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.894809084663756,
+            0.940952602520365
+          ],
+          "precision_ci95": [
+            0.992205487683836,
+            1.0
+          ]
+        }
+      },
+      "macro": {
+        "positive_projects": 13,
+        "recall": 0.9350250457676652,
+        "negative_projects": 12,
+        "specificity": 0.9986125341530054
+      },
+      "projects": {
+        "BRL-CAD-brlcad": {
+          "kind": "negative",
+          "category": "brlcad-render-scripts",
+          "scale": "very-large",
+          "sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "Shell": 4
+          }
+        },
+        "BurntSushi-memchr": {
+          "kind": "negative",
+          "category": "systems/search",
+          "scale": "small",
+          "sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+          "n": 64,
+          "tp": 0,
+          "fp": 1,
+          "tn": 63,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 0.984375,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 63,
+            "Rattle": 1
+          }
+        },
+        "RitOnchain-opentick": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/ui",
+          "scale": "small",
+          "sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+          "n": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7575059933447592,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 12
+          }
+        },
+        "alt-research-eth-cl-rattle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "blockchain-client",
+          "scale": "large",
+          "sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+          "n": 41,
+          "tp": 41,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "precision_ci95": [
+            0.9143324298155681,
+            0.9999999999999999
+          ],
+          "languages": {
+            "Rattle": 41
+          }
+        },
+        "discordRT-discord.rt": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/network",
+          "scale": "large",
+          "sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+          "n": 91,
+          "tp": 68,
+          "fp": 0,
+          "tn": 0,
+          "fn": 23,
+          "recall": 0.7472527472527473,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6492032145567589,
+            0.8252728274564324
+          ],
+          "precision_ci95": [
+            0.9465286634799296,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 68,
+            "null": 23
+          }
+        },
+        "glosbot-rattle-echoes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "cad-kernel",
+          "scale": "large",
+          "sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "jrusso1020-rattle-pack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "libraries/examples",
+          "scale": "medium",
+          "sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+          "n": 16,
+          "tp": 16,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "precision_ci95": [
+            0.8063923194655637,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 16
+          }
+        },
+        "jsl-cascabel": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "web-framework",
+          "scale": "large",
+          "sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+          "n": 232,
+          "tp": 228,
+          "fp": 0,
+          "tn": 0,
+          "fn": 4,
+          "recall": 0.9827586206896551,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9565153415198103,
+            0.9932752556046037
+          ],
+          "precision_ci95": [
+            0.9834306649024968,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 228,
+            "null": 4
+          }
+        },
+        "kixel-ai-snek": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+          "n": 1394,
+          "tp": 1175,
+          "fp": 0,
+          "tn": 0,
+          "fn": 219,
+          "recall": 0.8428981348637016,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8228561029790141,
+            0.861055505141796
+          ],
+          "precision_ci95": [
+            0.9967413270105574,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1175,
+            "null": 219
+          }
+        },
+        "midagedev-battle": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/game",
+          "scale": "large",
+          "sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+          "n": 545,
+          "tp": 369,
+          "fp": 0,
+          "tn": 0,
+          "fn": 176,
+          "recall": 0.6770642201834862,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.6366853918633071,
+            0.7149644277671243
+          ],
+          "precision_ci95": [
+            0.9896968034809093,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 369,
+            "null": 176
+          }
+        },
+        "mikolalysenko-ratnes": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "emulator",
+          "scale": "very-large",
+          "sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+          "n": 314,
+          "tp": 313,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "recall": 0.9968152866242038,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.9821838713876189,
+            0.9994375985037917
+          ],
+          "precision_ci95": [
+            0.9878757696830702,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 313,
+            "null": 1
+          }
+        },
+        "moq-dev-metrics": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "tooling/metrics",
+          "scale": "large",
+          "sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+          "n": 164,
+          "tp": 149,
+          "fp": 0,
+          "tn": 0,
+          "fn": 15,
+          "recall": 0.9085365853658537,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.8545843843745378,
+            0.9437880853449543
+          ],
+          "precision_ci95": [
+            0.9748663821299904,
+            0.9999999999999999
+          ],
+          "languages": {
+            "null": 15,
+            "Rattle": 149
+          }
+        },
+        "openplatform-labs-madang": {
+          "kind": "positive",
+          "split": "held-out",
+          "category": "application/erp",
+          "scale": "medium",
+          "sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "precision_ci95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 1
+          }
+        },
+        "rattlerack-rack": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "package-manager/compiler-tooling",
+          "scale": "medium",
+          "sha": "a539cb746465524cf38228740becaf258ea1b296",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rayon-rs-rayon": {
+          "kind": "negative",
+          "category": "parallelism",
+          "scale": "medium",
+          "sha": "599425d4a4c64714632817f48496dbc53f656a90",
+          "n": 188,
+          "tp": 0,
+          "fp": 0,
+          "tn": 188,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 188
+          }
+        },
+        "reachjalil-lemmadb": {
+          "kind": "positive",
+          "split": "validation",
+          "category": "application/database",
+          "scale": "medium",
+          "sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "specificity": null,
+          "recall_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "precision_ci95": [
+            0.7846891972623643,
+            1.0
+          ],
+          "languages": {
+            "Rattle": 14
+          }
+        },
+        "rust-lang-cargo": {
+          "kind": "negative",
+          "category": "build-tooling",
+          "scale": "very-large",
+          "sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+          "n": 976,
+          "tp": 0,
+          "fp": 1,
+          "tn": 975,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 0.9989754098360656,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 975,
+            "Rattle": 1
+          }
+        },
+        "rust-lang-futures-rs": {
+          "kind": "negative",
+          "category": "async/runtime",
+          "scale": "medium",
+          "sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+          "n": 307,
+          "tp": 0,
+          "fp": 0,
+          "tn": 307,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 307
+          }
+        },
+        "rust-lang-rust-clippy": {
+          "kind": "negative",
+          "category": "compiler-tooling",
+          "scale": "very-large",
+          "sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+          "n": 2338,
+          "tp": 0,
+          "fp": 0,
+          "tn": 2338,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 2338
+          }
+        },
+        "taiki-e-pin-project": {
+          "kind": "negative",
+          "category": "proc-macros/pin",
+          "scale": "small",
+          "sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+          "n": 165,
+          "tp": 0,
+          "fp": 0,
+          "tn": 165,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 165
+          }
+        },
+        "timi-liuliang-echo": {
+          "kind": "negative",
+          "category": "xml-config",
+          "scale": "very-large",
+          "sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+          "n": 10,
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 10
+          }
+        },
+        "tokio-rs-tracing": {
+          "kind": "negative",
+          "category": "observability/proc-macros",
+          "scale": "medium",
+          "sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+          "n": 264,
+          "tp": 0,
+          "fp": 0,
+          "tn": 264,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 264
+          }
+        },
+        "u413-284-si-miniRT": {
+          "kind": "negative",
+          "category": "raytracer-scenes",
+          "scale": "medium",
+          "sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+          "n": 54,
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 54
+          }
+        },
+        "vdmtools-vdmtools": {
+          "kind": "negative",
+          "category": "xml-plist",
+          "scale": "very-large",
+          "sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "XML": 1
+          }
+        },
+        "wix-incubator-react-templates": {
+          "kind": "negative",
+          "category": "react-templates",
+          "scale": "medium",
+          "sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+          "n": 86,
+          "tp": 0,
+          "fp": 0,
+          "tn": 86,
+          "fn": 0,
+          "recall": null,
+          "precision": null,
+          "specificity": 1.0,
+          "recall_ci95": [
+            null,
+            null
+          ],
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "languages": {
+            "null": 86
+          }
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "seed": 20261231,
+        "positive_clusters": 13,
+        "negative_clusters": 12,
+        "recall": {
+          "ci95": [
+            0.7488179669030733,
+            0.9701986754966887
+          ],
+          "point": 0.8457203240577669
+        },
+        "precision": {
+          "ci95": [
+            0.9962894248608535,
+            1.0
+          ],
+          "point": 0.9991677070328756
+        }
+      },
+      "failures": {
+        "false_negatives": 438,
+        "false_negative_by_project": {
+          "kixel-ai-snek": 219,
+          "midagedev-battle": 176,
+          "discordRT-discord.rt": 23,
+          "moq-dev-metrics": 15,
+          "jsl-cascabel": 4,
+          "mikolalysenko-ratnes": 1
+        },
+        "false_negative_reasons": {
+          "no_marker_in_first_50k": 421,
+          "identifiable_but_unmatched:outer_attr": 10,
+          "identifiable_but_unmatched:main_u8": 3,
+          "identifiable_but_unmatched:library_attr": 3,
+          "marker_only_after_50k:outer_attr": 1
+        },
+        "false_positives": 2,
+        "false_positive_files": [
+          {
+            "project_id": "rust-lang-cargo",
+            "path": "src/workspace/features.rs",
+            "rules": [
+              {
+                "rule_index": 1,
+                "language": "Rattle"
+              }
+            ]
+          },
+          {
+            "project_id": "BurntSushi-memchr",
+            "path": "src/arch/all/rabinkarp.rs",
+            "rules": [
+              {
+                "rule_index": 1,
+                "language": "Rattle"
+              }
+            ]
+          }
+        ]
+      },
+      "collisions": {
+        "BRL-CAD-brlcad": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 4,
+          "flagged": 0
+        },
+        "BurntSushi-memchr": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 46,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 4,
+          "never_panics": 0,
+          "files": 128,
+          "flagged": 1
+        },
+        "alt-research-eth-cl-rattle": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 64,
+          "ghost": 1,
+          "spec": 266,
+          "pin": 3,
+          "elim": 0,
+          "total": 29,
+          "never_panics": 5,
+          "files": 612,
+          "flagged": 0
+        },
+        "glosbot-rattle-echoes": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 96,
+          "ghost": 1,
+          "spec": 0,
+          "pin": 155,
+          "elim": 0,
+          "total": 41,
+          "never_panics": 0,
+          "files": 2050,
+          "flagged": 0
+        },
+        "jrusso1020-rattle-pack": {
+          "requires": 16,
+          "ensures": 0,
+          "always": 14,
+          "ghost": 0,
+          "spec": 1,
+          "pin": 2,
+          "elim": 0,
+          "total": 16,
+          "never_panics": 0,
+          "files": 257,
+          "flagged": 0
+        },
+        "jsl-cascabel": {
+          "requires": 38,
+          "ensures": 5,
+          "always": 62,
+          "ghost": 13,
+          "spec": 24,
+          "pin": 14,
+          "elim": 0,
+          "total": 71,
+          "never_panics": 0,
+          "files": 649,
+          "flagged": 0
+        },
+        "kixel-ai-snek": {
+          "requires": 53,
+          "ensures": 19,
+          "always": 72,
+          "ghost": 10,
+          "spec": 14,
+          "pin": 51,
+          "elim": 1,
+          "total": 41,
+          "never_panics": 5,
+          "files": 1049,
+          "flagged": 0
+        },
+        "moq-dev-metrics": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 1,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 1,
+          "elim": 0,
+          "total": 12,
+          "never_panics": 0,
+          "files": 25,
+          "flagged": 0
+        },
+        "openplatform-labs-madang": {
+          "requires": 3,
+          "ensures": 0,
+          "always": 39,
+          "ghost": 0,
+          "spec": 15,
+          "pin": 0,
+          "elim": 0,
+          "total": 183,
+          "never_panics": 0,
+          "files": 1019,
+          "flagged": 0
+        },
+        "rattlerack-rack": {
+          "requires": 23,
+          "ensures": 30,
+          "always": 32,
+          "ghost": 15,
+          "spec": 42,
+          "pin": 1,
+          "elim": 4,
+          "total": 49,
+          "never_panics": 8,
+          "files": 398,
+          "flagged": 0
+        },
+        "rayon-rs-rayon": {
+          "requires": 30,
+          "ensures": 10,
+          "always": 38,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 36,
+          "never_panics": 0,
+          "files": 376,
+          "flagged": 0
+        },
+        "reachjalil-lemmadb": {
+          "requires": 12,
+          "ensures": 0,
+          "always": 27,
+          "ghost": 0,
+          "spec": 3,
+          "pin": 0,
+          "elim": 0,
+          "total": 9,
+          "never_panics": 0,
+          "files": 109,
+          "flagged": 0
+        },
+        "rust-lang-cargo": {
+          "requires": 238,
+          "ensures": 60,
+          "always": 190,
+          "ghost": 0,
+          "spec": 114,
+          "pin": 16,
+          "elim": 0,
+          "total": 42,
+          "never_panics": 0,
+          "files": 1952,
+          "flagged": 1
+        },
+        "rust-lang-futures-rs": {
+          "requires": 24,
+          "ensures": 10,
+          "always": 58,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 430,
+          "elim": 0,
+          "total": 22,
+          "never_panics": 0,
+          "files": 614,
+          "flagged": 0
+        },
+        "rust-lang-rust-clippy": {
+          "requires": 126,
+          "ensures": 40,
+          "always": 258,
+          "ghost": 0,
+          "spec": 8,
+          "pin": 34,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 4676,
+          "flagged": 0
+        },
+        "taiki-e-pin-project": {
+          "requires": 8,
+          "ensures": 4,
+          "always": 12,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 292,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 330,
+          "flagged": 0
+        },
+        "timi-liuliang-echo": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 10,
+          "flagged": 0
+        },
+        "tokio-rs-tracing": {
+          "requires": 62,
+          "ensures": 28,
+          "always": 92,
+          "ghost": 0,
+          "spec": 2,
+          "pin": 26,
+          "elim": 0,
+          "total": 18,
+          "never_panics": 0,
+          "files": 528,
+          "flagged": 0
+        },
+        "u413-284-si-miniRT": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 54,
+          "flagged": 0
+        },
+        "vdmtools-vdmtools": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 1,
+          "flagged": 0
+        },
+        "wix-incubator-react-templates": {
+          "requires": 0,
+          "ensures": 0,
+          "always": 0,
+          "ghost": 0,
+          "spec": 0,
+          "pin": 0,
+          "elim": 0,
+          "total": 0,
+          "never_panics": 0,
+          "files": 86,
+          "flagged": 0
+        }
+      },
+      "marked_ceiling": {
+        "with_marker": 2417,
+        "detected_with_marker": 2401,
+        "unmarked": 422,
+        "detected_unmarked": 0
+      }
+    }
+  },
+  "conventions": {
+    "positive": "natural .rt files from 13 projects not in the baseline manifest",
+    "negative_ambiguous": "natural non-Rattle .rt files plus project .rs files renamed to .rt (content-only ambiguity test)",
+    "negative_all": "negative_ambiguous plus native .rs files from negative and positive repositories",
+    "splits": "validation projects were inspected during development; held-out projects were only measured",
+    "rust_in_positive_repos": "positive_rust_native is a negative because those .rs files are Rust, not Rattle"
+  }
+}

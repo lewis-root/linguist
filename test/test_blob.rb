@@ -329,6 +329,22 @@ class TestBlob < Minitest::Test
     RATTLE
     assert_equal "Rattle", contract.language.name
 
+    # Rattle ABI declarations can be `safe fn` and still carry contracts.
+    safe_fn = Blob.new("ffi.rt", <<~RATTLE)
+      unsafe extern "C" {
+          pub safe fn read(out: &mut [u8]) -> usize
+              ensures { result <= length out.old }
+          ;
+      }
+    RATTLE
+    assert_equal "Rattle", safe_fn.language.name
+
+    refute_equal "Rattle", Blob.new("safe-fn.rt", <<~RUST).language&.name
+      unsafe extern "C" {
+          pub safe fn abs(x: i32) -> i32;
+      }
+    RUST
+
     # Inner and outer Rattle attributes, including crate-wide defaults.
     ["#![total]", "#![never_panics]", "#![targets(\"x86_64-linux\")]",
      "#[total]", "#[never_panics]", "#[partial]", "#[unconfined]"].each do |attribute|

@@ -1,0 +1,2059 @@
+{
+  "implementation_root": "/workspace/impls/upstream",
+  "implementation_head": "ed0dbfc1f688989d1345bafb52f495e99c32172a",
+  "heuristics_sha256": "e08d25c3857360b2b31e60a7a664f6e41ea6b587f042eb16d52b76f7f8bc03da",
+  "scenarios": {
+    "positive_rust_native": {
+      "n": 6168,
+      "correct": 6168,
+      "tp": 0,
+      "fp": 0,
+      "tn": 6168,
+      "fn": 0,
+      "intentional_override": 0
+    },
+    "positive_native": {
+      "n": 2839,
+      "correct": 2401,
+      "tp": 2401,
+      "fp": 0,
+      "tn": 0,
+      "fn": 438,
+      "intentional_override": 0
+    },
+    "rattle_disguised": {
+      "n": 2839,
+      "correct": 0,
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 2839,
+      "intentional_override": 0
+    },
+    "negative_native": {
+      "n": 4302,
+      "correct": 4302,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4302,
+      "fn": 0,
+      "intentional_override": 0
+    },
+    "negative_disguised": {
+      "n": 4302,
+      "correct": 4300,
+      "tp": 0,
+      "fp": 2,
+      "tn": 4300,
+      "fn": 0,
+      "intentional_override": 946
+    },
+    "negative_rt": {
+      "n": 155,
+      "correct": 155,
+      "tp": 0,
+      "fp": 0,
+      "tn": 155,
+      "fn": 0,
+      "intentional_override": 4
+    },
+    "mixed": {
+      "n": 250,
+      "correct": 233,
+      "tp": 83,
+      "fp": 0,
+      "tn": 150,
+      "fn": 17,
+      "intentional_override": 23
+    }
+  },
+  "projects": {
+    "reachjalil-lemmadb": {
+      "positive_rust_native": {
+        "n": 109,
+        "correct": 109,
+        "tp": 0,
+        "fp": 0,
+        "tn": 109,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 14,
+        "correct": 14,
+        "tp": 14,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 14,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 14,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 64,
+        "correct": 64,
+        "tp": 14,
+        "fp": 0,
+        "tn": 50,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "jrusso1020-rattle-pack": {
+      "positive_native": {
+        "n": 16,
+        "correct": 16,
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 16,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 16,
+        "intentional_override": 0
+      },
+      "positive_rust_native": {
+        "n": 257,
+        "correct": 257,
+        "tp": 0,
+        "fp": 0,
+        "tn": 257,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 16,
+        "correct": 16,
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "discordRT-discord.rt": {
+      "positive_native": {
+        "n": 91,
+        "correct": 68,
+        "tp": 68,
+        "fp": 0,
+        "tn": 0,
+        "fn": 23,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 91,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 91,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 70,
+        "correct": 53,
+        "tp": 53,
+        "fp": 0,
+        "tn": 0,
+        "fn": 17,
+        "intentional_override": 0
+      }
+    },
+    "moq-dev-metrics": {
+      "positive_native": {
+        "n": 164,
+        "correct": 149,
+        "tp": 149,
+        "fp": 0,
+        "tn": 0,
+        "fn": 15,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 164,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 164,
+        "intentional_override": 0
+      },
+      "positive_rust_native": {
+        "n": 25,
+        "correct": 25,
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "jsl-cascabel": {
+      "positive_rust_native": {
+        "n": 649,
+        "correct": 649,
+        "tp": 0,
+        "fp": 0,
+        "tn": 649,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 232,
+        "correct": 228,
+        "tp": 228,
+        "fp": 0,
+        "tn": 0,
+        "fn": 4,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 232,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 232,
+        "intentional_override": 0
+      }
+    },
+    "rattlerack-rack": {
+      "positive_rust_native": {
+        "n": 398,
+        "correct": 398,
+        "tp": 0,
+        "fp": 0,
+        "tn": 398,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 14,
+        "correct": 14,
+        "tp": 14,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 14,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 14,
+        "intentional_override": 0
+      }
+    },
+    "alt-research-eth-cl-rattle": {
+      "positive_rust_native": {
+        "n": 612,
+        "correct": 612,
+        "tp": 0,
+        "fp": 0,
+        "tn": 612,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 41,
+        "correct": 41,
+        "tp": 41,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 41,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 41,
+        "intentional_override": 0
+      }
+    },
+    "RitOnchain-opentick": {
+      "positive_native": {
+        "n": 12,
+        "correct": 12,
+        "tp": 12,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 12,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 12,
+        "intentional_override": 0
+      }
+    },
+    "openplatform-labs-madang": {
+      "positive_rust_native": {
+        "n": 1019,
+        "correct": 1019,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1019,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1,
+        "correct": 1,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      }
+    },
+    "mikolalysenko-ratnes": {
+      "positive_native": {
+        "n": 314,
+        "correct": 313,
+        "tp": 313,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 314,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 314,
+        "intentional_override": 0
+      }
+    },
+    "kixel-ai-snek": {
+      "positive_rust_native": {
+        "n": 1049,
+        "correct": 1049,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1049,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1394,
+        "correct": 1175,
+        "tp": 1175,
+        "fp": 0,
+        "tn": 0,
+        "fn": 219,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1394,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1394,
+        "intentional_override": 0
+      }
+    },
+    "midagedev-battle": {
+      "positive_native": {
+        "n": 545,
+        "correct": 369,
+        "tp": 369,
+        "fp": 0,
+        "tn": 0,
+        "fn": 176,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 545,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 545,
+        "intentional_override": 0
+      }
+    },
+    "glosbot-rattle-echoes": {
+      "positive_rust_native": {
+        "n": 2050,
+        "correct": 2050,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2050,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1,
+        "correct": 1,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      }
+    },
+    "tokio-rs-tracing": {
+      "negative_native": {
+        "n": 264,
+        "correct": 264,
+        "tp": 0,
+        "fp": 0,
+        "tn": 264,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 264,
+        "correct": 264,
+        "tp": 0,
+        "fp": 0,
+        "tn": 264,
+        "fn": 0,
+        "intentional_override": 56
+      },
+      "mixed": {
+        "n": 100,
+        "correct": 100,
+        "tp": 0,
+        "fp": 0,
+        "tn": 100,
+        "fn": 0,
+        "intentional_override": 23
+      }
+    },
+    "rust-lang-futures-rs": {
+      "negative_native": {
+        "n": 307,
+        "correct": 307,
+        "tp": 0,
+        "fp": 0,
+        "tn": 307,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 307,
+        "correct": 307,
+        "tp": 0,
+        "fp": 0,
+        "tn": 307,
+        "fn": 0,
+        "intentional_override": 11
+      }
+    },
+    "rust-lang-cargo": {
+      "negative_native": {
+        "n": 976,
+        "correct": 976,
+        "tp": 0,
+        "fp": 0,
+        "tn": 976,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 976,
+        "correct": 975,
+        "tp": 0,
+        "fp": 1,
+        "tn": 975,
+        "fn": 0,
+        "intentional_override": 23
+      }
+    },
+    "rust-lang-rust-clippy": {
+      "negative_native": {
+        "n": 2338,
+        "correct": 2338,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2338,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 2338,
+        "correct": 2338,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2338,
+        "fn": 0,
+        "intentional_override": 839
+      }
+    },
+    "BurntSushi-memchr": {
+      "negative_native": {
+        "n": 64,
+        "correct": 64,
+        "tp": 0,
+        "fp": 0,
+        "tn": 64,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 64,
+        "correct": 63,
+        "tp": 0,
+        "fp": 1,
+        "tn": 63,
+        "fn": 0,
+        "intentional_override": 8
+      }
+    },
+    "rayon-rs-rayon": {
+      "negative_native": {
+        "n": 188,
+        "correct": 188,
+        "tp": 0,
+        "fp": 0,
+        "tn": 188,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 188,
+        "correct": 188,
+        "tp": 0,
+        "fp": 0,
+        "tn": 188,
+        "fn": 0,
+        "intentional_override": 9
+      }
+    },
+    "taiki-e-pin-project": {
+      "negative_native": {
+        "n": 165,
+        "correct": 165,
+        "tp": 0,
+        "fp": 0,
+        "tn": 165,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 165,
+        "correct": 165,
+        "tp": 0,
+        "fp": 0,
+        "tn": 165,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "wix-incubator-react-templates": {
+      "negative_rt": {
+        "n": 86,
+        "correct": 86,
+        "tp": 0,
+        "fp": 0,
+        "tn": 86,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "u413-284-si-miniRT": {
+      "negative_rt": {
+        "n": 54,
+        "correct": 54,
+        "tp": 0,
+        "fp": 0,
+        "tn": 54,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "BRL-CAD-brlcad": {
+      "negative_rt": {
+        "n": 4,
+        "correct": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "intentional_override": 4
+      }
+    },
+    "timi-liuliang-echo": {
+      "negative_rt": {
+        "n": 10,
+        "correct": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "vdmtools-vdmtools": {
+      "negative_rt": {
+        "n": 1,
+        "correct": 1,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    }
+  },
+  "categories": {
+    "application/database": {
+      "positive_rust_native": {
+        "n": 109,
+        "correct": 109,
+        "tp": 0,
+        "fp": 0,
+        "tn": 109,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 14,
+        "correct": 14,
+        "tp": 14,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 14,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 14,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 64,
+        "correct": 64,
+        "tp": 14,
+        "fp": 0,
+        "tn": 50,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "libraries/examples": {
+      "positive_native": {
+        "n": 16,
+        "correct": 16,
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 16,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 16,
+        "intentional_override": 0
+      },
+      "positive_rust_native": {
+        "n": 257,
+        "correct": 257,
+        "tp": 0,
+        "fp": 0,
+        "tn": 257,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 16,
+        "correct": 16,
+        "tp": 16,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "application/network": {
+      "positive_native": {
+        "n": 91,
+        "correct": 68,
+        "tp": 68,
+        "fp": 0,
+        "tn": 0,
+        "fn": 23,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 91,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 91,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 70,
+        "correct": 53,
+        "tp": 53,
+        "fp": 0,
+        "tn": 0,
+        "fn": 17,
+        "intentional_override": 0
+      }
+    },
+    "tooling/metrics": {
+      "positive_native": {
+        "n": 164,
+        "correct": 149,
+        "tp": 149,
+        "fp": 0,
+        "tn": 0,
+        "fn": 15,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 164,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 164,
+        "intentional_override": 0
+      },
+      "positive_rust_native": {
+        "n": 25,
+        "correct": 25,
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "web-framework": {
+      "positive_rust_native": {
+        "n": 649,
+        "correct": 649,
+        "tp": 0,
+        "fp": 0,
+        "tn": 649,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 232,
+        "correct": 228,
+        "tp": 228,
+        "fp": 0,
+        "tn": 0,
+        "fn": 4,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 232,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 232,
+        "intentional_override": 0
+      }
+    },
+    "package-manager/compiler-tooling": {
+      "positive_rust_native": {
+        "n": 398,
+        "correct": 398,
+        "tp": 0,
+        "fp": 0,
+        "tn": 398,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 14,
+        "correct": 14,
+        "tp": 14,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 14,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 14,
+        "intentional_override": 0
+      }
+    },
+    "blockchain-client": {
+      "positive_rust_native": {
+        "n": 612,
+        "correct": 612,
+        "tp": 0,
+        "fp": 0,
+        "tn": 612,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 41,
+        "correct": 41,
+        "tp": 41,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 41,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 41,
+        "intentional_override": 0
+      }
+    },
+    "application/ui": {
+      "positive_native": {
+        "n": 12,
+        "correct": 12,
+        "tp": 12,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 12,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 12,
+        "intentional_override": 0
+      }
+    },
+    "application/erp": {
+      "positive_rust_native": {
+        "n": 1019,
+        "correct": 1019,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1019,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1,
+        "correct": 1,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      }
+    },
+    "emulator": {
+      "positive_native": {
+        "n": 314,
+        "correct": 313,
+        "tp": 313,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 314,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 314,
+        "intentional_override": 0
+      }
+    },
+    "compiler-tooling": {
+      "positive_rust_native": {
+        "n": 1049,
+        "correct": 1049,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1049,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1394,
+        "correct": 1175,
+        "tp": 1175,
+        "fp": 0,
+        "tn": 0,
+        "fn": 219,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1394,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1394,
+        "intentional_override": 0
+      },
+      "negative_native": {
+        "n": 2338,
+        "correct": 2338,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2338,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 2338,
+        "correct": 2338,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2338,
+        "fn": 0,
+        "intentional_override": 839
+      }
+    },
+    "application/game": {
+      "positive_native": {
+        "n": 545,
+        "correct": 369,
+        "tp": 369,
+        "fp": 0,
+        "tn": 0,
+        "fn": 176,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 545,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 545,
+        "intentional_override": 0
+      }
+    },
+    "cad-kernel": {
+      "positive_rust_native": {
+        "n": 2050,
+        "correct": 2050,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2050,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 1,
+        "correct": 1,
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 1,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "intentional_override": 0
+      }
+    },
+    "observability/proc-macros": {
+      "negative_native": {
+        "n": 264,
+        "correct": 264,
+        "tp": 0,
+        "fp": 0,
+        "tn": 264,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 264,
+        "correct": 264,
+        "tp": 0,
+        "fp": 0,
+        "tn": 264,
+        "fn": 0,
+        "intentional_override": 56
+      },
+      "mixed": {
+        "n": 100,
+        "correct": 100,
+        "tp": 0,
+        "fp": 0,
+        "tn": 100,
+        "fn": 0,
+        "intentional_override": 23
+      }
+    },
+    "async/runtime": {
+      "negative_native": {
+        "n": 307,
+        "correct": 307,
+        "tp": 0,
+        "fp": 0,
+        "tn": 307,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 307,
+        "correct": 307,
+        "tp": 0,
+        "fp": 0,
+        "tn": 307,
+        "fn": 0,
+        "intentional_override": 11
+      }
+    },
+    "build-tooling": {
+      "negative_native": {
+        "n": 976,
+        "correct": 976,
+        "tp": 0,
+        "fp": 0,
+        "tn": 976,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 976,
+        "correct": 975,
+        "tp": 0,
+        "fp": 1,
+        "tn": 975,
+        "fn": 0,
+        "intentional_override": 23
+      }
+    },
+    "systems/search": {
+      "negative_native": {
+        "n": 64,
+        "correct": 64,
+        "tp": 0,
+        "fp": 0,
+        "tn": 64,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 64,
+        "correct": 63,
+        "tp": 0,
+        "fp": 1,
+        "tn": 63,
+        "fn": 0,
+        "intentional_override": 8
+      }
+    },
+    "parallelism": {
+      "negative_native": {
+        "n": 188,
+        "correct": 188,
+        "tp": 0,
+        "fp": 0,
+        "tn": 188,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 188,
+        "correct": 188,
+        "tp": 0,
+        "fp": 0,
+        "tn": 188,
+        "fn": 0,
+        "intentional_override": 9
+      }
+    },
+    "proc-macros/pin": {
+      "negative_native": {
+        "n": 165,
+        "correct": 165,
+        "tp": 0,
+        "fp": 0,
+        "tn": 165,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 165,
+        "correct": 165,
+        "tp": 0,
+        "fp": 0,
+        "tn": 165,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "react-templates": {
+      "negative_rt": {
+        "n": 86,
+        "correct": 86,
+        "tp": 0,
+        "fp": 0,
+        "tn": 86,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "raytracer-scenes": {
+      "negative_rt": {
+        "n": 54,
+        "correct": 54,
+        "tp": 0,
+        "fp": 0,
+        "tn": 54,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "brlcad-render-scripts": {
+      "negative_rt": {
+        "n": 4,
+        "correct": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "intentional_override": 4
+      }
+    },
+    "xml-config": {
+      "negative_rt": {
+        "n": 10,
+        "correct": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    },
+    "xml-plist": {
+      "negative_rt": {
+        "n": 1,
+        "correct": 1,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "intentional_override": 0
+      }
+    }
+  },
+  "splits": {
+    "validation": {
+      "positive_rust_native": {
+        "n": 1438,
+        "correct": 1438,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1438,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 531,
+        "correct": 489,
+        "tp": 489,
+        "fp": 0,
+        "tn": 0,
+        "fn": 42,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 531,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 531,
+        "intentional_override": 0
+      },
+      "mixed": {
+        "n": 150,
+        "correct": 133,
+        "tp": 83,
+        "fp": 0,
+        "tn": 50,
+        "fn": 17,
+        "intentional_override": 0
+      }
+    },
+    "held-out": {
+      "positive_rust_native": {
+        "n": 4730,
+        "correct": 4730,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4730,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "positive_native": {
+        "n": 2308,
+        "correct": 1912,
+        "tp": 1912,
+        "fp": 0,
+        "tn": 0,
+        "fn": 396,
+        "intentional_override": 0
+      },
+      "rattle_disguised": {
+        "n": 2308,
+        "correct": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2308,
+        "intentional_override": 0
+      }
+    },
+    "negative": {
+      "negative_native": {
+        "n": 4302,
+        "correct": 4302,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4302,
+        "fn": 0,
+        "intentional_override": 0
+      },
+      "negative_disguised": {
+        "n": 4302,
+        "correct": 4300,
+        "tp": 0,
+        "fp": 2,
+        "tn": 4300,
+        "fn": 0,
+        "intentional_override": 946
+      },
+      "negative_rt": {
+        "n": 155,
+        "correct": 155,
+        "tp": 0,
+        "fp": 0,
+        "tn": 155,
+        "fn": 0,
+        "intentional_override": 4
+      },
+      "mixed": {
+        "n": 100,
+        "correct": 100,
+        "tp": 0,
+        "fp": 0,
+        "tn": 100,
+        "fn": 0,
+        "intentional_override": 23
+      }
+    }
+  },
+  "corpus_meta": {
+    "built_at": "2026-12-31T15:07:03Z",
+    "manifest": "RATTLE_INDEPENDENT_DATA/repos.json",
+    "projects": {
+      "reachjalil-lemmadb": {
+        "id": "reachjalil-lemmadb",
+        "url": "https://github.com/reachjalil/lemmadb",
+        "sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+        "path": "reachjalil-lemmadb",
+        "category": "application/database",
+        "scale": "medium",
+        "description": "PostgreSQL-compatible database; core written in Rattle with contracts",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1009,
+        "tracked_rt": 14,
+        "tracked_rs": 109,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "52e1dc712ffb3b409df0d5b4cb2a2ea9aee6f9c0",
+        "sha_matches": true
+      },
+      "jrusso1020-rattle-pack": {
+        "id": "jrusso1020-rattle-pack",
+        "url": "https://github.com/jrusso1020/rattle-pack",
+        "sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+        "path": "jrusso1020-rattle-pack",
+        "category": "libraries/examples",
+        "scale": "medium",
+        "description": "HTTP, PostgreSQL, data, property-test and fault-injection Rattle libraries",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 600,
+        "tracked_rt": 16,
+        "tracked_rs": 259,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "6372fb85011f112e1c760320d1097940a41aef8e",
+        "sha_matches": true
+      },
+      "discordRT-discord.rt": {
+        "id": "discordRT-discord.rt",
+        "url": "https://github.com/discordRT/discord.rt",
+        "sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+        "path": "discordRT-discord.rt",
+        "category": "application/network",
+        "scale": "large",
+        "description": "Direct Discord REST/Gateway/Voice implementation in Rattle",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 146,
+        "tracked_rt": 91,
+        "tracked_rs": 0,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "7618a35ca9d0e2c5335d4ccb684c545633d322fc",
+        "sha_matches": true
+      },
+      "moq-dev-metrics": {
+        "id": "moq-dev-metrics",
+        "url": "https://github.com/moq-dev/metrics",
+        "sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+        "path": "moq-dev-metrics",
+        "category": "tooling/metrics",
+        "scale": "large",
+        "description": "MoQ metrics engine with Rattle alert/evaluation code",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 524,
+        "tracked_rt": 164,
+        "tracked_rs": 25,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "a062653608c2c5d19ef3ae3d6bf76492906af8d7",
+        "sha_matches": true
+      },
+      "jsl-cascabel": {
+        "id": "jsl-cascabel",
+        "url": "https://github.com/jsl/cascabel",
+        "sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+        "path": "jsl-cascabel",
+        "category": "web-framework",
+        "scale": "large",
+        "description": "Experimental Rattle web server/framework with contracts",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 2443,
+        "tracked_rt": 232,
+        "tracked_rs": 649,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "efed9a478612c48ed03ee6f62875cba63d186150",
+        "sha_matches": true
+      },
+      "rattlerack-rack": {
+        "id": "rattlerack-rack",
+        "url": "https://github.com/rattlerack/rack",
+        "sha": "a539cb746465524cf38228740becaf258ea1b296",
+        "path": "rattlerack-rack",
+        "category": "package-manager/compiler-tooling",
+        "scale": "medium",
+        "description": "Rattle package manager, registry and compiler tooling",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1327,
+        "tracked_rt": 14,
+        "tracked_rs": 398,
+        "split": "validation",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "a539cb746465524cf38228740becaf258ea1b296",
+        "sha_matches": true
+      },
+      "alt-research-eth-cl-rattle": {
+        "id": "alt-research-eth-cl-rattle",
+        "url": "https://github.com/alt-research/eth-cl-rattle",
+        "sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+        "path": "alt-research-eth-cl-rattle",
+        "category": "blockchain-client",
+        "scale": "large",
+        "description": "Ethereum consensus client with Rattle proof roots",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 947,
+        "tracked_rt": 41,
+        "tracked_rs": 612,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "853e9568d17e5994a7171f4cdfa0477c0d248f7a",
+        "sha_matches": true
+      },
+      "RitOnchain-opentick": {
+        "id": "RitOnchain-opentick",
+        "url": "https://github.com/RitOnchain/opentick",
+        "sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+        "path": "RitOnchain-opentick",
+        "category": "application/ui",
+        "scale": "small",
+        "description": "TradingView alternative with Rattle core crates",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 45,
+        "tracked_rt": 12,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+        "sha_matches": true
+      },
+      "openplatform-labs-madang": {
+        "id": "openplatform-labs-madang",
+        "url": "https://github.com/openplatform-labs/madang",
+        "sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+        "path": "openplatform-labs-madang",
+        "category": "application/erp",
+        "scale": "medium",
+        "description": "ERP application; proved ledger core in Rattle",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 1443,
+        "tracked_rt": 1,
+        "tracked_rs": 1024,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "c5485429f29d7e9acb72007a75e44713f3e5e553",
+        "sha_matches": true
+      },
+      "mikolalysenko-ratnes": {
+        "id": "mikolalysenko-ratnes",
+        "url": "https://github.com/mikolalysenko/ratnes",
+        "sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+        "path": "mikolalysenko-ratnes",
+        "category": "emulator",
+        "scale": "very-large",
+        "description": "Hardware-accurate NES emulator and formal semantics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 2718,
+        "tracked_rt": 314,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "18b6c22e83e094b20d0845c4459c471803f6e847",
+        "sha_matches": true
+      },
+      "kixel-ai-snek": {
+        "id": "kixel-ai-snek",
+        "url": "https://github.com/kixel-ai/snek",
+        "sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+        "path": "kixel-ai-snek",
+        "category": "compiler-tooling",
+        "scale": "very-large",
+        "description": "Rattle verified-MIR compiler experiments",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 5538,
+        "tracked_rt": 1397,
+        "tracked_rs": 1050,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "3fd77e86d02ab925f14acdb4197158d14ca88943",
+        "sha_matches": true
+      },
+      "midagedev-battle": {
+        "id": "midagedev-battle",
+        "url": "https://github.com/midagedev/battle",
+        "sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+        "path": "non-rust/midagedev-battle",
+        "category": "application/game",
+        "scale": "large",
+        "description": "Game/agent application with a large Rattle core",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 992,
+        "tracked_rt": 545,
+        "tracked_rs": 0,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "878c8a3fc54d09d01657784e2adc51353b381955",
+        "sha_matches": true
+      },
+      "glosbot-rattle-echoes": {
+        "id": "glosbot-rattle-echoes",
+        "url": "https://github.com/glosbot/rattle-echoes",
+        "sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+        "path": "glosbot-rattle-echoes",
+        "category": "cad-kernel",
+        "scale": "large",
+        "description": "CAD kernel with a Rattle numeric core",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "Rattle",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 3056,
+        "tracked_rt": 1,
+        "tracked_rs": 2050,
+        "split": "held-out",
+        "source_kind": "positive",
+        "available": true,
+        "observed_sha": "39ad999b6a3fba49d74b6ac7fad5af02192e4879",
+        "sha_matches": true
+      },
+      "tokio-rs-tracing": {
+        "id": "tokio-rs-tracing",
+        "url": "https://github.com/tokio-rs/tracing",
+        "sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+        "path": "rust/tokio-rs-tracing",
+        "category": "observability/proc-macros",
+        "scale": "medium",
+        "description": "Tracing ecosystem; proc macros, custom attributes and complex generics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 350,
+        "tracked_rt": 0,
+        "tracked_rs": 264,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "5ea9eeba4aba550ce08aa429f133d9e9044aba15",
+        "sha_matches": true
+      },
+      "rust-lang-futures-rs": {
+        "id": "rust-lang-futures-rs",
+        "url": "https://github.com/rust-lang/futures-rs",
+        "sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+        "path": "rust/rust-lang-futures-rs",
+        "category": "async/runtime",
+        "scale": "medium",
+        "description": "Futures combinators, pin/projection and macros",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 364,
+        "tracked_rt": 0,
+        "tracked_rs": 307,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "831a78e179bccc8792934550dc2797eec9c7d74b",
+        "sha_matches": true
+      },
+      "rust-lang-cargo": {
+        "id": "rust-lang-cargo",
+        "url": "https://github.com/rust-lang/cargo",
+        "sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+        "path": "rust/rust-lang-cargo",
+        "category": "build-tooling",
+        "scale": "very-large",
+        "description": "Cargo; large ordinary Rust codebase with generated code and macros",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 3111,
+        "tracked_rt": 0,
+        "tracked_rs": 1396,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "85385455fb1dc2081665f7846ebbcdb5d9ae00a9",
+        "sha_matches": true
+      },
+      "rust-lang-rust-clippy": {
+        "id": "rust-lang-rust-clippy",
+        "url": "https://github.com/rust-lang/rust-clippy",
+        "sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+        "path": "rust/rust-lang-rust-clippy",
+        "category": "compiler-tooling",
+        "scale": "very-large",
+        "description": "Clippy; lints, macros, generated code and complex generics",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 4726,
+        "tracked_rt": 0,
+        "tracked_rs": 2390,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "5e72c44d75b9a0484cf053398feab0835a4ec4ec",
+        "sha_matches": true
+      },
+      "BurntSushi-memchr": {
+        "id": "BurntSushi-memchr",
+        "url": "https://github.com/BurntSushi/memchr",
+        "sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+        "path": "rust/BurntSushi-memchr",
+        "category": "systems/search",
+        "scale": "small",
+        "description": "Memchr; unsafe code, SIMD and trait implementations",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 184,
+        "tracked_rt": 0,
+        "tracked_rs": 64,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "9a179612d1a534ccd33546b9b21b44cc4ab3dfa6",
+        "sha_matches": true
+      },
+      "rayon-rs-rayon": {
+        "id": "rayon-rs-rayon",
+        "url": "https://github.com/rayon-rs/rayon",
+        "sha": "599425d4a4c64714632817f48496dbc53f656a90",
+        "path": "rust/rayon-rs-rayon",
+        "category": "parallelism",
+        "scale": "medium",
+        "description": "Rayon; traits, macros and generic parallel iterators",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 218,
+        "tracked_rt": 0,
+        "tracked_rs": 191,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "599425d4a4c64714632817f48496dbc53f656a90",
+        "sha_matches": true
+      },
+      "taiki-e-pin-project": {
+        "id": "taiki-e-pin-project",
+        "url": "https://github.com/taiki-e/pin-project",
+        "sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+        "path": "rust/taiki-e-pin-project",
+        "category": "proc-macros/pin",
+        "scale": "small",
+        "description": "Pin projection proc macros; pin identifiers and attributes",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 265,
+        "tracked_rt": 0,
+        "tracked_rs": 169,
+        "split": "negative",
+        "source_kind": "rust-negative",
+        "available": true,
+        "observed_sha": "109aacb33c3e9af544d74d8ebdf26aa14acba9d0",
+        "sha_matches": true
+      },
+      "wix-incubator-react-templates": {
+        "id": "wix-incubator-react-templates",
+        "url": "https://github.com/wix-incubator/react-templates",
+        "sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+        "path": "non-rust/wix-incubator-react-templates",
+        "category": "react-templates",
+        "scale": "medium",
+        "description": "React Templates HTML-like .rt files",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 272,
+        "tracked_rt": 86,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative",
+        "available": true,
+        "observed_sha": "becfc2b789c412c9189c35dc900ab6185713cdae",
+        "sha_matches": true
+      },
+      "u413-284-si-miniRT": {
+        "id": "u413-284-si-miniRT",
+        "url": "https://github.com/u413-284-si/miniRT",
+        "sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+        "path": "non-rust/u413-284-si-miniRT",
+        "category": "raytracer-scenes",
+        "scale": "medium",
+        "description": "miniRT scene description .rt files",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 229,
+        "tracked_rt": 54,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative",
+        "available": true,
+        "observed_sha": "5239295cffb8587ae87bb68330bc73ee83afcd91",
+        "sha_matches": true
+      },
+      "BRL-CAD-brlcad": {
+        "id": "BRL-CAD-brlcad",
+        "url": "https://github.com/BRL-CAD/brlcad",
+        "sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+        "path": "non-rust/BRL-CAD-brlcad",
+        "category": "brlcad-render-scripts",
+        "scale": "very-large",
+        "description": "BRL-CAD RT shell/render scripts with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 8643,
+        "tracked_rt": 4,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative",
+        "available": true,
+        "observed_sha": "ec5f390918a26a3b0db73e1b8d28cad7f7c69a17",
+        "sha_matches": true
+      },
+      "timi-liuliang-echo": {
+        "id": "timi-liuliang-echo",
+        "url": "https://github.com/timi-liuliang/echo",
+        "sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+        "path": "non-rust/timi-liuliang-echo",
+        "category": "xml-config",
+        "scale": "very-large",
+        "description": "Echo engine XML render-pipeline resources with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 17462,
+        "tracked_rt": 15,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative",
+        "available": true,
+        "observed_sha": "ad6a6bcd5ad28d2dacdd8f421525799cd2575b64",
+        "sha_matches": true
+      },
+      "vdmtools-vdmtools": {
+        "id": "vdmtools-vdmtools",
+        "url": "https://github.com/vdmtools/vdmtools",
+        "sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+        "path": "non-rust/vdmtools-vdmtools",
+        "category": "xml-plist",
+        "scale": "very-large",
+        "description": "VDM Tools macOS property list with .rt extension",
+        "primary_language": "",
+        "ground_truth": {
+          "rt": "non-Rattle .rt",
+          "rs": "Rust"
+        },
+        "rs_rattle_syntax": [],
+        "notes": [],
+        "tracked_files": 25865,
+        "tracked_rt": 1,
+        "tracked_rs": 0,
+        "split": "negative",
+        "source_kind": "non-rust-negative",
+        "available": true,
+        "observed_sha": "2feb6712ddc7f5534aab249ca5125cd3b502dbbe",
+        "sha_matches": true
+      }
+    },
+    "raw_cases": 21832,
+    "kept_cases": 20855,
+    "duplicates": 977,
+    "duplicate_sample": [
+      {
+        "duplicate_id": "positive_rust_native:jrusso1020-rattle-pack:examples/notes/src/migrations.rs",
+        "kept_id": "positive_rust_native:jrusso1020-rattle-pack:examples/dispatch/src/migrations.rs",
+        "content_sha": "8b8ac23be03c13fb210e826dec0744bcf1028e9b2c68f70665cd0f9695d9df56"
+      },
+      {
+        "duplicate_id": "positive_rust_native:jrusso1020-rattle-pack:experiments/mysql/src/plan.rs",
+        "kept_id": "positive_rust_native:jrusso1020-rattle-pack:experiments/mysql/native/plan.rs",
+        "content_sha": "17c91c24e2f18efcd17dbb51d30268fe59c341e0173f9d176d30f65a3518e48b"
+      },
+      {
+        "duplicate_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_purchase/tests/purchase/chance.rs",
+        "kept_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_hr/tests/hr/chance.rs",
+        "content_sha": "012a8b90484f09e8255e8b645a6b3df64fd22f28fac75a3d38a50239a9d9ae45"
+      },
+      {
+        "duplicate_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_sale/tests/sale/chance.rs",
+        "kept_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_hr/tests/hr/chance.rs",
+        "content_sha": "012a8b90484f09e8255e8b645a6b3df64fd22f28fac75a3d38a50239a9d9ae45"
+      },
+      {
+        "duplicate_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_stock/tests/stock/chance.rs",
+        "kept_id": "positive_rust_native:openplatform-labs-madang:madang/crates/app_hr/tests/hr/chance.rs",
+        "content_sha": "012a8b90484f09e8255e8b645a6b3df64fd22f28fac75a3d38a50239a9d9ae45"
+      },
+      {
+        "duplicate_id": "positive_rust_native:openplatform-labs-madang:madang/crates/mui/tests/guide/rental.rs",
+        "kept_id": "positive_rust_native:openplatform-labs-madang:madang/crates/mkernel/tests/guide/rental.rs",
+        "content_sha": "47d87bd14afa3b7e28dbd5a56cd08428f8c46df1d7379caf3916248c0eac2571"
+      },
+      {
+        "duplicate_id": "positive_rust_native:openplatform-labs-madang:madang/crates/mui/tests/guide/repair.rs",
+        "kept_id": "positive_rust_native:openplatform-labs-madang:madang/crates/mkernel/tests/guide/repair.rs",
+        "content_sha": "b537af0c6c2f1c40957431d45ba99319a0312db229c96f494b8e0c3e7db84285"
+      },
+      {
+        "duplicate_id": "positive_rust_native:kixel-ai-snek:parity/kuic_recovery/rind/src/lib.rs",
+        "kept_id": "positive_rust_native:kixel-ai-snek:parity/kuic_ids/rind/src/lib.rs",
+        "content_sha": "a3421edd96b1b206de72497e332096182e0ff7ab16048a4fcf1ada24e66617ca"
+      },
+      {
+        "duplicate_id": "positive_native:kixel-ai-snek:rattle/kuic_wire/src/log.rt",
+        "kept_id": "positive_native:kixel-ai-snek:rattle/kuic_ids/src/log.rt",
+        "content_sha": "0162c28f42e1a6d1685514baedc84c0582516cb0d02f7250fb12f75a2947dab3"
+      },
+      {
+        "duplicate_id": "rattle_disguised:kixel-ai-snek:rattle/kuic_wire/src/log.rt",
+        "kept_id": "rattle_disguised:kixel-ai-snek:rattle/kuic_ids/src/log.rt",
+        "content_sha": "0162c28f42e1a6d1685514baedc84c0582516cb0d02f7250fb12f75a2947dab3"
+      },
+      {
+        "duplicate_id": "positive_native:kixel-ai-snek:rattle/moq_wire/src/script.rt",
+        "kept_id": "positive_native:kixel-ai-snek:rattle/moq_model/src/script.rt",
+        "content_sha": "038cc5530146dd75fe7a10e84a6532de06e5e1913c9927463c453a08d65fde2a"
+      },
+      {
+        "duplicate_id": "rattle_disguised:kixel-ai-snek:rattle/moq_wire/src/script.rt",
+        "kept_id": "rattle_disguised:kixel-ai-snek:rattle/moq_model/src/script.rt",
+        "content_sha": "038cc5530146dd75fe7a10e84a6532de06e5e1913c9927463c453a08d65fde2a"
+      },
+      {
+        "duplicate_id": "positive_native:kixel-ai-snek:snek-ffi/src/rattle/python/models.rt",
+        "kept_id": "positive_native:kixel-ai-snek:rattle/cpython_cases/src/models.rt",
+        "content_sha": "c0d354389898b5662b90d53d3cae896fe77bceea04375656414cc1133a49defa"
+      },
+      {
+        "duplicate_id": "rattle_disguised:kixel-ai-snek:snek-ffi/src/rattle/python/models.rt",
+        "kept_id": "rattle_disguised:kixel-ai-snek:rattle/cpython_cases/src/models.rt",
+        "content_sha": "c0d354389898b5662b90d53d3cae896fe77bceea04375656414cc1133a49defa"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:crates/cargo-test-support/containers/sshd/bar/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/cargo-test-support/containers/apache/bar/src/lib.rs",
+        "content_sha": "bb2bb2903268175309389fe3781785e769c6fb86f9f5763d4e4cc6aa2af22878"
+      },
+      {
+        "duplicate_id": "negative_disguised:rust-lang-cargo:crates/cargo-test-support/containers/sshd/bar/src/lib.rs",
+        "kept_id": "negative_disguised:rust-lang-cargo:crates/cargo-test-support/containers/apache/bar/src/lib.rs",
+        "content_sha": "bb2bb2903268175309389fe3781785e769c6fb86f9f5763d4e4cc6aa2af22878"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:tests/testsuite/cargo_add/add-basic.in/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_disguised:rust-lang-cargo:tests/testsuite/cargo_add/add-basic.in/src/lib.rs",
+        "kept_id": "negative_disguised:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_alter_registry/in/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_disguised:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_alter_registry/in/src/lib.rs",
+        "kept_id": "negative_disguised:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_alter_registry/in/vendor/aa/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_disguised:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_alter_registry/in/vendor/aa/src/lib.rs",
+        "kept_id": "negative_disguised:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_vendor/in/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_disguised:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_vendor/in/src/lib.rs",
+        "kept_id": "negative_disguised:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "duplicate_id": "negative_native:rust-lang-cargo:tests/testsuite/cargo_add/add_no_vendored_package_with_vendor/in/vendor/aa/src/lib.rs",
+        "kept_id": "negative_native:rust-lang-cargo:crates/rustfix/tests/edge-cases/empty.rs",
+        "content_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  }
+}
