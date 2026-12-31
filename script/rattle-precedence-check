@@ -1,0 +1,97 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks that repository-level .gitattributes overrides and exclusion flags
+# still win over Rattle content heuristics. Uses Linguist::Repository, so this
+# exercises the same path GitHub uses for repository language statistics.
+
+require "json"
+require "optparse"
+require "rugged"
+require "tmpdir"
+require "fileutils"
+require "linguist"
+
+options = { impl_root: nil, out: "RATTLE_BENCHMARK_DATA/results/precedence.json" }
+OptionParser.new do |opts|
+  opts.on("--impl-root DIR", "Checkout under test") { |v| options[:impl_root] = v }
+  opts.on("--out FILE", "JSON result path") { |v| options[:out] = v }
+end.parse!
+
+raise "--impl-root is required" unless options[:impl_root]
+
+def git(dir, *args)
+  system("git", "-C", dir, *args, out: File::NULL, err: File::NULL) || raise("git #{args.join(' ')} failed")
+end
+
+files = {
+  "plain.rt" => "fn main() {}\n",
+  "native.rt" => "#![total]\nfn f() {}\n",
+  "force-rust.rt" => "#![total]\nfn f() {}\n",
+  "rattle.rs" => "#![total]\nfn f() {}\n",
+  "generated.rt" => "#![total]\nfn f() {}\n",
+  "vendored.rt" => "#![total]\nfn f() {}\n",
+  "documentation.rt" => "#![total]\nfn f() {}\n",
+  "undetectable.rt" => "#![total]\nfn f() {}\n",
+  "ordinary.rs" => "fn main() {}\n",
+}
+
+attributes = <<~ATTR
+  plain.rt linguist-language=Rattle
+  native.rt linguist-language=Rattle
+  force-rust.rt linguist-language=Rust
+  rattle.rs linguist-language=Rattle
+  generated.rt linguist-generated=true
+  vendored.rt linguist-vendored=true
+  documentation.rt linguist-documentation=true
+  undetectable.rt linguist-detectable=false
+ATTR
+
+cases = {
+  "plain.rt" => { expected: "Rattle", note: "explicit linguist-language wins over ordinary Rust content" },
+  "native.rt" => { expected: "Rattle", note: "explicit Rattle override agrees with content" },
+  "force-rust.rt" => { expected: "Rust", note: "explicit linguist-language wins over Rattle content" },
+  "rattle.rs" => { expected: "Rattle", note: "explicit .rs override wins over extension" },
+  "generated.rt" => { expected: nil, note: "linguist-generated excludes from language stats" },
+  "vendored.rt" => { expected: nil, note: "linguist-vendored excludes from language stats" },
+  "documentation.rt" => { expected: nil, note: "linguist-documentation excludes from language stats" },
+  "undetectable.rt" => { expected: nil, note: "linguist-detectable=false excludes from language stats" },
+  "ordinary.rs" => { expected: "Rust", note: "ordinary Rust remains Rust" },
+}
+
+Dir.mktmpdir("rattle-precedence") do |dir|
+  files.each { |name, body| File.write(File.join(dir, name), body) }
+  File.write(File.join(dir, ".gitattributes"), attributes)
+  git(dir, "init", "-q")
+  git(dir, "add", ".")
+  git(dir, "-c", "user.name=benchmark", "-c", "user.email=benchmark@example.invalid", "commit", "-qm", "fixture")
+  rugged = Rugged::Repository.new(dir)
+  repo = Linguist::Repository.new(rugged, rugged.head.target_id)
+  actual = repo.breakdown_by_file.to_h { |language, paths| [language, paths] }
+  by_file = {}
+  actual.each { |language, paths| paths.each { |path| by_file[path] = language } }
+
+  results = cases.map do |path, spec|
+    observed = by_file[path]
+    {
+      path: path,
+      expected: spec[:expected],
+      observed: observed,
+      pass: observed == spec[:expected],
+      note: spec[:note],
+    }
+  end
+  payload = {
+    "implementation_root" => options[:impl_root],
+    "implementation_head" => `git -C #{options[:impl_root]} rev-parse HEAD 2>/dev/null`.strip,
+    "breakdown_by_file" => actual,
+    "cases" => results,
+    "passed" => results.count { |r| r[:pass] },
+    "total" => results.length,
+  }
+  FileUtils.mkdir_p(File.dirname(options[:out]))
+  File.write(options[:out], JSON.pretty_generate(payload) + "\n")
+  results.each { |r| puts format("%-20s expected=%-8s observed=%-8s %s", r[:path], r[:expected].inspect, r[:observed].inspect, r[:pass] ? "PASS" : "FAIL") }
+  puts "#{payload['passed']}/#{payload['total']} passed"
+  exit(payload["passed"] == payload["total"] ? 0 : 1)
+end

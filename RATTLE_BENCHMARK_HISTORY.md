@@ -1,5 +1,43 @@
 # Rattle benchmark history
 
+## Expanded multi-project benchmark — 2026-12-31
+
+This run uses 85,723 content-deduplicated cases and calls
+`Linguist::Blob#language` for every case. It supersedes the single-repository
+numbers below for headline claims.
+
+| Scenario | Cases | Correct | TP | FP | TN | FN |
+|---|---:|---:|---:|---:|---:|---:|
+| `positive_native` | 9,519 | 7,186 | 7,186 | 0 | 0 | 2,333 |
+| `negative_disguised` | 31,409 | 31,409 | 0 | 0 | 31,409 | 0 |
+| `negative_native` | 31,409 | 31,409 | 0 | 0 | 31,409 | 0 |
+| `positive_rust_native` | 3,360 | 3,360 | 0 | 0 | 3,360 | 0 |
+| `synthetic` | 56 | 56 | 30 | 0 | 26 | 0 |
+| `mixed` | 250 | 242 | 92 | 0 | 150 | 8 |
+
+Headline: **7,186 / 9,519 recall = 75.49%**, **0 false positives in 31,409
+disguised negatives**, precision **100.00%**. Excluding 12 modeline overrides,
+recall is 7,186 / 9,507 = 75.59%.
+
+Before/after against the same corpus:
+
+| Implementation | TP | FP | Recall | Precision |
+|---|---:|---:|---:|---:|
+| Previous | 7,198 | 121 | 75.62% | 98.35% |
+| Current | 7,186 | 0 | 75.49% | 100.00% |
+| Upstream | 6,621 | 1 | 69.56% | 99.99% |
+
+The 114 false positives fixed were 97 named-impl matches on qualified types,
+22 `&pin mut` Rust pin-ergonomics matches, and one proc-macro `Drop` derive.
+The 12 true-positive loss is the intentional removal of `&pin mut` comments
+and strings; pinned type positions recovered two files.
+
+The content-only ceiling is 7,223 / 9,519 = 75.88%. The 90% target is therefore
+unreachable without classifying 1,344 files that have no Rattle-specific
+syntax.
+
+## Earlier single-repository benchmark
+
 All measurements use `Linguist::Blob#language` and the same positive corpus:
 `anthropics/rattle` at `3237c1496`, globbed as `**/*.rt`.
 

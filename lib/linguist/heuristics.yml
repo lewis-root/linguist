@@ -959,8 +959,11 @@ disambiguations:
     pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{][ \t]*)?ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)'
   - language: Rattle
     pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+[A-Za-z_]\w*[ \t]*:'
+  # Rattle's pinned type position: `pin T`, `pin self`, and tuple fields such as
+  # `Pinned(pin u8)`. This is not Rust's `&pin mut` pin-ergonomics sugar, which
+  # is shared with ordinary Rust and therefore cannot identify Rattle.
   - language: Rattle
-    pattern: '(?:^|[,{(:=])[ \t]*&pin[ \t]+mut\b'
+    pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+(?:[A-Za-z_]\w*|self)[ \t]*(?:[,)>\]\};]|$)'
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle
@@ -969,14 +972,20 @@ disambiguations:
     pattern: '^\s*#\[(?:total|never_panics|partial|unconfined)\b'
   - language: Rattle
     pattern: '^\s*#\[derive_where\([^)]*\bDrop\b[^)]*\)\]'
+  # A proc-macro crate can also export a derive named Drop. Rattle derives
+  # Drop intrinsically, so an explicit import of Drop rules this out.
   - language: Rattle
-    pattern: '^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]'
+    and:
+    - pattern: '^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]'
+    - negative_pattern: '^\s*use\s+[A-Za-z_][\w:]*::Drop\s*;'
   - language: Rattle
     and:
     - pattern: '^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b'
     - negative_pattern: '^\s*mod\s+\w+\s*\{(?:[ \t]*(?://[^\n]*)?\n)*fn\s+main\s*\(\s*\)\s*->\s*u8\b'
+  # Named impls put the name immediately before the body. Requiring that brace
+  # keeps qualified types such as `<T as Trait>::Assoc` from matching.
   - language: Rattle
-    pattern: '^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*'
+    pattern: '^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*\s*\{'
   - language: Rattle
     pattern: '^\s*(?:unsafe\s+)?extern\s+"Rattle"'
   - language: Rattle

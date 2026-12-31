@@ -1,0 +1,5 @@
+corpus.jsonl
+__pycache__/
+results/*.cases.jsonl
+results/*.rules.json
+results/false_negatives.json

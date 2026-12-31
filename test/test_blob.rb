@@ -341,6 +341,7 @@ class TestBlob < Minitest::Test
     assert_equal "Rattle", derive_drop.language.name
     derive_where = Blob.new("guard.rt", "#[derive_where(Drop)]\nstruct Guard<T>(T);\n")
     assert_equal "Rattle", derive_where.language.name
+    refute_equal "Rattle", Blob.new("derive-drop-import.rt", "use custom::Drop;\n#[derive(Drop)]\nstruct S;\n").language&.name
     refute_equal "Rattle", Blob.new("plain-derive.rt", "#[derive(Debug, Clone)]\nstruct Plain {}\n").language&.name
     refute_equal "Rattle", Blob.new("plain-derive-where.rt", "#[derive_where(Clone)]\nstruct Plain<T>(T);\n").language&.name
 
@@ -377,7 +378,11 @@ class TestBlob < Minitest::Test
     assert_equal "Rattle", Blob.new("pin-field.rt", "struct S { pin future: F }\n").language.name
     assert_equal "Rattle", Blob.new("pub-pin-field.rt", "pub struct S { pub pin future: F }\n").language.name
     assert_equal "Rattle", Blob.new("pin-param.rt", "fn f(pin value: u8) {}\n").language.name
-    assert_equal "Rattle", Blob.new("pin-ref.rt", "fn poll(&pin mut self) {}\n").language.name
+    assert_equal "Rattle", Blob.new("pin-type.rt", "struct Pinned<T>(pin T);\n").language.name
+    assert_equal "Rattle", Blob.new("pin-self.rt", "fn finish(pin self);\n").language.name
+    # `&pin mut` is Rust pin-ergonomics sugar, not a Rattle-only construct.
+    refute_equal "Rattle", Blob.new("pin-ref.rt", "fn poll(&pin mut self) {}\n").language&.name
+    refute_equal "Rattle", Blob.new("pin-ref-type.rt", "fn f(x: &pin mut T) {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-comment.rt", "/// The test does not pin zeroed: counters.\nfn normalize() {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-ref-comment.rt", "/// A `&pin mut` reference in prose.\nfn normalize() {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-ref-string.rt", "fn note() { let _ = \"a &pin mut reference\"; }\n").language&.name
@@ -388,6 +393,7 @@ class TestBlob < Minitest::Test
     assert_equal "Rattle", Blob.new("status.rt", "fn main() -> u8 {\n    0\n}\n").language.name
     named_impl = Blob.new("named.rt", "impl Ord for Point as ByX {\n    fn cmp(&self, other: &Point) -> Ordering { Ordering::Equal }\n}\n")
     assert_equal "Rattle", named_impl.language.name
+    refute_equal "Rattle", Blob.new("qualified.rt", "impl Trait for <T as Other>::Assoc {}\n").language&.name
     assert_equal "Rattle", Blob.new("abi.rt", "extern \"Rattle\" fn allocate(size: usize) -> *mut u8;\n").language.name
 
     # .rt is shared with other formats, so Rust sources, React Templates markup

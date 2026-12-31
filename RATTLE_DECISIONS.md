@@ -20,7 +20,8 @@ Accepted signals include:
   `always`, `total_if`, `panics_only_if`, `canceled`, and `spec`;
 - named, starred (`requires*`/`ensures*`) and `io` clauses;
 - `fn main() -> u8`, `impl ... as Name`, `extern "Rattle"`, `asm fn`;
-- `pin` fields/parameters, `&pin mut`, `elim`, `logic`;
+- `pin` fields, parameters and pinned type positions (`pin T`, `pin self`),
+  `elim`, `logic`;
 - `#[thread_local(uses(...))]` and `#[unsafe(defines(...))]`;
 - ghost fields and ghost clauses.
 
@@ -54,8 +55,23 @@ exclude comment/string delimiters before it:
 This removed two comment-based false positives and the Antt doc-comment false
 positive. It lost 11 true positives whose only signal was prose or a string:
 nine `&pin mut` comments/strings and two ghost/pin test strings. That trade is
-accepted because comments and strings are not code-level syntax. No real
-`&pin mut` code or real ghost/pin field was lost.
+accepted because comments and strings are not code-level syntax.
+
+### `&pin mut` is not a Rattle signal
+
+`&pin mut self` is Rust pin-ergonomics syntax, not Rattle syntax. An earlier
+draft matched it and produced 22 false positives across rust-analyzer, Bevy and
+the Rust UI test suite. The rule is removed. Rattle's own pin syntax is the
+field form (`pin field: T`) and the pinned type position (`pin T`, `pin self`,
+`Pinned(pin u8)`); those remain accepted.
+
+### Proc-macro derives named Drop
+
+`#[derive(Drop)]` is Rattle's intrinsic derivable `Drop`. A Rust proc-macro
+crate can export a derive with the same name. The rule therefore rejects files
+that explicitly import `Drop` with `use ...::Drop;`; no file in
+`anthropics/rattle` does that. This removes the one remaining real-world false
+positive in the negative corpus while preserving all Rattle `Drop` derives.
 
 ### Benchmark deduplication
 

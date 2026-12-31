@@ -1,0 +1,401 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds and runs a reproducible multi-project Rattle recognition benchmark.
+# Detection always goes through Linguist::Blob#language. The corpus is written
+# to JSONL once and can be replayed against any implementation checkout.
+
+require "digest"
+require "fileutils"
+require "json"
+require "open3"
+require "optparse"
+require "time"
+require "yaml"
+
+ROOT = File.expand_path("../RATTLE_BENCHMARK_DATA", __dir__)
+MANIFEST = File.join(ROOT, "repos.json")
+
+options = {
+  impl_root: nil,
+  corpus: File.join(ROOT, "corpus.jsonl"),
+  out: nil,
+  scenarios: nil,
+  build: false,
+  max_dialect_rs: 200,
+  max_cases: nil,
+  no_content_dedupe: false,
+}
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: script/rattle-real-world-benchmark [options]"
+  opts.on("--build", "Build corpus.jsonl from repos.json") { options[:build] = true }
+  opts.on("--impl-root DIR", "Checkout whose lib/linguist is under test") { |v| options[:impl_root] = v }
+  opts.on("--corpus FILE", "Corpus JSONL (default RATTLE_BENCHMARK_DATA/corpus.jsonl)") { |v| options[:corpus] = v }
+  opts.on("--out FILE", "Output prefix for .cases.jsonl and .summary.json") { |v| options[:out] = v }
+  opts.on("--scenarios LIST", "Comma-separated scenarios (default: all)") { |v| options[:scenarios] = v.split(",").map(&:strip).reject(&:empty?) }
+  opts.on("--max-dialect-rs N", Integer, "Deterministic sample of v8 Rattle-dialect .rs files") { |v| options[:max_dialect_rs] = v }
+  opts.on("--max-cases N", Integer, "Optional cap for quick smoke runs") { |v| options[:max_cases] = v }
+  opts.on("--no-content-dedupe", "Keep duplicate content instead of one observation per SHA") { options[:no_content_dedupe] = true }
+end.parse!
+
+def read_json(path)
+  JSON.parse(File.read(path))
+end
+
+def git_files(repo)
+  out, status = Open3.capture2("git", "-C", repo, "ls-files", "-z")
+  raise "git ls-files failed for #{repo}" unless status.success?
+  out.split("\0").reject(&:empty?)
+end
+
+def expected_extension(name, ext)
+  "#{File.basename(name, File.extname(name))}#{ext}"
+end
+
+def marker?(data)
+  [
+    /^\s*#!\[(?:dialect|targets|total|never_panics)\b/,
+    /^\s*#\[(?:total|never_panics|partial|unconfined)\b/,
+    /^\s*#\[derive_where\([^)]*\bDrop\b[^)]*\)\]/,
+    /^\s*#\[derive\([^)]*\bDrop\b[^)]*\)\]/,
+    /^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b/,
+    /^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*/,
+    /^\s*(?:unsafe\s+)?extern\s+"Rattle"/,
+    /^\s*(?:pub\s+)?asm\s+fn\b/,
+    /^\s*logic\s+[A-Za-z_]\w*\s*[,{]?\s*$/,
+    /^\s*(?:(?:requires|ensures|always|total_if|panics_only_if|canceled|spec)\b(?:[ \t]*\*)?[ \t]*(?:[A-Za-z_]\w*[ \t]*)?\{)/,
+    /^[ \t]*(?:[^\/"\x27\n]*?[,{][ \t]*)?ghost[ \t]*(?:\{|[A-Za-z_]\w*[ \t]*(?::|=)[ \t]*\{)/,
+    /^[ \t]*(?:[^\/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+[A-Za-z_]\w*[ \t]*:/,
+    /(?:^|[,{(:=])[ \t]*&pin[ \t]+mut\b/,
+    /^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\[/,
+  ].any? { |re| re.match?(data) }
+end
+
+def keyword_hits(data)
+  {
+    "requires" => data.scan(/\brequires\b/).length,
+    "ensures" => data.scan(/\bensures\b/).length,
+    "always" => data.scan(/\balways\b/).length,
+    "ghost" => data.scan(/\bghost\b/).length,
+    "pin" => data.scan(/\bpin\b/).length,
+    "elim" => data.scan(/\belim\b/).length,
+    "spec" => data.scan(/\bspec\b/).length,
+    "logic" => data.scan(/\blogic\b/).length,
+    "total" => data.scan(/\btotal\b/).length,
+    "never_panics" => data.scan(/\bnever_panics\b/).length,
+  }
+end
+
+def override_kind(name, data, language)
+  return nil unless name.end_with?(".rt")
+  return nil if language == "Rattle"
+
+  first = data.lines.first(5).join
+  if first.start_with?("#!")
+    "shebang"
+  elsif first.match?(/-\*-\s*(?:C\+\+|C|Python|Ruby)\s*-\*-/i) || first.match?(/\b(?:vim?|ex):.*\b(?:ft|filetype)=/i)
+    "modeline"
+  end
+end
+
+def repo_path(manifest, repo)
+  path = repo.fetch("path")
+  path.start_with?("/") ? path : File.join(manifest.fetch("benchmark_root"), path)
+end
+
+def build_corpus(options)
+  manifest = read_json(MANIFEST)
+  cases = []
+  duplicates = []
+  project_meta = {}
+  all_repos = manifest.fetch("positive").map { |r| [r, "positive"] } + manifest.fetch("negative").map { |r| [r, "negative"] }
+
+  all_repos.each do |repo, origin|
+    path = repo_path(manifest, repo)
+    unless Dir.exist?(File.join(path, ".git"))
+      warn "missing repo #{repo['id']} at #{path}; recorded as incomplete"
+      project_meta[repo["id"]] = repo.merge("available" => false)
+      next
+    end
+    head, = Open3.capture2("git", "-C", path, "rev-parse", "HEAD")
+    head = head.strip
+    files = git_files(path)
+    project_meta[repo["id"]] = repo.merge(
+      "available" => true,
+      "observed_sha" => head,
+      "sha_matches" => head == repo["sha"],
+      "tracked_files" => files.length,
+      "tracked_rt" => files.count { |f| f.end_with?(".rt") },
+      "tracked_rs" => files.count { |f| f.end_with?(".rs") }
+    )
+
+    seen_realpaths = {}
+    files.sort.each do |relative|
+      absolute = File.join(path, relative)
+      next unless File.file?(absolute) || File.symlink?(absolute)
+      begin
+        real = File.realpath(absolute)
+      rescue Errno::ENOENT
+        next
+      end
+      next if File.directory?(real)
+      next if seen_realpaths.key?(real)
+      seen_realpaths[real] = relative
+      data = File.binread(real)
+      sha = Digest::SHA256.hexdigest(data)
+      base = {
+        "project_id" => repo["id"],
+        "project_url" => repo["url"],
+        "project_category" => repo["category"],
+        "project_scale" => repo["scale"],
+        "project_sha" => repo["sha"],
+        "origin" => origin,
+        "source_path" => relative,
+        "content_sha" => sha,
+        "size" => data.bytesize,
+        "has_marker" => marker?(data),
+        "keyword_hits" => keyword_hits(data),
+      }
+
+      if origin == "positive"
+        if relative.end_with?(".rt")
+          cases << base.merge("id" => "positive_native:#{repo['id']}:#{relative}", "scenario" => "positive_native",
+                              "name" => File.basename(relative), "ground_truth" => "Rattle", "expected_rattle" => true,
+                              "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+          cases << base.merge("id" => "rattle_disguised:#{repo['id']}:#{relative}", "scenario" => "rattle_disguised",
+                              "name" => expected_extension(relative, ".rs"), "ground_truth" => "Rattle", "expected_rattle" => true,
+                              "display_path" => "#{repo['id']}/#{relative}", "rename_of" => relative)
+        elsif relative.end_with?(".rs")
+          if repo["rs_rattle_syntax"].include?(relative)
+            cases << base.merge("id" => "rattle_rs:#{repo['id']}:#{relative}", "scenario" => "rattle_rs",
+                                "name" => File.basename(relative), "ground_truth" => "Rattle", "expected_rattle" => true,
+                                "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+          elsif repo["ground_truth"]["rs"] == "Rattle-dialect"
+            cases << base.merge("id" => "rattle_dialect_rs:#{repo['id']}:#{relative}", "scenario" => "rattle_dialect_rs",
+                                "name" => File.basename(relative), "ground_truth" => "Rattle-dialect", "expected_rattle" => true,
+                                "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+          else
+            cases << base.merge("id" => "positive_rust_native:#{repo['id']}:#{relative}", "scenario" => "positive_rust_native",
+                                "name" => File.basename(relative), "ground_truth" => "Rust", "expected_rattle" => false,
+                                "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+          end
+        end
+      else
+        if relative.end_with?(".rs")
+          cases << base.merge("id" => "negative_native:#{repo['id']}:#{relative}", "scenario" => "negative_native",
+                              "name" => File.basename(relative), "ground_truth" => "Rust", "expected_rattle" => false,
+                              "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+          cases << base.merge("id" => "negative_disguised:#{repo['id']}:#{relative}", "scenario" => "negative_disguised",
+                              "name" => expected_extension(relative, ".rt"), "ground_truth" => "Rust", "expected_rattle" => false,
+                              "display_path" => "#{repo['id']}/#{relative}", "rename_of" => relative)
+        elsif relative.end_with?(".rt")
+          cases << base.merge("id" => "negative_rt:#{repo['id']}:#{relative}", "scenario" => "negative_rt",
+                              "name" => File.basename(relative), "ground_truth" => "non-Rattle .rt", "expected_rattle" => false,
+                              "display_path" => "#{repo['id']}/#{relative}", "rename_of" => nil)
+        end
+      end
+    end
+  end
+
+  # Bound the V8 Rust-dialect sample; the full 5,378-file set is an alias corpus.
+  dialect = cases.select { |c| c["scenario"] == "rattle_dialect_rs" }
+  if options[:max_dialect_rs] && dialect.length > options[:max_dialect_rs]
+    keep = dialect.each_with_index.select { |_c, i| (i * options[:max_dialect_rs] / dialect.length) < options[:max_dialect_rs] }.map(&:first).first(options[:max_dialect_rs])
+    keep_ids = keep.map { |c| c["id"] }
+    cases.reject! { |c| c["scenario"] == "rattle_dialect_rs" && !keep_ids.include?(c["id"]) }
+  end
+
+  # Synthetic cases exercise precedence and keyword collisions without letting a
+  # natural corpus's own fixtures dominate the result.
+  synthetic = read_json(File.join(ROOT, "synthetic_cases.json")).fetch("cases")
+  synthetic.each do |c|
+    cases << {
+      "id" => "synthetic:#{c['id']}",
+      "scenario" => "synthetic",
+      "project_id" => "synthetic-fixtures",
+      "project_url" => nil,
+      "project_category" => c["category"],
+      "project_scale" => "fixture",
+      "project_sha" => nil,
+      "origin" => "synthetic",
+      "source_path" => c["id"],
+      "content_sha" => Digest::SHA256.hexdigest(c["data"]),
+      "size" => c["data"].bytesize,
+      "has_marker" => marker?(c["data"]),
+      "keyword_hits" => keyword_hits(c["data"]),
+      "name" => c["name"],
+      "ground_truth" => c["expected_rattle"] ? "Rattle" : "non-Rattle",
+      "expected_rattle" => c["expected_rattle"],
+      "display_path" => "synthetic/#{c['id']}",
+      "rename_of" => nil,
+      "data" => c["data"],
+      "note" => c["note"],
+    }
+  end
+
+  # A deterministic mixed-repository sample: genuine Rattle and ordinary Rust
+  # under both native and .rt names.
+  by_scenario = cases.group_by { |c| c["scenario"] }
+  mixed_sources = []
+  mixed_sources.concat((by_scenario["positive_native"] || []).first(100))
+  mixed_sources.concat((by_scenario["negative_disguised"] || []).first(100))
+  mixed_sources.concat((by_scenario["positive_rust_native"] || []).first(50))
+  mixed_sources.each do |c|
+    cases << c.merge("id" => "mixed:#{c['id']}", "scenario" => "mixed",
+                     "display_path" => "mixed/#{c['display_path']}")
+  end
+
+  unless options[:no_content_dedupe]
+    kept = {}
+    cases = cases.select do |c|
+      key = [c["scenario"], c["content_sha"]]
+      if kept.key?(key)
+        duplicates << { "duplicate_id" => c["id"], "kept_id" => kept[key], "content_sha" => c["content_sha"] }
+        false
+      else
+        kept[key] = c["id"]
+        true
+      end
+    end
+  end
+
+  cases.each_with_index { |c, i| c["seq"] = i }
+  File.open(options[:corpus], "w") do |f|
+    cases.each { |c| f.puts(JSON.generate(c)) }
+  end
+  File.write(File.join(ROOT, "corpus_meta.json"), JSON.pretty_generate(
+    "built_at" => Time.now.utc.iso8601,
+    "manifest" => MANIFEST,
+    "projects" => project_meta,
+    "raw_cases" => duplicates.length + cases.length,
+    "kept_cases" => cases.length,
+    "duplicates" => duplicates.length,
+    "duplicate_sample" => duplicates.first(25)
+  ) + "\n")
+  puts "corpus: #{cases.length} kept cases (#{duplicates.length} content duplicates dropped)"
+  cases.group_by { |c| c["scenario"] }.sort.each { |scenario, list| puts "  #{scenario}: #{list.length}" }
+end
+
+class RuleMatcher
+  def initialize(impl_root)
+    @rules = []
+    path = File.join(impl_root, "lib", "linguist", "heuristics.yml")
+    config = YAML.load_file(path)
+    disambiguation = config.fetch("disambiguations").find { |d| Array(d["extensions"]).include?(".rt") }
+    raise "no .rt disambiguation in #{path}" unless disambiguation
+
+    disambiguation.fetch("rules").each_with_index do |rule, index|
+      next unless Array(rule["language"]).include?("Rattle")
+      @rules << [index, rule["language"], compile(rule, config.fetch("named_patterns", {}))]
+    end
+  end
+
+  def compile(rule, named)
+    if rule["and"]
+      parts = rule["and"].map { |part| compile(part, named) }
+      ->(data) { parts.all? { |part| part.call(data) } }
+    elsif rule["pattern"]
+      regex = Regexp.new(rule["pattern"])
+      ->(data) { regex.match?(data) }
+    elsif rule["negative_pattern"]
+      regex = Regexp.new(rule["negative_pattern"])
+      ->(data) { !regex.match?(data) }
+    elsif rule["named_pattern"]
+      regex = Regexp.new(named.fetch(rule["named_pattern"]))
+      ->(data) { regex.match?(data) }
+    else
+      ->(_data) { true }
+    end
+  end
+
+  def matches(data)
+    data = data.byteslice(0, 50 * 1024)
+    @rules.select { |_index, _lang, fn| fn.call(data) }.map { |index, lang, _fn| { "rule_index" => index, "language" => lang } }
+  end
+end
+
+def run_benchmark(options)
+  raise "--impl-root is required" unless options[:impl_root]
+  raise "missing corpus; run with --build" unless File.exist?(options[:corpus])
+  out = options[:out] || File.join(ROOT, "results", File.basename(options[:impl_root]))
+  FileUtils.mkdir_p(File.dirname(out))
+  matcher = RuleMatcher.new(options[:impl_root])
+  manifest = read_json(MANIFEST)
+  repos = (manifest["positive"] + manifest["negative"]).to_h { |r| [r["id"], repo_path(manifest, r)] }
+  want = options[:scenarios]
+  cases = File.readlines(options[:corpus], chomp: true).map { |line| JSON.parse(line) }
+  cases = cases.select { |c| want.include?(c["scenario"]) } if want
+  cases = cases.first(options[:max_cases]) if options[:max_cases]
+
+  summary = Hash.new { |h, k| h[k] = { "n" => 0, "correct" => 0, "tp" => 0, "fp" => 0, "tn" => 0, "fn" => 0, "intentional_override" => 0 } }
+  by_project = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = { "n" => 0, "correct" => 0, "tp" => 0, "fp" => 0, "tn" => 0, "fn" => 0, "intentional_override" => 0 } } }
+  by_category = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = { "n" => 0, "correct" => 0, "tp" => 0, "fp" => 0, "tn" => 0, "fn" => 0, "intentional_override" => 0 } } }
+
+  File.open("#{out}.cases.jsonl", "w") do |file|
+    cases.each do |c|
+      data = c["data"]
+      unless data
+        path = repos[c["project_id"]]
+        data = path ? File.binread(File.join(path, c["source_path"])) : ""
+      end
+      language = Linguist::Blob.new(c["name"], data).language&.name
+      expected = !!c["expected_rattle"]
+      detected = language == "Rattle"
+      override = override_kind(c["name"], data, language)
+      rule_matches = matcher.matches(data)
+      result = c.merge(
+        "impl_root" => options[:impl_root],
+        "impl_head" => `git -C #{options[:impl_root]} rev-parse HEAD 2>/dev/null`.strip,
+        "language" => language,
+        "detected_rattle" => detected,
+        "correct" => expected == detected,
+        "intentional_override" => override,
+        "matched_rules" => rule_matches
+      )
+      file.puts(JSON.generate(result))
+      [summary[c["scenario"]],
+       by_project[c["project_id"]][c["scenario"]],
+       by_category[c["project_category"]][c["scenario"]]].each do |bucket|
+        bucket["n"] += 1
+        bucket["correct"] += 1 if expected == detected
+        bucket["intentional_override"] += 1 if override
+        if expected && detected
+          bucket["tp"] += 1
+        elsif expected && !detected
+          bucket["fn"] += 1
+        elsif !expected && detected
+          bucket["fp"] += 1
+        else
+          bucket["tn"] += 1
+        end
+      end
+    end
+  end
+
+  payload = {
+    "implementation_root" => options[:impl_root],
+    "implementation_head" => `git -C #{options[:impl_root]} rev-parse HEAD 2>/dev/null`.strip,
+    "heuristics_sha256" => Digest::SHA256.file(File.join(options[:impl_root], "lib", "linguist", "heuristics.yml")).hexdigest,
+    "scenarios" => summary,
+    "projects" => by_project,
+    "categories" => by_category,
+    "corpus_meta" => read_json(File.join(ROOT, "corpus_meta.json")),
+  }
+  File.write("#{out}.summary.json", JSON.pretty_generate(payload) + "\n")
+  puts "wrote #{out}.cases.jsonl"
+  puts "wrote #{out}.summary.json"
+  summary.sort.each do |scenario, stats|
+    puts format("  %-24s n=%-7d correct=%-7d tp=%-7d fp=%-5d tn=%-7d fn=%-7d override=%-4d",
+                scenario, stats["n"], stats["correct"], stats["tp"], stats["fp"], stats["tn"], stats["fn"], stats["intentional_override"])
+  end
+end
+
+if options[:build]
+  build_corpus(options)
+elsif options[:impl_root]
+  require "linguist"
+  run_benchmark(options)
+else
+  abort "use --build or --impl-root DIR"
+end

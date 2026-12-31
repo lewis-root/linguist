@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "pos-contract-requires",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "clamp.rt",
+      "data": "fn clamp(x: i32, lo: i32, hi: i32) -> i32\n    requires { lo <= hi }\n    ensures { result >= lo }\n{\n    x\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-contract-named",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f(x: u8) -> u8\n    requires positive { x > 0 }\n{\n    x\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-contract-star",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f(x: u8) -> u8\n    ensures* { result == x }\n{\n    x\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-contract-io",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f() -> u8\n    requires io { io.old == [] }\n    ensures io { length io.new == 0 }\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-always",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f() -> u8\n    always { true }\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-canceled",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f() -> u8\n    canceled { true }\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-spec",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f() -> u8\n    spec { true }\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-elim",
+      "category": "contracts",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f(x: Option<u8>) -> u8\n    ensures { elim x [ | Some v \u21a6 result == v | None \u21a6 result == 0 ] }\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-ghost-field",
+      "category": "ghost",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "struct S { value: u8, ghost even: { value % 2 == 0 } }\n",
+      "note": ""
+    },
+    {
+      "id": "pos-ghost-decl",
+      "category": "ghost",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f()\n    ghost g: { true }\n{\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-pin-field",
+      "category": "pin",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "pub struct Task<F> { pub pin future: F }\n",
+      "note": ""
+    },
+    {
+      "id": "pos-pin-param",
+      "category": "pin",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f(pin value: u8) {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-pin-ref",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-pin-ref.rt",
+      "data": "fn poll(&pin mut self) {}\n",
+      "note": "&pin mut is Rust pin-ergonomics sugar, shared with ordinary Rust"
+    },
+    {
+      "id": "pos-derive-drop",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[derive(Clone, Drop)]\nstruct S {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-derive-where",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[derive_where(Drop)]\nstruct S<T>(T);\n",
+      "note": ""
+    },
+    {
+      "id": "pos-inner-total",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#![total]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-inner-never-panics",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#![never_panics]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-inner-targets",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#![targets(\"x86_64-unknown-linux-gnu\")]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-inner-dialect",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#![dialect(Rust)]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-outer-total",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[total]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-outer-never-panics",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[never_panics]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-outer-partial",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[partial]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-main-u8",
+      "category": "form",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn main() -> u8 {\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-impl-as",
+      "category": "form",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "impl Ord for Point as ByX {\n    fn cmp(&self, other: &Point) -> Ordering { Ordering::Equal }\n}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-extern-rattle",
+      "category": "form",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "extern \"Rattle\" { fn putchar(c: u8); }\n",
+      "note": ""
+    },
+    {
+      "id": "pos-asm",
+      "category": "form",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "asm fn quiet() for \"x86-64-v3\" { code }\n{}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-thread-local",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[thread_local(uses(Alloc))]\nstruct S;\n",
+      "note": ""
+    },
+    {
+      "id": "pos-unsafe-defines",
+      "category": "attributes",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "#[unsafe(defines(declared::add))]\nfn add() {}\n",
+      "note": ""
+    },
+    {
+      "id": "pos-logic",
+      "category": "form",
+      "expected_rattle": true,
+      "name": "case.rt",
+      "data": "fn f() -> u8\nwhere\n    l >= 1,\n    logic l\n{\n    0\n}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-requires-call",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-requires-call.rt",
+      "data": "fn main() {\n    requires (true);\n}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-ghost-match",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-ghost.rt",
+      "data": "fn main() {\n    let ghost = 1;\n    match ghost {\n        _ => {}\n    }\n}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-spec-assignment",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-spec.rt",
+      "data": "fn main() {\n    let spec = value;\n}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-fn-requires",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-fn-requires.rt",
+      "data": "fn requires() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-function-names",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-names.rt",
+      "data": "fn ensures() {}\nfn always() {}\nfn pin() {}\nfn logic() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-pin-comment",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-pin-comment.rt",
+      "data": "/// The test does not pin zeroed: counters.\nfn normalize() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-pin-string",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-pin-string.rt",
+      "data": "fn note() { let _ = \"a &pin mut reference\"; }\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-ghost-prose",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-ghost-prose.rt",
+      "data": "/// { ghost even: { true } }\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-attributes",
+      "category": "attributes",
+      "expected_rattle": false,
+      "name": "rust-derive.rt",
+      "data": "#[derive(Debug, Clone)]\nstruct Plain {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-derive-where",
+      "category": "attributes",
+      "expected_rattle": false,
+      "name": "rust-derive-where.rt",
+      "data": "#[derive_where(Clone)]\nstruct Plain<T>(T);\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-custom-attributes",
+      "category": "attributes",
+      "expected_rattle": false,
+      "name": "rust-custom-attributes.rt",
+      "data": "#[rust_path(\"x\")]\n#[intrinsic]\n#[keyed_by(N)]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-attribute-resembling",
+      "category": "attributes",
+      "expected_rattle": false,
+      "name": "rust-attribute-resembling.rt",
+      "data": "#[total_order]\n#[never_panics_inner]\n#[partial_eq]\nfn f() {}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-nested-main",
+      "category": "form",
+      "expected_rattle": false,
+      "name": "rust-nested-main.rt",
+      "data": "mod inner {\n    fn main() -> u8 {\n        0\n    }\n}\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-macro",
+      "category": "form",
+      "expected_rattle": false,
+      "name": "rust-macro.rt",
+      "data": "macro_rules! requires {\n    ($x:expr) => { $x };\n}\nfn main() { requires!(true); }\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-struct-literal",
+      "category": "form",
+      "expected_rattle": false,
+      "name": "rust-struct-literal.rt",
+      "data": "struct S { requires: bool }\nfn main() { let _ = S { requires: true }; }\n",
+      "note": ""
+    },
+    {
+      "id": "neg-rust-comments-strings",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-comments.rt",
+      "data": "// requires { true }\n// ensures { true }\n// ghost even: { true }\nfn f() { let _ = \"requires { true }\"; }\n",
+      "note": ""
+    },
+    {
+      "id": "neg-react-template",
+      "category": "react-templates",
+      "expected_rattle": false,
+      "name": "react-template.rt",
+      "data": "<div class=\"fiddle\">\n  <rt-require dependency=\"./playground\" as=\"playground\"/>\n</div>\n",
+      "note": ""
+    },
+    {
+      "id": "neg-raytracer",
+      "category": "raytracer",
+      "expected_rattle": false,
+      "name": "raytracer.rt",
+      "data": "# miniRT scene\nC 0,3,-25 0,0,1 70\nL -30,40,-10 1.2 255,240,210\nsp 0,0,0 1.0 255,0,0\n",
+      "note": ""
+    },
+    {
+      "id": "neg-ordinary-rust",
+      "category": "ordinary-rust",
+      "expected_rattle": false,
+      "name": "ordinary.rt",
+      "data": "use std::collections::HashMap;\n#[derive(Debug, Default)]\nstruct Config { values: HashMap<String, String> }\nfn main() { println!(\"hello\"); }\n",
+      "note": ""
+    },
+    {
+      "id": "prec-rust-rs",
+      "category": "precedence",
+      "expected_rattle": false,
+      "name": "rattle.rs",
+      "data": "#![dialect(Rattle)]\nfn f()\n    requires { true }\n{\n}\n",
+      "note": "Rattle syntax in a .rs file; extension precedence must return Rust"
+    },
+    {
+      "id": "prec-shebang-python",
+      "category": "precedence",
+      "expected_rattle": false,
+      "name": "script.rt",
+      "data": "#!/usr/bin/env python\n# requires { true }\nprint(\"hello\")\n",
+      "note": "Shebang precedence must return Python"
+    },
+    {
+      "id": "prec-modeline-cpp",
+      "category": "precedence",
+      "expected_rattle": false,
+      "name": "modeline.rt",
+      "data": "// -*- C++ -*-\n// requires { true }\nint main() { return 0; }\n",
+      "note": "Modeline precedence must return C++"
+    },
+    {
+      "id": "prec-rt-rattle",
+      "category": "precedence",
+      "expected_rattle": true,
+      "name": "ok.rt",
+      "data": "#![total]\nfn f() {}\n",
+      "note": "Rattle extension and content; must return Rattle"
+    },
+    {
+      "id": "pos-pin-type",
+      "category": "pin",
+      "expected_rattle": true,
+      "name": "pin-type.rt",
+      "data": "struct Pinned<T>(pin T);\n",
+      "note": "Rattle pinned type position"
+    },
+    {
+      "id": "pos-pin-self",
+      "category": "pin",
+      "expected_rattle": true,
+      "name": "pin-self.rt",
+      "data": "fn finish(pin self);\n",
+      "note": "Rattle pinned self type"
+    },
+    {
+      "id": "neg-rust-pin-ref",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-pin-ref.rt",
+      "data": "fn poll(&pin mut self) {}\nfn f(x: &pin mut T) {}\n",
+      "note": "Ordinary Rust pin-ergonomics syntax"
+    },
+    {
+      "id": "neg-rust-qualified-impl",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "rust-qualified-impl.rt",
+      "data": "impl Trait for <T as Other>::Assoc {}\n",
+      "note": "Rust qualified associated type, not a Rattle named impl"
+    },
+    {
+      "id": "neg-derive-drop-import",
+      "category": "keyword-collision",
+      "expected_rattle": false,
+      "name": "derive-drop-import.rt",
+      "data": "use custom::Drop;\n#[derive(Drop)]\nstruct S;\n",
+      "note": "proc-macro derive named Drop, not Rattle intrinsic Drop"
+    }
+  ]
+}

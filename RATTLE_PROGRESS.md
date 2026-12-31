@@ -8,106 +8,121 @@ Last updated: 2026-12-31
 - Working branch: `rattle-rt-detection`
 - Canonical upstream PR: `github-linguist/linguist#8421`
 - Base for this work: `96466a9d`
-- Local commits for this round:
-  - `618268b3` — tighten pin and ghost detection against prose
-  - `0461387a` — deduplicate the benchmark and report language overrides
-  - documentation commit follows this file
 - Rattle heuristic rules: 15
 - Upstream head at time of writing: `ed0dbfc1` (grammar/editor-only, no
   heuristic changes)
 
-## Benchmark
+## Expanded real-world benchmark (2026-12-31)
 
-Unique files (7,643 real `.rt` files, 20 negatives):
+The benchmark now uses 85,723 content-deduplicated cases from multiple pinned
+repositories and calls `Linguist::Blob#language` for every case. The headline
+positive set is 9,519 Rattle `.rt` files; the headline negative set is 31,409
+non-Rattle files renamed to `.rt` (Rust, React Templates, raytracer scenes and
+other formats). See `RATTLE_BENCHMARK_DATA/README.md`.
 
-| Metric | Value |
-|---|---:|
-| True positives | 5,915 |
-| False negatives | 1,728 |
-| False positives | 0/20 |
-| Precision | 100.00% |
-| Recall | 77.39% |
-| Identifiable-syntax files | 5,955 |
-| Identifiable-syntax recall | 99.33% |
-| Content-only ceiling | 77.91% |
+| Metric | Previous | Current | Upstream |
+|---|---:|---:|---:|
+| True positives | 7,198 | 7,186 | 6,621 |
+| False negatives | 2,321 | 2,333 | 2,898 |
+| False positives | 121 | 0 | 1 |
+| Recall | 75.62% | 75.49% | 69.56% |
+| Precision | 98.35% | 100.00% | 99.99% |
+| Specificity | 99.61% | 100.00% | 100.00% |
 
-All entries (8,002 glob entries, symlink aliases included):
+After excluding the 12 intentional modeline overrides, the current raw and
+heuristic-adjusted positive counts are 7,186/9,519 (75.49%) and 7,186/9,507
+(75.59%). The synthetic suite is 56/56 correct (30 positive, 26 negative), and
+all 3,360 ordinary Rust `.rs` files remain Rust.
 
-| Metric | Value |
-|---|---:|
-| True positives | 6,238 |
-| False negatives | 1,764 |
-| False positives | 0/20 |
-| Recall | 77.96% |
-| Identifiable-syntax recall | 99.19% |
-| Content-only ceiling | 78.59% |
+The 90% target is not reachable from content alone on this corpus. Only 7,223
+of the 9,519 positives (75.88%) contain any Rattle-specific marker at all; the
+remaining 2,296 are plain Rust-dialect files, comments, or strings. The
+identifiable-syntax recall is 99.48% (7,186/7,223), and the remaining misses
+are project-specific attributes, late files, and modeline overrides.
 
-The unique-file view is the headline. All entries are available with
-`--all-entries` for comparison with older notes.
+### Earlier 7,643-file benchmark
+
+The earlier, single-repository benchmark (7,643 unique real files) measured
+5,915 true positives, 1,728 false negatives, 0/20 false positives, 77.39%
+recall, and a 77.91% content-only ceiling. Its detailed history is retained in
+`RATTLE_BENCHMARK_HISTORY.md`; the expanded benchmark above supersedes it for
+headline claims.
 
 ## What changed in this round
 
-1. **Pin fields are anchored to code contexts.** The old
-   `\bpin name:` rule matched a doc comment in Antt (`pin zeroed:`). The field
-   rule now requires line start, `pub`, or a struct/parameter boundary.
-2. **Pin references and ghost fields are line-scoped.** `&pin mut` in comments
-   or strings no longer claims a Rust file. Ghost/pin fields on a code line
-   still match, including `pub pin` and inline fields.
-3. **Regression coverage was expanded** for real Rattle pin fields, pin
-   parameters, pin references, `pub pin`, and prose/string negatives.
-4. **Benchmark methodology was corrected.** Unique files are deduplicated by
-   `realpath`; the identifiable-syntax oracle uses the same anchored pin/ghost
-   rules as the heuristic; non-Rattle detections are reported.
+1. **The P1 regex was made RE2-safe.** The negative lookahead in the old
+   contract rule was removed. All 473 patterns pass Go, Ruby and Rust regex
+   compatibility checks.
+2. **Ordinary Rust calls are not contracts.** `requires (true);` is a Rust
+   call, not a Rattle clause. The accepted rule requires a function signature,
+   a line break, the clause keyword and an opening brace.
+3. **`&pin mut` was removed.** It is Rust pin-ergonomics syntax and caused 22
+   real-world false positives. Rattle's own pinned type position (`pin T`,
+   `pin self`, `Pinned(pin u8)`) was added instead.
+4. **Named impls were narrowed.** The rule now requires the name to be
+   immediately before the body brace, so qualified types such as
+   `<T as Trait>::Assoc` do not match.
+5. **Proc-macro `Drop` derives are excluded.** A file importing `Drop` with
+   `use ...::Drop;` is ordinary Rust; Rattle derives `Drop` intrinsically.
+6. **The benchmark was rebuilt.** It now covers multiple projects, React
+   Templates, raytracer scenes, ordinary Rust renamed to `.rt`, real Rattle
+   standard/core/compiler/example/test files, and 56 synthetic cases.
+7. **Regression coverage was expanded** for contract forms, ghost/pin fields,
+   pinned types, inner/outer attributes, derive `Drop`, named impls, exit
+   status, Rust ABI, and the ordinary-Rust negative cases.
 
 ## Evidence
 
 - `script/check-regex-compatibility --engine ruby|go|rust lib/linguist/heuristics.yml`
-  passes: 472 regexes, 0 failures on each engine.
+  passes: 473 regexes, 0 failures on each engine.
+- `test/test_heuristics.rb`: 187 runs, 3,207 assertions, 0 failures.
+- `test/test_blob.rb`: 27 runs, 11,090 assertions, 0 failures.
 - Focused heuristic tests (`-n /rt/`): 3 runs, 46 assertions, 0 failures.
-- Focused Rattle `test_blob` tests: 60 assertions, 0 failures.
-- Full `rake test`: 2,141 runs, 41,912 assertions, 2 failures, 9 errors.
-  All failures are pre-existing environment/fixture failures in
-  `test_language` (missing `vendor/CodeMirror` files) and `test_repository`
-  (Rugged missing test commit objects). They are unrelated to Rattle.
-- Antt ordinary Rust, forced to `.rt`: 0/1,618 Rattle false positives.
-- Clean Rattle Rust, forced to `.rt`: 0/1,895 Rattle false positives.
-- Actual `.rs` dialect fixtures: all return Rust, not Rattle.
-- Regex performance on pathological 50k-line/100k-line inputs: no
-  catastrophic backtracking; slowest observed case 0.18s for the contract
-  rule.
+- Focused Rattle `test_blob` tests: 1 run, 65 assertions, 0 failures.
+- Precedence check: 9/9 cases pass (plain/native Rattle, force-Rust,
+  `.rs` Rattle, generated/vendored/documentation/undetectable nil, ordinary
+  Rust).
+- Expanded benchmark: 31,409/31,409 disguised negatives correct, 3,360/3,360
+  ordinary Rust `.rs` files correct, 56/56 synthetic cases correct.
+- Full `rake test`: 2,141 runs, 41,917 assertions, 2 failures, 9 errors. All
+  are pre-existing environment failures: `test_language` needs the absent
+  `vendor/CodeMirror` checkout, and `TestRuggedRepository` needs missing test
+  commit objects. No Rattle test fails.
 
 Detailed before/after tables are in `RATTLE_BENCHMARK_HISTORY.md`. Accepted
 and rejected signals are in `RATTLE_DECISIONS.md`.
 
 ## Remaining false negatives
 
-- 1,688 unique files have no Rattle-specific code syntax; they are plain
-  Rust-dialect source, or mention Rattle only in prose/strings. Classifying
-  them would require guessing from generic Rust syntax or comments.
-- 29 marked files use project-specific attributes that are deliberately not
-  used: `rust_path`, `rust_name`, `intrinsic`, `system_call`, `dyn_form`,
-  `ref_form`, `str_form`, `slice_form`, `tail_form`, `tail_ref_form`,
-  `sized_form`, `form_in`, `keyed_by`, `uses`, `never_zero`, `derived`,
-  `long_tuples`, `macro_derive`.
-- 11 marked files contain LLVM `-*- C++ -*-` modelines. Linguist correctly
-  returns C++ because modeline precedence is intentional.
-- Four `.rs` dialect test files intentionally contain Rattle syntax. With their
-  real `.rs` names they are correctly Rust.
+The expanded benchmark has 2,333 raw false negatives (2,321 after excluding
+12 intentional modeline overrides):
 
-The 90% recall target cannot be reached by content alone: the measured
-content-only ceiling is 77.91% unique (78.59% all-entry). Reaching 90% would
-require classifying about 924 (unique) or 913 (all-entry) files with no
-Rattle-specific syntax. `.gitattributes` with
+- 2,276 have no Rattle-specific code marker at all; they are plain
+  Rust-dialect source, comments, or strings. Classifying them would require
+  guessing from generic Rust syntax.
+- 30 have only project-specific attributes that are deliberately not used:
+  `rust_path`, `rust_name`, `intrinsic`, `system_call`, `dyn_form`, `ref_form`,
+  `str_form`, `slice_form`, `tail_form`, `tail_ref_form`, `sized_form`,
+  `form_in`, `keyed_by`, `uses`, `never_zero`, `derived`, `long_tuples`,
+  `macro_derive`.
+- 15 have a marker that the current rules do not match, mainly files larger
+  than the 50,000-byte heuristic cap and nested-module `fn main() -> u8`.
+- 12 are modeline overrides: Linguist correctly returns C++ for an LLVM
+  `-*- C++ -*-` modeline. This is precedence, not a heuristic miss.
+
+The 90% recall target cannot be reached by content alone: only 7,223 of 9,519
+positive files (75.88%) contain any Rattle-specific marker, and the measured
+identifiable-syntax recall is 99.48%. Reaching 90% would require classifying
+about 1,344 files with no Rattle-specific syntax. `.gitattributes` with
 `*.rt linguist-language=Rattle` is the correct fix for such repositories.
 
 ## Remaining false positives
 
-- None in the 20 regression fixtures.
-- None in 1,618 Antt Rust files or 1,895 clean Rattle Rust files forced to
-  `.rt`.
-- The only non-Rattle detections in the positive corpus are 12 unique `.rt`
-  files with C++ modelines. That is correct modeline precedence, not a
-  heuristic false positive.
+- None in 31,409 disguised negatives, 31,409 native negatives, 3,360 ordinary
+  Rust `.rs` files, or 56 synthetic cases.
+- The only non-Rattle detections in the positive corpus are 12 `.rt` files
+  with C++ modelines. That is correct modeline precedence, not a heuristic
+  false positive.
 
 ## Next
 
@@ -129,11 +144,15 @@ The next useful engineering work is not another broad regex. It is:
 
 ```bash
 cd /workspace/project
-bundle exec ruby script/rattle-benchmark --rattle-dir /workspace/rattle
-bundle exec ruby script/rattle-benchmark --rattle-dir /workspace/rattle --all-entries
-bundle exec ruby -Itest test/test_heuristics.rb -n test_rt_by_heuristics
+ruby script/rattle-real-world-benchmark --build
+bundle exec ruby -Ilib script/rattle-real-world-benchmark \
+  --impl-root /workspace/project \
+  --out RATTLE_BENCHMARK_DATA/results/current
+python3 RATTLE_BENCHMARK_DATA/analyze.py
+bundle exec ruby -Itest test/test_heuristics.rb -n /rt/
 bundle exec ruby -Itest test/test_blob.rb -n '/rattle/'
 for engine in ruby go rust; do
-  bundle exec ruby script/check-regex-compatibility --engine "$engine" lib/linguist/heuristics.yml
+  script/check-regex-compatibility --engine "$engine" lib/linguist/heuristics.yml
 done
+bundle exec ruby script/rattle-precedence-check --impl-root /workspace/project
 ```

@@ -1,0 +1,82 @@
+{
+  "implementation_root": "/workspace/project",
+  "implementation_head": "e33e1df878d98ede08c855900ae1abd5c8968018",
+  "breakdown_by_file": {
+    "Rust": [
+      "force-rust.rt",
+      "ordinary.rs"
+    ],
+    "Rattle": [
+      "native.rt",
+      "plain.rt",
+      "rattle.rs"
+    ]
+  },
+  "cases": [
+    {
+      "path": "plain.rt",
+      "expected": "Rattle",
+      "observed": "Rattle",
+      "pass": true,
+      "note": "explicit linguist-language wins over ordinary Rust content"
+    },
+    {
+      "path": "native.rt",
+      "expected": "Rattle",
+      "observed": "Rattle",
+      "pass": true,
+      "note": "explicit Rattle override agrees with content"
+    },
+    {
+      "path": "force-rust.rt",
+      "expected": "Rust",
+      "observed": "Rust",
+      "pass": true,
+      "note": "explicit linguist-language wins over Rattle content"
+    },
+    {
+      "path": "rattle.rs",
+      "expected": "Rattle",
+      "observed": "Rattle",
+      "pass": true,
+      "note": "explicit .rs override wins over extension"
+    },
+    {
+      "path": "generated.rt",
+      "expected": null,
+      "observed": null,
+      "pass": true,
+      "note": "linguist-generated excludes from language stats"
+    },
+    {
+      "path": "vendored.rt",
+      "expected": null,
+      "observed": null,
+      "pass": true,
+      "note": "linguist-vendored excludes from language stats"
+    },
+    {
+      "path": "documentation.rt",
+      "expected": null,
+      "observed": null,
+      "pass": true,
+      "note": "linguist-documentation excludes from language stats"
+    },
+    {
+      "path": "undetectable.rt",
+      "expected": null,
+      "observed": null,
+      "pass": true,
+      "note": "linguist-detectable=false excludes from language stats"
+    },
+    {
+      "path": "ordinary.rs",
+      "expected": "Rust",
+      "observed": "Rust",
+      "pass": true,
+      "note": "ordinary Rust remains Rust"
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}
