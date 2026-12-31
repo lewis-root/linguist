@@ -1,6 +1,6 @@
 {
   "implementation_root": "/workspace/project",
-  "implementation_head": "27f793d328ab4c35d3514e72ecad6aa3ff1fce98",
+  "implementation_head": "485b9ac4169a9757e33ba6ba0c9ad0f0824950e4",
   "heuristics_sha256": "db02d99ef6ad8897fa7f5d4a70d73b721143d86599d1e8d90657b3a990383cdf",
   "scenarios": {
     "positive_rust_native": {
