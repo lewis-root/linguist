@@ -960,10 +960,10 @@ disambiguations:
   - language: Rattle
     pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+[A-Za-z_]\w*[ \t]*:'
   # Rattle's pinned type position: `pin T`, `pin self`, and tuple fields such as
-  # `Pinned(pin u8)`. This is not Rust's `&pin mut` pin-ergonomics sugar, which
-  # is shared with ordinary Rust and therefore cannot identify Rattle.
+  # `Pinned(pin u8)`. The delimiter anchor excludes line-broken Rust pin sugar
+  # (`&` newline `pin const`), as well as `&pin mut`, which is shared with Rust.
   - language: Rattle
-    pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)?(?:pub[ \t]+)?pin[ \t]+(?:[A-Za-z_]\w*|self)[ \t]*(?:[,)>\]\};]|$)'
+    pattern: '^[ \t]*(?:[^/"\x27\n]*?[,{(][ \t]*)(?:pub[ \t]+)?pin[ \t]+(?:[A-Za-z_]\w*|self)[ \t]*(?:[,)>\]\};]|$)'
   - language: Rattle
     pattern: '^\s*elim\b[ \t]+[A-Za-z_][\w.]*[ \t]*\['
   - language: Rattle

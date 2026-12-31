@@ -399,6 +399,15 @@ class TestBlob < Minitest::Test
     # `&pin mut` is Rust pin-ergonomics sugar, not a Rattle-only construct.
     refute_equal "Rattle", Blob.new("pin-ref.rt", "fn poll(&pin mut self) {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-ref-type.rt", "fn f(x: &pin mut T) {}\n").language&.name
+    # Rust pin sugar may be split across lines; a bare `pin const` continuation
+    # is not a Rattle pinned type.
+    refute_equal "Rattle", Blob.new("pin-ref-continuation.rt", <<~RUST).language&.name
+      fn f() {
+          let x: Pin<&_> = &
+          pin const
+          foo;
+      }
+    RUST
     refute_equal "Rattle", Blob.new("pin-comment.rt", "/// The test does not pin zeroed: counters.\nfn normalize() {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-ref-comment.rt", "/// A `&pin mut` reference in prose.\nfn normalize() {}\n").language&.name
     refute_equal "Rattle", Blob.new("pin-ref-string.rt", "fn note() { let _ = \"a &pin mut reference\"; }\n").language&.name
