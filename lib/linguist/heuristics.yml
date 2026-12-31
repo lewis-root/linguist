@@ -962,7 +962,7 @@ disambiguations:
   - language: Rattle
     and:
     - pattern: '^(?:pub\s+)?fn\s+main\s*\(\s*\)\s*->\s*u8\b'
-    - negative_pattern: '\A\s*mod\s+\w+\s*\{'
+    - negative_pattern: '^\s*mod\s+\w+\s*\{'
   - language: Rattle
     pattern: '^\s*(?:unsafe\s+)?impl\b[^\n{]*\bas\s+[A-Za-z_]\w*'
   - language: Rattle
