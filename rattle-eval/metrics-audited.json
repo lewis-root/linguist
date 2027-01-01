@@ -1,0 +1,12 @@
+{
+  "audited": {
+    "benchmark": "frozen content-only Rattle detection benchmark",
+    "corpus_cases": 7496,
+    "true_positives": 2500,
+    "false_positives": 0,
+    "false_negatives": 439,
+    "recall": 0.8506,
+    "precision": 1.0,
+    "note": "This is a separate frozen corpus from the legacy 8,828-file evaluation in metrics.json. The audited result must not be compared as if it were the same experiment."
+  }
+}
